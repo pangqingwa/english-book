@@ -170,6 +170,14 @@ test('Cloudflare Pages Function handler routes all /api/v1/* endpoints and persi
   const envA: CloudflareEnv = { CORE_KV: sharedKv };
   const envB: CloudflareEnv = { CORE_KV: sharedKv };
 
+  // 0. Health check reports coreApiV1 and kvBound
+  const healthResp = await callEdge('/api/health', { method: 'GET' }, envA);
+  assert.equal(healthResp.status, 200);
+  const healthJson = (await healthResp.json()) as { ok: boolean; coreApiV1: boolean; kvBound: boolean };
+  assert.equal(healthJson.ok, true);
+  assert.equal(healthJson.coreApiV1, true);
+  assert.equal(healthJson.kvBound, true);
+
   // 1. Architecture spec (GET)
   const specResp = await callEdge('/api/v1/architecture/spec', { method: 'GET' }, envA);
   assert.equal(specResp.status, 200);

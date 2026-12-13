@@ -484,6 +484,8 @@ async function startServer() {
   app.get('/api/health', (_req, res) => {
     res.json({
       ok: true,
+      runtime: 'node-express',
+      coreApiV1: true,
       providers: {
         geminiConfigured: Boolean(getGeminiApiKey()),
         openAiConfigured: Boolean(getOpenAiApiKey()),

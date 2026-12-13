@@ -389,6 +389,8 @@ export const onRequest = async (context: PagesContext): Promise<Response> => {
     return jsonResponse({
       ok: true,
       runtime: 'cloudflare-pages-functions',
+      coreApiV1: true,
+      kvBound: Boolean(env.CORE_KV),
       providers: {
         geminiConfigured: Boolean(normalizeEnvSecret(env.GEMINI_API_KEY) || normalizeEnvSecret(env.API_KEY)),
         openAiConfigured: Boolean(normalizeEnvSecret(env.OPENAI_API_KEY)),
