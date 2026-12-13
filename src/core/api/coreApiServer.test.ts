@@ -6,6 +6,27 @@ import type { AddressInfo } from 'net';
 import { InMemoryStorageDriver } from '../storage/storageDrivers';
 import { createCoreApiRouter } from './coreApiServer';
 import { DEMO_TEXTBOOK_EXTENSION_PACK_8B } from './coreSeedCatalog';
+import { onRequest, type CloudflareEnv } from '../../../functions/api/[[path]]';
+
+function createMockEdgeKv() {
+  const store = new Map<string, string>();
+  return {
+    async get(key: string) {
+      return store.has(key) ? store.get(key)! : null;
+    },
+    async put(key: string, value: string) {
+      store.set(key, value);
+    },
+    async delete(key: string) {
+      store.delete(key);
+    },
+  };
+}
+
+async function callEdge(path: string, init: RequestInit = {}, env: CloudflareEnv = {}) {
+  const req = new Request(`https://example.pages.dev${path}`, init);
+  return onRequest({ request: req, env });
+}
 
 async function startTestServer() {
   const app = express();
@@ -142,4 +163,151 @@ test('Core RESTful API supports architecture spec, knowledge management, dynamic
   } finally {
     await srv.close();
   }
+});
+
+test('Cloudflare Pages Function handler routes all /api/v1/* endpoints and persists via CORE_KV', async () => {
+  const sharedKv = createMockEdgeKv();
+  const envA: CloudflareEnv = { CORE_KV: sharedKv };
+  const envB: CloudflareEnv = { CORE_KV: sharedKv };
+
+  // 1. Architecture spec (GET)
+  const specResp = await callEdge('/api/v1/architecture/spec', { method: 'GET' }, envA);
+  assert.equal(specResp.status, 200);
+  const specJson = (await specResp.json()) as { ok: boolean; blueprint: { apiEndpoints: unknown[] } };
+  assert.equal(specJson.ok, true);
+  assert.ok(specJson.blueprint.apiEndpoints.length >= 10);
+
+  // 2. Dynamic textbook import (POST)
+  const impResp = await callEdge(
+    '/api/v1/knowledge-points/import',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(DEMO_TEXTBOOK_EXTENSION_PACK_8B),
+    },
+    envA,
+  );
+  assert.equal(impResp.status, 201);
+  const impJson = (await impResp.json()) as { ok: boolean; imported: { addedKnowledgePoints: number; exercisesCount: number } };
+  assert.equal(impJson.ok, true);
+  assert.equal(impJson.imported.addedKnowledgePoints, 1);
+  assert.equal(impJson.imported.exercisesCount, 1);
+
+  // 3. Verify fresh isolate (envB sharing CORE_KV) reads imported knowledge point
+  const kpResp = await callEdge('/api/v1/knowledge-points?studentId=stu_edge_01&moduleId=grammar', { method: 'GET' }, envB);
+  assert.equal(kpResp.status, 200);
+  const kpJson = (await kpResp.json()) as { ok: boolean; items: Array<{ knowledgeId: string }> };
+  assert.ok(kpJson.items.some((item) => item.knowledgeId === 'kp_past_continuous_when_while'));
+
+  // 4. Smart question recommendation
+  const recResp = await callEdge(
+    '/api/v1/recommendations/next',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ studentId: 'stu_edge_01', knowledgeId: 'kp_past_continuous_when_while', limit: 2 }),
+    },
+    envB,
+  );
+  assert.equal(recResp.status, 200);
+  const recJson = (await recResp.json()) as { recommendations: Array<{ exercise: { id: string } }> };
+  assert.equal(recJson.recommendations[0].exercise.id, 'ext_8b_u5_ex01');
+
+  // 5. Submit WRONG then RIGHT answers -> mistake archive & remediation across KV
+  const wrongResp = await callEdge(
+    '/api/v1/practice/submit',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        studentId: 'stu_edge_01',
+        exerciseId: 'ext_8b_u5_ex01',
+        answer: 'A',
+        durationSeconds: 11,
+      }),
+    },
+    envB,
+  );
+  assert.equal(wrongResp.status, 200);
+  const wrongJson = (await wrongResp.json()) as { grade: { isCorrect: boolean }; mistakeAction: string };
+  assert.equal(wrongJson.grade.isCorrect, false);
+  assert.equal(wrongJson.mistakeAction, 'archived');
+
+  const rightResp = await callEdge(
+    '/api/v1/practice/submit',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        studentId: 'stu_edge_01',
+        exerciseId: 'ext_8b_u5_ex01',
+        answer: 'C',
+        durationSeconds: 9,
+      }),
+    },
+    envB,
+  );
+  assert.equal(rightResp.status, 200);
+  const rightJson = (await rightResp.json()) as { grade: { isCorrect: boolean }; mistakeAction: string };
+  assert.equal(rightJson.grade.isCorrect, true);
+  assert.equal(rightJson.mistakeAction, 'mastered_on_retry');
+
+  // 6. PATCH unit completion status
+  const unitResp = await callEdge(
+    '/api/v1/students/stu_edge_01/units/u_8b_05/status',
+    {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: 'completed', completionPct: 100 }),
+    },
+    envB,
+  );
+  assert.equal(unitResp.status, 200);
+  const unitJson = (await unitResp.json()) as { dashboard: { unitStatuses: Array<{ unitId: string; status: string }> } };
+  assert.equal(unitJson.dashboard.unitStatuses.find((u) => u.unitId === 'u_8b_05')?.status, 'completed');
+
+  // 7. POST Zhongkao review plan
+  const planResp = await callEdge(
+    '/api/v1/zhongkao/review-plan',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ studentId: 'stu_edge_01', daysUntilExam: 30, dailyGoalMinutes: 40 }),
+    },
+    envB,
+  );
+  assert.equal(planResp.status, 200);
+  const planJson = (await planResp.json()) as { plan: { stage: { id: string } } };
+  assert.equal(planJson.plan.stage.id, 'round3_sprint');
+
+  // 8. Unknown /api/v1/* route returns structured 404 JSON
+  const unknownResp = await callEdge('/api/v1/does-not-exist', { method: 'GET' }, envB);
+  assert.equal(unknownResp.status, 404);
+  const unknownJson = (await unknownResp.json()) as { ok: boolean; error: string };
+  assert.equal(unknownJson.ok, false);
+  assert.equal(unknownJson.error, 'Unknown API route: /api/v1/does-not-exist');
+
+  // 9. Speaking health, TTS validation, and Roleplay SSE stream validation on edge handler
+  const liveHealthResp = await callEdge('/api/speaking/live-health', { method: 'GET' }, envB);
+  assert.equal(liveHealthResp.status, 200);
+  const liveHealthJson = (await liveHealthResp.json()) as { ok: boolean; liveWsSupported: boolean };
+  assert.equal(liveHealthJson.ok, true);
+  assert.equal(liveHealthJson.liveWsSupported, false);
+
+  const ttsBadResp = await callEdge(
+    '/api/speaking/tts',
+    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: '' }) },
+    envB,
+  );
+  assert.equal(ttsBadResp.status, 400);
+
+  const streamEmptyResp = await callEdge(
+    '/api/speaking/roleplay/stream',
+    { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userText: '' }) },
+    envB,
+  );
+  assert.equal(streamEmptyResp.status, 200);
+  assert.ok(streamEmptyResp.headers.get('Content-Type')?.includes('text/event-stream'));
+  const sseBody = await streamEmptyResp.text();
+  assert.ok(sseBody.includes('event: error'));
 });

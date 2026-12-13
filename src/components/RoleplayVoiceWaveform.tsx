@@ -320,7 +320,7 @@ export const RoleplayVoiceWaveform: React.FC<RoleplayVoiceWaveformProps> = ({
             ? 'Gemini 原声语音示范播放中'
             : mode === 'streaming'
               ? 'Gemini 正在流式生成角色回复并实时纠错'
-              : '实时语音交互波形监测就绪（点击「语音说话」或开启 Live 通话）');
+              : '实时语音交互波形监测就绪（点击「语音说话」或开启自由连麦通话）');
 
   const isBusy = mode !== 'idle';
 

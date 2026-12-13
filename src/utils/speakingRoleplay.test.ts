@@ -4,6 +4,9 @@ import {
   base64Pcm16ToFloat32,
   buildRoleplayPartnerSystemPrompt,
   buildRoleplayScenarioFromSpeaking,
+  computeRoleplaySessionSummary,
+  computeVadTurnAction,
+  evaluateTargetExpressionCoverage,
   extractStreamingEnglishReply,
   float32PcmToBase64,
   normalizeRoleplayEvaluation,
@@ -131,5 +134,70 @@ describe('speakingRoleplay pure helpers', () => {
     assert.ok(sys.includes('Ms. Green'));
     assert.ok(sys.includes('[ZH]'));
     assert.ok(sys.includes('Could I have...?'));
+  });
+
+  it('tracks target expression coverage and aggregates session error-correction metrics', () => {
+    const evalA = normalizeRoleplayEvaluation(
+      {
+        overallScore: 80,
+        dimensions: { grammar: 78, vocabulary: 82, fluency: 80, relevance: 84 },
+        issues: [{ original: 'a apple', corrected: 'an apple', category: 'grammar', explanationZh: '元音前用 an' }],
+      },
+      'Could I have a apple?',
+    );
+    const evalB = normalizeRoleplayEvaluation(
+      {
+        overallScore: 92,
+        dimensions: { grammar: 90, vocabulary: 92, fluency: 94, relevance: 92 },
+        issues: [],
+      },
+      'How much is the beef noodles?',
+    );
+    const msgs = [
+      { role: 'ai' as const, textEn: 'Welcome!' },
+      { role: 'user' as const, textEn: 'Could I have an apple?', evaluation: evalA },
+      { role: 'user' as const, textEn: 'How much is the beef noodles?', evaluation: evalB },
+    ];
+
+    const cov = evaluateTargetExpressionCoverage(msgs, [
+      'Could I have...?',
+      'How much is...?',
+      'I prefer...',
+    ]);
+    assert.equal(cov.totalCount, 3);
+    assert.equal(cov.usedCount, 2);
+    assert.equal(cov.completionPct, 67);
+    assert.equal(cov.items[0].matched, true);
+    assert.equal(cov.items[2].matched, false);
+
+    const summary = computeRoleplaySessionSummary(msgs);
+    assert.equal(summary.turnCount, 2);
+    assert.equal(summary.evaluatedCount, 2);
+    assert.equal(summary.avgOverallScore, 86);
+    assert.equal(summary.totalIssuesCount, 1);
+  });
+
+  it('transitions VAD hands-free mic state cleanly from speech onset to silence commit', () => {
+    let state = { speechStartedAt: null as number | null, lastSpeechAt: null as number | null, hasSpeech: false };
+
+    const idleStep = computeVadTurnAction({ state, rmsLevel: 0.01, nowMs: 100 });
+    assert.equal(idleStep.action, 'listening');
+    state = idleStep.nextState;
+
+    const startStep = computeVadTurnAction({ state, rmsLevel: 0.12, nowMs: 500 });
+    assert.equal(startStep.action, 'speech_active');
+    state = startStep.nextState;
+
+    const midStep = computeVadTurnAction({ state, rmsLevel: 0.09, nowMs: 1100 });
+    assert.equal(midStep.action, 'speech_active');
+    state = midStep.nextState;
+
+    const shortSilence = computeVadTurnAction({ state, rmsLevel: 0.01, nowMs: 1600 });
+    assert.equal(shortSilence.action, 'speech_active');
+    state = shortSilence.nextState;
+
+    const commitStep = computeVadTurnAction({ state, rmsLevel: 0.01, nowMs: 2550 });
+    assert.equal(commitStep.action, 'commit_utterance');
+    assert.equal(commitStep.nextState.hasSpeech, false);
   });
 });

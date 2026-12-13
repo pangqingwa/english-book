@@ -474,3 +474,196 @@ export function base64Pcm16ToFloat32(base64: string): Float32Array {
   }
   return out;
 }
+
+export interface TargetExpressionCoverage {
+  totalCount: number;
+  usedCount: number;
+  completionPct: number;
+  items: Array<{ expression: string; matched: boolean }>;
+}
+
+function extractExpressionKeywords(expr: string): string[] {
+  const cleaned = expr
+    .toLowerCase()
+    .replace(/\.\.\.|[?？!！.,，'"“”()]/g, ' ')
+    .trim();
+  const stopWords = new Set(['i', 'a', 'an', 'the', 'to', 'is', 'are', 'in', 'on', 'at', 'it', 'of']);
+  const words = cleaned.split(/\s+/).filter((w) => w.length >= 2 && !stopWords.has(w));
+  return words.length > 0 ? words : cleaned.split(/\s+/).filter(Boolean);
+}
+
+/**
+ * Evaluate how many scenario target expressions the student has practiced in spoken/written turns.
+ */
+export function evaluateTargetExpressionCoverage(
+  messages: readonly Pick<RoleplayMessage, 'role' | 'textEn'>[],
+  targetExpressions: readonly string[],
+): TargetExpressionCoverage {
+  const cleanTargets = targetExpressions.map((t) => t.trim()).filter(Boolean);
+  if (cleanTargets.length === 0) {
+    return { totalCount: 0, usedCount: 0, completionPct: 0, items: [] };
+  }
+
+  const combinedStudentText = messages
+    .filter((m) => m.role === 'user' && m.textEn.trim())
+    .map((m) => m.textEn.toLowerCase())
+    .join(' ');
+
+  const items = cleanTargets.map((expression) => {
+    if (!combinedStudentText) return { expression, matched: false };
+    const stem = expression
+      .toLowerCase()
+      .replace(/\.\.\..*$/, '')
+      .replace(/[?？!！.,，]+$/, '')
+      .trim();
+    if (stem.length >= 4 && combinedStudentText.includes(stem)) {
+      return { expression, matched: true };
+    }
+    const keywords = extractExpressionKeywords(expression);
+    const matchedKeywords = keywords.filter((kw) =>
+      new RegExp(`\\b${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(combinedStudentText),
+    );
+    const needed = Math.max(1, Math.ceil(keywords.length * 0.65));
+    return {
+      expression,
+      matched: matchedKeywords.length >= needed,
+    };
+  });
+
+  const usedCount = items.filter((i) => i.matched).length;
+  return {
+    totalCount: items.length,
+    usedCount,
+    completionPct: Math.round((usedCount / items.length) * 100),
+    items,
+  };
+}
+
+export interface RoleplaySessionSummary {
+  turnCount: number;
+  evaluatedCount: number;
+  avgOverallScore: number;
+  avgGrammar: number;
+  avgVocabulary: number;
+  avgFluency: number;
+  avgRelevance: number;
+  totalIssuesCount: number;
+}
+
+/**
+ * Aggregate real-time error-correction and 4-dimension scores across the active roleplay session.
+ */
+export function computeRoleplaySessionSummary(
+  messages: readonly Pick<RoleplayMessage, 'role' | 'textEn' | 'evaluation'>[],
+): RoleplaySessionSummary {
+  const studentTurns = messages.filter((m) => m.role === 'user' && Boolean(m.textEn.trim()));
+  const evaluated = studentTurns.filter((m) => Boolean(m.evaluation));
+  if (evaluated.length === 0) {
+    return {
+      turnCount: studentTurns.length,
+      evaluatedCount: 0,
+      avgOverallScore: 0,
+      avgGrammar: 0,
+      avgVocabulary: 0,
+      avgFluency: 0,
+      avgRelevance: 0,
+      totalIssuesCount: 0,
+    };
+  }
+
+  let sumOverall = 0;
+  let sumGrammar = 0;
+  let sumVocab = 0;
+  let sumFluency = 0;
+  let sumRelevance = 0;
+  let totalIssuesCount = 0;
+
+  for (const turn of evaluated) {
+    const ev = turn.evaluation!;
+    sumOverall += ev.overallScore;
+    sumGrammar += ev.dimensions.grammar;
+    sumVocab += ev.dimensions.vocabulary;
+    sumFluency += ev.dimensions.fluency;
+    sumRelevance += ev.dimensions.relevance;
+    totalIssuesCount += ev.issues.length;
+  }
+
+  const n = evaluated.length;
+  return {
+    turnCount: studentTurns.length,
+    evaluatedCount: n,
+    avgOverallScore: Math.round(sumOverall / n),
+    avgGrammar: Math.round(sumGrammar / n),
+    avgVocabulary: Math.round(sumVocab / n),
+    avgFluency: Math.round(sumFluency / n),
+    avgRelevance: Math.round(sumRelevance / n),
+    totalIssuesCount,
+  };
+}
+
+export interface VadTurnState {
+  speechStartedAt: number | null;
+  lastSpeechAt: number | null;
+  hasSpeech: boolean;
+}
+
+export interface VadTurnStepResult {
+  action: 'listening' | 'speech_active' | 'commit_utterance';
+  nextState: VadTurnState;
+}
+
+/**
+ * Pure Voice Activity Detection (VAD) state transition helper for hands-free mic connection.
+ */
+export function computeVadTurnAction(params: {
+  state: VadTurnState;
+  rmsLevel: number;
+  nowMs: number;
+  hasInterimTranscript?: boolean;
+  speechThreshold?: number;
+  minSpeechMs?: number;
+  silenceCommitMs?: number;
+}): VadTurnStepResult {
+  const speechThreshold = params.speechThreshold ?? 0.045;
+  const minSpeechMs = params.minSpeechMs ?? 420;
+  const silenceCommitMs = params.silenceCommitMs ?? 1350;
+
+  const { state, rmsLevel, nowMs, hasInterimTranscript = false } = params;
+  const isVoiceDetected = rmsLevel >= speechThreshold;
+
+  if (isVoiceDetected) {
+    const startedAt = state.speechStartedAt ?? nowMs;
+    return {
+      action: 'speech_active',
+      nextState: {
+        speechStartedAt: startedAt,
+        lastSpeechAt: nowMs,
+        hasSpeech: true,
+      },
+    };
+  }
+
+  if (state.hasSpeech && state.speechStartedAt !== null && state.lastSpeechAt !== null) {
+    const spokenDuration = state.lastSpeechAt - state.speechStartedAt;
+    const silenceDuration = nowMs - state.lastSpeechAt;
+    if (silenceDuration >= silenceCommitMs && (spokenDuration >= minSpeechMs || hasInterimTranscript)) {
+      return {
+        action: 'commit_utterance',
+        nextState: {
+          speechStartedAt: null,
+          lastSpeechAt: null,
+          hasSpeech: false,
+        },
+      };
+    }
+    return {
+      action: 'speech_active',
+      nextState: state,
+    };
+  }
+
+  return {
+    action: 'listening',
+    nextState: state,
+  };
+}

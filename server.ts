@@ -2101,10 +2101,12 @@ ${cleanOrigExp ? `【基础解析参考】${cleanOrigExp}` : ''}`,
   // Diagnostic check for Gemini Live availability (booleans only, never exposes keys)
   app.get('/api/speaking/live-health', (_req, res) => {
     const geminiKey = getGeminiApiKey();
+    const isVertex = geminiKey ? isVertexExpressKey(geminiKey) : false;
     res.json({
       ok: true,
       hasGeminiKey: Boolean(geminiKey),
-      isVertexExpressKey: geminiKey ? isVertexExpressKey(geminiKey) : false,
+      isVertexExpressKey: isVertex,
+      liveWsSupported: Boolean(geminiKey && !isVertex),
       hmrDisabled: process.env.DISABLE_HMR === 'true',
     });
   });

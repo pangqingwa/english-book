@@ -47,7 +47,8 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
   const [myRole, setMyRole] = useState<'A' | 'B'>('B');
   const [practiceLineIdx, setPracticeLineIdx] = useState(0);
   const [practiceScope, setPracticeScope] = useState<SpeechPracticeScope>('sentence');
-  const [speakingMode, setSpeakingMode] = useState<'drill' | 'roleplay'>('drill');
+  const [speakingMode, setSpeakingMode] = useState<'drill' | 'roleplay'>('roleplay');
+  const [roleplaySyncKey, setRoleplaySyncKey] = useState(0);
 
   const textbookSpeakings = useMemo(
     () => speakings.filter((s) => s.source === '教材原文'),
@@ -117,10 +118,25 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
           <button
             type="button"
             role="tab"
+            aria-selected={speakingMode === 'roleplay'}
+            data-testid="speaking-mode-roleplay"
+            onClick={() => setSpeakingMode('roleplay')}
+            className={`px-3.5 py-1.5 text-xs font-medium rounded-md inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
+              speakingMode === 'roleplay'
+                ? 'bg-white text-slate-900 shadow-sm'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <MessageSquare className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" />
+            <span>沉浸式 AI 角色扮演 & 实时连麦纠错</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
             aria-selected={speakingMode === 'drill'}
             data-testid="speaking-mode-drill"
             onClick={() => setSpeakingMode('drill')}
-            className={`px-3.5 py-1.5 text-xs font-medium rounded-md inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
+            className={`px-3.5 py-1.5 text-xs font-medium rounded-md inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
               speakingMode === 'drill'
                 ? 'bg-white text-slate-900 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -129,25 +145,10 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
             <Mic className="w-3.5 h-3.5 text-blue-600" aria-hidden="true" />
             <span>情景跟读与发音诊断</span>
           </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={speakingMode === 'roleplay'}
-            data-testid="speaking-mode-roleplay"
-            onClick={() => setSpeakingMode('roleplay')}
-            className={`px-3.5 py-1.5 text-xs font-medium rounded-md inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
-              speakingMode === 'roleplay'
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <MessageSquare className="w-3.5 h-3.5 text-indigo-600" aria-hidden="true" />
-            <span>Gemini 语音角色扮演 & 实时流式纠错</span>
-          </button>
         </div>
         <span className="text-xs text-slate-500">
           {speakingMode === 'roleplay'
-            ? '支持 Gemini Live 实时双工语音通话、逐轮语音识别、AI 原声回复与语法表达实时流式纠错'
+            ? '支持自由麦克风连麦（Live 双工 / 智能自动断句）、AI 原声回复与逐轮语法纠错评分'
             : '支持教材与中考情景分角色跟读、音调波形对比及 AI 逐词纠音评测'}
         </span>
       </div>
@@ -155,6 +156,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
       {speakingMode === 'roleplay' ? (
         <GeminiRoleplayPanel
           linkedScenario={active}
+          linkedSyncKey={roleplaySyncKey}
           studentId={studentId}
           ttsRate={ttsRate}
           onTurnEvaluated={(res) => {
@@ -165,7 +167,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
               score: res.score,
               feedbackZh: res.feedbackZh,
             });
-            onLogSpeakingPractice(`Gemini 语音角色扮演：${res.scenarioTitle} (${res.score}分)`);
+            onLogSpeakingPractice(`沉浸式 AI 语音角色扮演：${res.scenarioTitle} (${res.score}分)`);
           }}
         />
       ) : (
@@ -325,7 +327,10 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                   <button
                     type="button"
                     data-testid="speaking-launch-roleplay-from-scenario"
-                    onClick={() => setSpeakingMode('roleplay')}
+                    onClick={() => {
+                      setRoleplaySyncKey((k) => k + 1);
+                      setSpeakingMode('roleplay');
+                    }}
                     className="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 rounded-lg flex items-center gap-1.5"
                   >
                     <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />

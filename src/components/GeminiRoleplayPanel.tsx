@@ -8,8 +8,10 @@ import {
   FileText,
   History,
   Loader2,
+  Maximize2,
   Mic,
   MicOff,
+  Minimize2,
   Phone,
   PhoneOff,
   Plus,
@@ -20,12 +22,16 @@ import {
   Square,
   User,
   Volume2,
+  VolumeX,
 } from 'lucide-react';
 import type { SpeakingScenario } from '../types/learning';
 import { speakEnglishText, stopEnglishSpeech } from '../utils/audioSpeech';
 import {
   base64Pcm16ToFloat32,
   buildRoleplayScenarioFromSpeaking,
+  computeRoleplaySessionSummary,
+  computeVadTurnAction,
+  evaluateTargetExpressionCoverage,
   float32PcmToBase64,
   getIssueCategoryLabelZh,
   OPEN_ROLEPLAY_SCENARIOS,
@@ -36,6 +42,7 @@ import {
   type RoleplayScenarioPreset,
   type RoleplayTurnEvaluation,
   type RoleplayVoiceName,
+  type VadTurnState,
 } from '../utils/speakingRoleplay';
 import {
   buildRoleplayExportFilename,
@@ -66,6 +73,7 @@ interface BrowserSpeechRecognitionLike {
 
 export interface GeminiRoleplayPanelProps {
   linkedScenario?: SpeakingScenario;
+  linkedSyncKey?: number;
   studentId?: string;
   ttsRate: number;
   onTurnEvaluated?: (result: {
@@ -110,6 +118,7 @@ function blobToBase64DataUrl(blob: Blob): Promise<string> {
 
 export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
   linkedScenario,
+  linkedSyncKey = 0,
   studentId,
   ttsRate,
   onTurnEvaluated,
@@ -184,7 +193,7 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
   const activeHtmlAudioRef = useRef<HTMLAudioElement | null>(null);
   const ttsAudioCacheRef = useRef<Map<string, string>>(new Map());
   const streamAbortRef = useRef<AbortController | null>(null);
-  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const chatScrollContainerRef = useRef<HTMLDivElement | null>(null);
 
   // Roleplay session history & export state
   const [activeSessionId, setActiveSessionId] = useState<string>(() => `rp-sess-${Date.now()}`);
@@ -195,8 +204,22 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
   const [historyDrawerOpen, setHistoryDrawerOpen] = useState(false);
   const [saveFeedbackText, setSaveFeedbackText] = useState<string | null>(null);
 
-  // Gemini Live WebSocket duplex voice state
-  const [liveStatus, setLiveStatus] = useState<'idle' | 'connecting' | 'active'>('idle');
+  // Hands-free Voice Call state (supports both Gemini Live WS and Continuous VAD Auto-Turn)
+  const [voiceCallMode, setVoiceCallMode] = useState<
+    'idle' | 'connecting' | 'live_ws' | 'vad_continuous'
+  >('idle');
+  const liveStatus: 'idle' | 'connecting' | 'active' =
+    voiceCallMode === 'idle'
+      ? 'idle'
+      : voiceCallMode === 'connecting'
+        ? 'connecting'
+        : 'active';
+  const [isMicMuted, setIsMicMuted] = useState(false);
+  const [vadPhase, setVadPhase] = useState<
+    'listening' | 'speech_active' | 'processing' | 'ai_speaking'
+  >('listening');
+  const [callModeNotice, setCallModeNotice] = useState<string | null>(null);
+  const [isImmersiveFocus, setIsImmersiveFocus] = useState(false);
   const [liveMicLevel, setLiveMicLevel] = useState(0);
   const [liveInputInterim, setLiveInputInterim] = useState('');
   const [liveOutputInterim, setLiveOutputInterim] = useState('');
@@ -210,15 +233,55 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
   const liveAiTranscriptBufRef = useRef('');
   const liveReadyRef = useRef(false);
   const liveErrorReportedRef = useRef(false);
+  const isMicMutedRef = useRef(false);
+  const vadActiveRef = useRef(false);
+  const vadBusyRef = useRef(false);
+  const vadTimerRef = useRef<number | null>(null);
+  const vadAnalyserRef = useRef<AnalyserNode | null>(null);
+  const vadTimeBufRef = useRef<Uint8Array<ArrayBuffer> | null>(null);
+  const vadRecorderRef = useRef<MediaRecorder | null>(null);
+  const vadRecChunksRef = useRef<Blob[]>([]);
+  const vadSpeechRecRef = useRef<BrowserSpeechRecognitionLike | null>(null);
+  const vadInterimRef = useRef('');
+  const vadStateRef = useRef<VadTurnState>({
+    speechStartedAt: null,
+    lastSpeechAt: null,
+    hasSpeech: false,
+  });
+  const playbackEndWaiterRef = useRef<(() => void) | null>(null);
   const messagesRef = useRef<RoleplayMessage[]>(messages);
+  const prevSyncKeyRef = useRef(linkedSyncKey);
 
   useEffect(() => {
     messagesRef.current = messages;
   }, [messages]);
 
   useEffect(() => {
+    isMicMutedRef.current = isMicMuted;
+  }, [isMicMuted]);
+
+  useEffect(() => {
+    if (!isImmersiveFocus) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsImmersiveFocus(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isImmersiveFocus]);
+
+  useEffect(() => {
     setHistoryRecords(loadRoleplayHistorySync(studentId));
   }, [studentId]);
+
+  useEffect(() => {
+    if (linkedSyncKey !== prevSyncKeyRef.current && linkedPreset) {
+      prevSyncKeyRef.current = linkedSyncKey;
+      setSelectedScenarioId(linkedPreset.id);
+      resetConversationForScenario(linkedPreset);
+    }
+  }, [linkedSyncKey, linkedPreset]);
 
   // Auto-save active conversation to student-scoped local history once the student has spoken at least once
   useEffect(() => {
@@ -262,7 +325,13 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
   };
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (messages.length <= 1 && !isStreaming && !liveInputInterim && !liveOutputInterim) {
+      return;
+    }
+    const container = chatScrollContainerRef.current;
+    if (container) {
+      container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+    }
   }, [messages.length, isStreaming, liveInputInterim, liveOutputInterim]);
 
   useEffect(() => {
@@ -298,9 +367,45 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
       ttsCtxRef.current = null;
     }
     setSpeakingAudioId(null);
+    if (playbackEndWaiterRef.current) {
+      const resolveWait = playbackEndWaiterRef.current;
+      playbackEndWaiterRef.current = null;
+      resolveWait();
+    }
+  };
+
+  const stopVadCaptureUtterance = () => {
+    if (vadSpeechRecRef.current) {
+      try {
+        vadSpeechRecRef.current.stop();
+      } catch {
+        // ignore
+      }
+      vadSpeechRecRef.current = null;
+    }
+    if (vadRecorderRef.current && vadRecorderRef.current.state !== 'inactive') {
+      try {
+        vadRecorderRef.current.stop();
+      } catch {
+        // ignore
+      }
+    }
+    vadRecorderRef.current = null;
   };
 
   const stopLiveSession = () => {
+    vadActiveRef.current = false;
+    vadBusyRef.current = false;
+    if (vadTimerRef.current !== null) {
+      window.clearInterval(vadTimerRef.current);
+      vadTimerRef.current = null;
+    }
+    stopVadCaptureUtterance();
+    vadAnalyserRef.current = null;
+    vadTimeBufRef.current = null;
+    vadInterimRef.current = '';
+    vadStateRef.current = { speechStartedAt: null, lastSpeechAt: null, hasSpeech: false };
+
     if (liveProcessorRef.current) {
       try {
         liveProcessorRef.current.disconnect();
@@ -338,7 +443,11 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
     setLiveInputInterim('');
     setLiveOutputInterim('');
     setLiveMicLevel(0);
-    setLiveStatus('idle');
+    setIsMicMuted(false);
+    isMicMutedRef.current = false;
+    setVadPhase('listening');
+    setCallModeNotice(null);
+    setVoiceCallMode('idle');
   };
 
   useEffect(() => {
@@ -360,35 +469,56 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
     };
   }, []);
 
-  const playDataUrlAudioWithAnalyser = async (dataUrl: string) => {
-    const audio = new Audio(dataUrl);
-    activeHtmlAudioRef.current = audio;
-    audio.onended = () => stopTurnPlayback();
-    audio.onerror = () => stopTurnPlayback();
+  const playDataUrlAudioWithAnalyser = (dataUrl: string): Promise<void> => {
+    return new Promise((resolve, reject) => {
+      const audio = new Audio(dataUrl);
+      activeHtmlAudioRef.current = audio;
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        stopTurnPlayback();
+        resolve();
+      };
+      audio.onended = finish;
+      audio.onerror = finish;
+      playbackEndWaiterRef.current = () => {
+        if (!settled) {
+          settled = true;
+          resolve();
+        }
+      };
 
-    try {
-      const AudioCtx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (AudioCtx) {
-        const ctx = new AudioCtx();
-        ttsCtxRef.current = ctx;
-        const src = ctx.createMediaElementSource(audio);
-        const analyser = ctx.createAnalyser();
-        analyser.fftSize = 256;
-        analyser.smoothingTimeConstant = 0.78;
-        src.connect(analyser);
-        analyser.connect(ctx.destination);
-        setTtsOutputAnalyser(analyser);
+      try {
+        const AudioCtx =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          ttsCtxRef.current = ctx;
+          const src = ctx.createMediaElementSource(audio);
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 256;
+          analyser.smoothingTimeConstant = 0.78;
+          src.connect(analyser);
+          analyser.connect(ctx.destination);
+          setTtsOutputAnalyser(analyser);
+        }
+      } catch {
+        setTtsOutputAnalyser(null);
       }
-    } catch {
-      setTtsOutputAnalyser(null);
-    }
 
-    await audio.play();
+      audio.play().catch((err) => {
+        if (!settled) {
+          settled = true;
+          stopTurnPlayback();
+          reject(err);
+        }
+      });
+    });
   };
 
-  const playGeminiVoiceOrFallback = async (text: string, audioKey: string) => {
+  const playGeminiVoiceOrFallback = async (text: string, audioKey: string): Promise<void> => {
     const clean = text.trim();
     if (!clean) return;
     stopTurnPlayback();
@@ -399,47 +529,57 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
     if (cachedUrl) {
       try {
         await playDataUrlAudioWithAnalyser(cachedUrl);
-      } catch {
-        speakEnglishText(clean, ttsRate, undefined, {
-          onEnd: () => stopTurnPlayback(),
-          onError: () => stopTurnPlayback(),
-        });
-      }
-      return;
-    }
-
-    try {
-      const selectedVoice = ROLEPLAY_VOICE_OPTIONS.find((v) => v.id === voiceName);
-      const resp = await fetch('/api/speaking/tts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          text: clean,
-          voiceName,
-          style: selectedVoice?.styleHint,
-        }),
-      });
-      const data = (await resp.json().catch(() => ({}))) as {
-        audioBase64?: string;
-        mimeType?: string;
-      };
-      if (resp.ok && data.audioBase64) {
-        const dataUrl = `data:${data.mimeType || 'audio/wav'};base64,${data.audioBase64}`;
-        ttsAudioCacheRef.current.set(cacheKey, dataUrl);
-        await playDataUrlAudioWithAnalyser(dataUrl);
         return;
+      } catch {
+        // Fallback to Web Speech below
       }
-    } catch {
-      // Fallback cleanly to Web Speech synthesis when offline or TTS endpoint is unavailable
+    } else {
+      try {
+        const selectedVoice = ROLEPLAY_VOICE_OPTIONS.find((v) => v.id === voiceName);
+        const resp = await fetch('/api/speaking/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text: clean,
+            voiceName,
+            style: selectedVoice?.styleHint,
+          }),
+        });
+        const data = (await resp.json().catch(() => ({}))) as {
+          audioBase64?: string;
+          mimeType?: string;
+        };
+        if (resp.ok && data.audioBase64) {
+          const dataUrl = `data:${data.mimeType || 'audio/wav'};base64,${data.audioBase64}`;
+          ttsAudioCacheRef.current.set(cacheKey, dataUrl);
+          await playDataUrlAudioWithAnalyser(dataUrl);
+          return;
+        }
+      } catch {
+        // Fallback cleanly to Web Speech synthesis when offline or TTS endpoint is unavailable
+      }
     }
 
-    const res = speakEnglishText(clean, ttsRate, undefined, {
-      onEnd: () => setSpeakingAudioId(null),
-      onError: () => setSpeakingAudioId(null),
+    await new Promise<void>((resolve) => {
+      let settled = false;
+      const done = () => {
+        if (settled) return;
+        settled = true;
+        setSpeakingAudioId(null);
+        playbackEndWaiterRef.current = null;
+        resolve();
+      };
+      playbackEndWaiterRef.current = done;
+      const res = speakEnglishText(clean, ttsRate, undefined, {
+        onEnd: done,
+        onError: done,
+      });
+      if (!res.ok) {
+        done();
+      } else {
+        window.setTimeout(done, Math.min(18000, Math.max(3000, clean.length * 95)));
+      }
     });
-    if (!res.ok) {
-      setSpeakingAudioId(null);
-    }
   };
 
   // Streamed SSE client for full turn OR evaluate_only (for Gemini Live spoken turns)
@@ -576,8 +716,8 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
                   : m,
               ),
             );
-            if (autoSpeakAi && textEn && liveStatus !== 'active') {
-              void playGeminiVoiceOrFallback(textEn, aiMsgId);
+            if (autoSpeakAi && textEn && voiceCallMode !== 'live_ws') {
+              await playGeminiVoiceOrFallback(textEn, aiMsgId);
             }
           } else if (parsed.event === 'eval_done') {
             const evaluation = payload as unknown as RoleplayTurnEvaluation;
@@ -798,7 +938,207 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
     }
   };
 
-  // Start / Stop Gemini Live API (gemini-4-live) WebSocket Duplex Voice Session
+  const beginVadUtteranceArm = () => {
+    if (!vadActiveRef.current || !liveMicStreamRef.current) return;
+    stopVadCaptureUtterance();
+    vadInterimRef.current = '';
+    setLiveInputInterim('');
+    vadStateRef.current = { speechStartedAt: null, lastSpeechAt: null, hasSpeech: false };
+
+    const stream = liveMicStreamRef.current;
+    if (typeof MediaRecorder !== 'undefined') {
+      try {
+        const preferredTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg', 'audio/mp4'];
+        const chosenType = preferredTypes.find((t) =>
+          typeof MediaRecorder.isTypeSupported === 'function'
+            ? MediaRecorder.isTypeSupported(t)
+            : false,
+        );
+        const rec = chosenType
+          ? new MediaRecorder(stream, { mimeType: chosenType })
+          : new MediaRecorder(stream);
+        vadRecChunksRef.current = [];
+        rec.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) {
+            vadRecChunksRef.current.push(ev.data);
+          }
+        };
+        rec.start(250);
+        vadRecorderRef.current = rec;
+      } catch {
+        vadRecorderRef.current = null;
+      }
+    }
+
+    const win = window as unknown as {
+      SpeechRecognition?: new () => BrowserSpeechRecognitionLike;
+      webkitSpeechRecognition?: new () => BrowserSpeechRecognitionLike;
+    };
+    const RecCtor = win.SpeechRecognition || win.webkitSpeechRecognition;
+    if (RecCtor) {
+      try {
+        const sr = new RecCtor();
+        sr.lang = 'en-US';
+        sr.interimResults = true;
+        sr.continuous = true;
+        sr.maxAlternatives = 1;
+        sr.onresult = (ev) => {
+          const parts: string[] = [];
+          for (let i = 0; i < ev.results.length; i++) {
+            parts.push(ev.results[i][0].transcript);
+          }
+          const latest = parts.join(' ').trim();
+          vadInterimRef.current = latest;
+          setLiveInputInterim(latest);
+        };
+        sr.onerror = () => {
+          // MediaRecorder + Gemini Transcribe handles speech capture if browser speech fails
+        };
+        vadSpeechRecRef.current = sr;
+        sr.start();
+      } catch {
+        vadSpeechRecRef.current = null;
+      }
+    }
+
+    setVadPhase('listening');
+  };
+
+  const commitVadUtteranceNow = async () => {
+    if (!vadActiveRef.current || vadBusyRef.current) return;
+    vadBusyRef.current = true;
+    setVadPhase('processing');
+    vadStateRef.current = { speechStartedAt: null, lastSpeechAt: null, hasSpeech: false };
+
+    const rec = vadRecorderRef.current;
+    const sr = vadSpeechRecRef.current;
+    vadRecorderRef.current = null;
+    vadSpeechRecRef.current = null;
+
+    if (sr) {
+      try {
+        sr.stop();
+      } catch {
+        // ignore
+      }
+    }
+
+    let audioBlob: Blob | null = null;
+    let audioMime = 'audio/webm';
+    if (rec && rec.state !== 'inactive') {
+      audioMime = (rec.mimeType || 'audio/webm').split(';')[0];
+      audioBlob = await new Promise<Blob>((resolve) => {
+        rec.onstop = () => {
+          resolve(new Blob(vadRecChunksRef.current, { type: audioMime }));
+        };
+        try {
+          rec.stop();
+        } catch {
+          resolve(new Blob([], { type: audioMime }));
+        }
+      });
+    }
+
+    const transcriptText = vadInterimRef.current.trim();
+    vadInterimRef.current = '';
+    setLiveInputInterim('');
+
+    try {
+      if (audioBlob && audioBlob.size > 0) {
+        const b64 = await blobToBase64DataUrl(audioBlob);
+        if (autoSpeakAi) setVadPhase('ai_speaking');
+        await runStreamingRoleplayRequest({
+          audioBase64: b64,
+          audioMimeType: audioMime,
+          userText: transcriptText || undefined,
+          transcriptSource: transcriptText ? 'web_speech' : 'gemini_transcribe',
+          mode: 'full',
+        });
+      } else if (transcriptText) {
+        if (autoSpeakAi) setVadPhase('ai_speaking');
+        await runStreamingRoleplayRequest({
+          userText: transcriptText,
+          transcriptSource: 'web_speech',
+          mode: 'full',
+        });
+      }
+    } finally {
+      vadBusyRef.current = false;
+      if (vadActiveRef.current) {
+        beginVadUtteranceArm();
+      }
+    }
+  };
+
+  const startContinuousVadCall = async (noticeMsg?: string, existingStream?: MediaStream) => {
+    try {
+      const stream =
+        existingStream ?? (await navigator.mediaDevices.getUserMedia({ audio: true }));
+      liveMicStreamRef.current = stream;
+
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const inputCtx = new AudioCtx();
+      liveInputCtxRef.current = inputCtx;
+      const source = inputCtx.createMediaStreamSource(stream);
+      const analyser = inputCtx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.78;
+      source.connect(analyser);
+      vadAnalyserRef.current = analyser;
+      vadTimeBufRef.current = new Uint8Array(analyser.fftSize);
+      setLiveInputAnalyser(analyser);
+
+      vadActiveRef.current = true;
+      vadBusyRef.current = false;
+      setVoiceCallMode('vad_continuous');
+      setCallModeNotice(
+        noticeMsg ??
+          '智能连续语音连麦已接通：请直接用英语说话，停顿约 1.3 秒自动提交并实时纠错评分。',
+      );
+      setErrorMsg(null);
+      beginVadUtteranceArm();
+
+      vadTimerRef.current = window.setInterval(() => {
+        if (!vadActiveRef.current || vadBusyRef.current || !vadAnalyserRef.current || !vadTimeBufRef.current) {
+          return;
+        }
+        if (isMicMutedRef.current) {
+          setLiveMicLevel(0);
+          return;
+        }
+        vadAnalyserRef.current.getByteTimeDomainData(vadTimeBufRef.current);
+        let sumSq = 0;
+        const buf = vadTimeBufRef.current;
+        for (let i = 0; i < buf.length; i++) {
+          const norm = (buf[i] - 128) / 128;
+          sumSq += norm * norm;
+        }
+        const rms = Math.sqrt(sumSq / buf.length);
+        setLiveMicLevel(Math.min(1, rms * 5.2));
+
+        const step = computeVadTurnAction({
+          state: vadStateRef.current,
+          rmsLevel: rms,
+          nowMs: Date.now(),
+          hasInterimTranscript: Boolean(vadInterimRef.current.trim()),
+        });
+        vadStateRef.current = step.nextState;
+
+        if (step.action === 'speech_active') {
+          setVadPhase('speech_active');
+        } else if (step.action === 'commit_utterance') {
+          void commitVadUtteranceNow();
+        }
+      }, 120);
+    } catch {
+      stopLiveSession();
+      setErrorMsg('未能获取麦克风权限，请在浏览器地址栏允许麦克风访问，或直接在下方输入英文对话。');
+    }
+  };
+
+  // Start / Stop Hands-Free Voice Link (Gemini Live Duplex WS -> Automatic Continuous VAD Fallback)
   const handleToggleLiveVoice = async () => {
     if (liveStatus !== 'idle') {
       stopLiveSession();
@@ -811,42 +1151,31 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
     }
 
     setErrorMsg(null);
+    setCallModeNotice(null);
     liveReadyRef.current = false;
     liveErrorReportedRef.current = false;
-    setLiveStatus('connecting');
+    setVoiceCallMode('connecting');
     stopTurnPlayback();
 
-    const diagnoseLiveFailure = async (closeCode?: number) => {
-      if (liveErrorReportedRef.current) return;
-      liveErrorReportedRef.current = true;
-      try {
-        const res = await fetch('/api/speaking/live-health');
-        if (res.ok) {
-          const health = (await res.json()) as {
-            hasGeminiKey?: boolean;
-            isVertexExpressKey?: boolean;
-          };
-          if (!health.hasGeminiKey) {
-            setErrorMsg(
-              '未能连接 Gemini Live：当前环境未配置 GEMINI_API_KEY，可先改用“点击录音说话”或文字对话模式。',
-            );
-            return;
-          }
-          if (health.isVertexExpressKey) {
-            setErrorMsg(
-              '当前环境使用的是 Vertex Express 格式密钥，暂不支持 Gemini Live 双向语音；请改用“点击录音说话”或文字对话模式。',
-            );
-            return;
-          }
+    let liveWsSupported = true;
+    try {
+      const healthRes = await fetch('/api/speaking/live-health');
+      if (healthRes.ok) {
+        const health = (await healthRes.json()) as { liveWsSupported?: boolean };
+        if (health.liveWsSupported === false) {
+          liveWsSupported = false;
         }
-      } catch {
-        // fallback to generic message below
       }
-      const codeSuffix = closeCode && closeCode !== 1000 ? `（代码 ${closeCode}）` : '';
-      setErrorMsg(
-        `无法连接 Gemini Live 实时语音通道${codeSuffix}，可能是代理限制 WebSocket 升级或当前 API Key 无 Live 权限；可改用“点击录音说话”或文字对话模式。`,
+    } catch {
+      // Keep liveWsSupported true and let WS try, then fall back cleanly on error
+    }
+
+    if (!liveWsSupported) {
+      await startContinuousVadCall(
+        '已自动启用「智能连续语音连麦」：无需手动按键，直接开口说话即可自动断句、流式回复与实时纠错评分。',
       );
-    };
+      return;
+    }
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -870,6 +1199,32 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
       const wsProto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const ws = new WebSocket(`${wsProto}//${window.location.host}/ws/speaking-live`);
       liveWsRef.current = ws;
+
+      const fallbackFromWsToVad = async () => {
+        if (liveReadyRef.current || liveErrorReportedRef.current) return;
+        liveErrorReportedRef.current = true;
+        if (liveWsRef.current) {
+          try {
+            liveWsRef.current.close();
+          } catch {
+            // ignore
+          }
+          liveWsRef.current = null;
+        }
+        if (liveInputCtxRef.current) {
+          void liveInputCtxRef.current.close().catch(() => {});
+          liveInputCtxRef.current = null;
+        }
+        if (liveOutputCtxRef.current) {
+          void liveOutputCtxRef.current.close().catch(() => {});
+          liveOutputCtxRef.current = null;
+        }
+        setLiveOutputAnalyser(null);
+        await startContinuousVadCall(
+          'Live 直连通道暂不可用，已无缝切换为「智能连续语音连麦」（自动断句 + AI 语音回复 + 实时纠错评分）。',
+          stream,
+        );
+      };
 
       ws.onopen = () => {
         ws.send(
@@ -896,7 +1251,8 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
 
           if (msg.type === 'ready') {
             liveReadyRef.current = true;
-            setLiveStatus('active');
+            setVoiceCallMode('live_ws');
+            setCallModeNotice('Gemini Live 原生双工语音已接通，可直接自由开口对话并打断 AI。');
             const source = inputCtx.createMediaStreamSource(stream);
             const inAnalyser = inputCtx.createAnalyser();
             inAnalyser.fftSize = 256;
@@ -910,6 +1266,10 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
             processor.connect(inputCtx.destination);
             processor.onaudioprocess = (ev) => {
               if (ws.readyState !== WebSocket.OPEN) return;
+              if (isMicMutedRef.current) {
+                setLiveMicLevel(0);
+                return;
+              }
               const samples = ev.inputBuffer.getChannelData(0);
               let sumSq = 0;
               for (let i = 0; i < samples.length; i++) {
@@ -981,14 +1341,19 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
               liveNextPlayTimeRef.current = liveOutputCtxRef.current.currentTime;
             }
           } else if (msg.type === 'error') {
-            liveErrorReportedRef.current = true;
-            setErrorMsg(msg.message || 'Gemini Live 实时语音连接异常');
-            stopLiveSession();
-          } else if (msg.type === 'session_closed') {
-            if (!liveReadyRef.current && !liveErrorReportedRef.current) {
-              void diagnoseLiveFailure();
+            if (!liveReadyRef.current) {
+              void fallbackFromWsToVad();
+            } else {
+              liveErrorReportedRef.current = true;
+              setErrorMsg(msg.message || 'Gemini Live 实时语音连接异常');
+              stopLiveSession();
             }
-            stopLiveSession();
+          } else if (msg.type === 'session_closed') {
+            if (!liveReadyRef.current) {
+              void fallbackFromWsToVad();
+            } else {
+              stopLiveSession();
+            }
           }
         } catch {
           // ignore malformed WS frames
@@ -996,17 +1361,19 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
       };
 
       ws.onerror = () => {
-        if (!liveErrorReportedRef.current) {
-          void diagnoseLiveFailure();
+        if (!liveReadyRef.current) {
+          void fallbackFromWsToVad();
+        } else {
+          stopLiveSession();
         }
-        stopLiveSession();
       };
 
-      ws.onclose = (ev) => {
-        if (!liveReadyRef.current && !liveErrorReportedRef.current && ev.code !== 1000) {
-          void diagnoseLiveFailure(ev.code);
+      ws.onclose = () => {
+        if (!liveReadyRef.current) {
+          void fallbackFromWsToVad();
+        } else {
+          stopLiveSession();
         }
-        stopLiveSession();
       };
     } catch {
       setErrorMsg('未能获取麦克风权限，请在浏览器地址栏允许麦克风访问，或直接通过下方文字/录音继续。');
@@ -1138,11 +1505,25 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
     [messages],
   );
 
+  const expressionCoverage = useMemo(
+    () => evaluateTargetExpressionCoverage(messages, activeScenario.targetExpressions),
+    [messages, activeScenario.targetExpressions],
+  );
+
+  const sessionSummary = useMemo(
+    () => computeRoleplaySessionSummary(messages),
+    [messages],
+  );
+
   const waveformMode: RoleplayWaveformMode =
     liveStatus === 'connecting'
       ? 'live-connecting'
       : liveStatus === 'active'
-        ? 'live-active'
+        ? voiceCallMode === 'vad_continuous' && speakingAudioId !== null
+          ? 'ai-speaking'
+          : voiceCallMode === 'vad_continuous' && vadPhase === 'processing'
+            ? 'streaming'
+            : 'live-active'
         : isRecordingTurn
           ? 'recording'
           : speakingAudioId !== null
@@ -1152,7 +1533,15 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
               : 'idle';
 
   return (
-    <div className="space-y-5" data-testid="gemini-roleplay-panel">
+    <div
+      data-testid="gemini-roleplay-panel"
+      data-immersive={isImmersiveFocus ? 'true' : 'false'}
+      className={
+        isImmersiveFocus
+          ? 'fixed inset-0 z-50 bg-slate-50 overflow-y-auto p-4 sm:p-6 space-y-5'
+          : 'space-y-5'
+      }
+    >
       {/* Top Scenario & Voice Control Deck */}
       <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
@@ -1160,7 +1549,7 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
               <span className="inline-flex items-center gap-1 font-medium text-blue-700">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Gemini 语音交互 · 开放式角色扮演 & 实时流式纠错</span>
+                <span>沉浸式 AI 英语情景对话 · 自由连麦 & 实时纠错评分</span>
               </span>
               <span aria-hidden="true">·</span>
               <span>{activeScenario.sourceLabel}</span>
@@ -1199,7 +1588,7 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
               type="button"
               data-testid="roleplay-live-toggle-btn"
               onClick={() => void handleToggleLiveVoice()}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${
                 liveStatus === 'active'
                   ? 'bg-red-600 hover:bg-red-700 text-white'
                   : liveStatus === 'connecting'
@@ -1210,17 +1599,40 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
               {liveStatus === 'active' ? (
                 <>
                   <PhoneOff className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>结束 Live 实时语音</span>
+                  <span>结束自由连麦</span>
                 </>
               ) : liveStatus === 'connecting' ? (
                 <>
                   <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
-                  <span>正在连接 Gemini Live...</span>
+                  <span>正在接通麦克风连麦...</span>
                 </>
               ) : (
                 <>
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>开启 Live 实时语音通话</span>
+                  <span>开启自由连麦通话</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              data-testid="roleplay-immersive-toggle"
+              onClick={() => setIsImmersiveFocus((v) => !v)}
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 border transition-colors ${
+                isImmersiveFocus
+                  ? 'border-blue-600 bg-blue-50 text-blue-800'
+                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              {isImmersiveFocus ? (
+                <>
+                  <Minimize2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>退出沉浸模式</span>
+                </>
+              ) : (
+                <>
+                  <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>沉浸对话模式</span>
                 </>
               )}
             </button>
@@ -1229,7 +1641,7 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
               type="button"
               data-testid="roleplay-history-toggle-btn"
               onClick={() => setHistoryDrawerOpen(true)}
-              className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
             >
               <History className="w-3.5 h-3.5 text-blue-600" aria-hidden="true" />
               <span className="font-mono tabular-nums">历史复盘 ({historyRecords.length})</span>
@@ -1239,7 +1651,7 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
               type="button"
               data-testid="roleplay-reset-btn"
               onClick={() => resetConversationForScenario(activeScenario)}
-              className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg inline-flex items-center gap-1 whitespace-nowrap"
+              className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg inline-flex items-center gap-1 whitespace-nowrap shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>重新开局</span>
@@ -1343,25 +1755,100 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
           </form>
         )}
 
-        {/* Active Live Voice Status Bar */}
+        {/* Target Expressions Mission Tracker */}
+        {expressionCoverage.totalCount > 0 && (
+          <div
+            data-testid="roleplay-target-progress"
+            className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-slate-100 text-xs"
+          >
+            <div className="flex flex-wrap items-center gap-2 text-slate-600">
+              <span className="font-medium text-slate-800 whitespace-nowrap">
+                情景必练句型 ({expressionCoverage.usedCount}/{expressionCoverage.totalCount})
+              </span>
+              {expressionCoverage.items.map((item) => (
+                <button
+                  key={item.expression}
+                  type="button"
+                  onClick={() => setInputText((prev) => (prev ? `${prev} ${item.expression.replace('...', '')}` : item.expression.replace('...', '')))}
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border text-left transition-colors ${
+                    item.matched
+                      ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400'
+                  }`}
+                >
+                  {item.matched && <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />}
+                  <span>{item.expression}</span>
+                </button>
+              ))}
+            </div>
+            <span className="font-mono tabular-nums text-slate-500 whitespace-nowrap">
+              达成率 {expressionCoverage.completionPct}%
+            </span>
+          </div>
+        )}
+
+        {/* Active Free Voice Call Status Bar */}
         {liveStatus === 'active' && (
           <div
             data-testid="roleplay-live-banner"
             className="rounded-lg border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-emerald-900"
           >
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" aria-hidden="true" />
+              <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse shrink-0" aria-hidden="true" />
               <span className="font-medium">
-                Gemini Live 实时双工语音已接通（{voiceName}）— 请直接用英语自然开口对话
+                {callModeNotice ||
+                  (voiceCallMode === 'vad_continuous'
+                    ? vadPhase === 'speech_active'
+                      ? '检测到人声，停顿后将自动识别并纠错评分...'
+                      : vadPhase === 'processing'
+                        ? '正在流式生成角色回复与纠错诊断...'
+                        : vadPhase === 'ai_speaking'
+                          ? 'AI 语音回复中，播完后自动恢复聆听...'
+                          : `智能连续语音连麦聆听中（${voiceName}）— 请直接开口说英语`
+                    : `Gemini Live 实时双工语音已接通（${voiceName}）— 请直接用英语自然开口对话`)}
               </span>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-emerald-700">麦克风音量</span>
-              <div className="w-24 h-2 bg-emerald-200 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-emerald-600 transition-all duration-75"
-                  style={{ width: `${Math.round(liveMicLevel * 100)}%` }}
-                />
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                data-testid="roleplay-mic-mute-btn"
+                onClick={() => setIsMicMuted((m) => !m)}
+                className={`px-2.5 py-1 rounded-md border text-xs font-medium inline-flex items-center gap-1 whitespace-nowrap ${
+                  isMicMuted
+                    ? 'border-amber-300 bg-amber-100 text-amber-900'
+                    : 'border-emerald-300 bg-white text-emerald-800 hover:bg-emerald-100/50'
+                }`}
+              >
+                {isMicMuted ? (
+                  <>
+                    <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>已静音</span>
+                  </>
+                ) : (
+                  <>
+                    <Mic className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>静音</span>
+                  </>
+                )}
+              </button>
+              {voiceCallMode === 'vad_continuous' && vadPhase === 'speech_active' && (
+                <button
+                  type="button"
+                  data-testid="roleplay-vad-commit-btn"
+                  onClick={() => void commitVadUtteranceNow()}
+                  className="px-2.5 py-1 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium whitespace-nowrap"
+                >
+                  立即发送本句
+                </button>
+              )}
+              <div className="flex items-center gap-2">
+                <span className="text-emerald-700 whitespace-nowrap">麦克风音量</span>
+                <div className="w-20 h-2 bg-emerald-200 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-emerald-600 transition-all duration-75"
+                    style={{ width: `${Math.round(liveMicLevel * 100)}%` }}
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -1439,9 +1926,10 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
 
           {/* Message List */}
           <div
+            ref={chatScrollContainerRef}
             data-testid="roleplay-chat-stream"
             aria-live="polite"
-            className="p-5 space-y-4 min-h-[360px] max-h-[520px] overflow-y-auto"
+            className="p-4 sm:p-5 space-y-4 min-h-[210px] max-h-[460px] overflow-y-auto"
           >
             {messages.map((msg) => {
               const isUser = msg.role === 'user';
@@ -1573,7 +2061,6 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
               </div>
             )}
 
-            <div ref={messagesEndRef} />
           </div>
 
           {/* Dynamic Speech Waveform Visualizer + Starter Hints + Voice/Text Input Composer */}
@@ -1696,12 +2183,38 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
             )}
           </div>
 
+          {sessionSummary.evaluatedCount > 0 && (
+            <div
+              data-testid="roleplay-session-scoreboard"
+              className="grid grid-cols-3 gap-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-center"
+            >
+              <div>
+                <div className="text-[11px] text-slate-500">本场均分</div>
+                <div className="font-display text-lg font-bold font-mono tabular-nums text-blue-700">
+                  {sessionSummary.avgOverallScore}
+                </div>
+              </div>
+              <div>
+                <div className="text-[11px] text-slate-500">已评轮次</div>
+                <div className="font-display text-lg font-bold font-mono tabular-nums text-slate-900">
+                  {sessionSummary.evaluatedCount}
+                </div>
+              </div>
+              <div>
+                <div className="text-[11px] text-slate-500">累计纠错</div>
+                <div className="font-display text-lg font-bold font-mono tabular-nums text-amber-700">
+                  {sessionSummary.totalIssuesCount}
+                </div>
+              </div>
+            </div>
+          )}
+
           {!inspectedUserMessage ? (
             <div className="py-10 text-center space-y-2 text-xs text-slate-500">
               <Sparkles className="w-6 h-6 text-slate-300 mx-auto" aria-hidden="true" />
               <div className="font-medium text-slate-700">等待你的第一句英语开口</div>
               <p className="leading-relaxed max-w-xs mx-auto">
-                点击左侧「语音说话」、开启「Live 实时语音通话」或输入一句英语发送后，这里会实时流式展示你的评分与逐项纠错建议。
+                点击左侧「语音说话」、开启「自由连麦通话」或输入一句英语发送后，这里会实时流式展示你的评分与逐项纠错建议。
               </p>
             </div>
           ) : inspectedUserMessage.evaluating && !activeEval ? (
