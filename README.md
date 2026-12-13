@@ -1,11 +1,34 @@
-<div align="center">
+# English Master Builder — 初中英语智能学习与中考复习系统
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+本系统是一套基于现代 Web 技术（TypeScript + React + Tailwind CSS + JSON 数据分离 + SVG 教学动画 + Canvas 可视化 + IndexedDB / LocalStorage 本地持久化）构建的**初中七至九年级英语互动学习与中考复习平台**。
 
-  <h1>Built with AI Studio</h2>
+## 核心架构与第一阶段交付范围
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+按照“**先建系统框架与核心交互引擎，再逐册增量导入教材**”的工程原则，当前版本已完成：
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+1. **完整 14 板块学习框架**：
+   - 首页概览（真实统计数据看板、今日任务、六册入口）
+   - 教材同步学习中心（完整收录六册 44 个正式单元 + 七上 3 个 Starter Unit，及各册独立附录索引）
+   - 单词学习中心（音标、词性、例句、搭配、间隔重复算法 0/1/3/7/15/30 天、4 种互动练习、CSV 导出）
+   - 语法学习中心（五大语法知识树、通俗讲解模板、6 种交互式 SVG 动态语法图解）
+   - 发音与语音训练中心（26 字母、48 音标、SVG 口腔舌位/声带动画、自然拼读、音节重音、语流语调曲线、MediaRecorder + Canvas 实时录音波形对比）
+   - 听力、口语、阅读理解（逐句点击精讲）、英语写作（基础规则检查）
+   - 统一练习与自动判分引擎、错题本与薄弱点分析、学习报告（Canvas 图表）、可配置中考专项模拟与系统设置。
+2. **程序与教材数据分离**：
+   - 内置 JSON 数据集中存放于 `src/data/`（`curriculum.json`、`vocabulary.json`、`grammar.json`、`phonetics.json`、`skills.json`、`questions.json`）。
+   - 当前优先完成七年级上册 Starter Units 1-3 与 Unit 1-3 的首批示范关联内容；其余单元已完整建立目录索引并标记为「待导入正文」，支持在「系统设置」中直接通过 JSON 增量导入。
 
-</div>
+## 本地运行与构建
+
+```bash
+npm install
+npm run dev      # 启动本地开发服务（端口 3000）
+npm run lint     # TypeScript 类型检查
+npm run build    # 构建生产包 (dist/)
+```
+
+## 数据备份与恢复
+
+- **自动保存**：日常学习进度（单元状态、词汇记忆曲线、错题本、测验历史、学习时长日志）自动保存于浏览器 IndexedDB 与 LocalStorage。
+- **手动备份与还原**：进入左侧导航 **系统设置** → 点击 **导出学习数据备份 (JSON)** 下载存档；更换设备时点击 **从 JSON 备份恢复** 即可完整还原。
+- **安全与隐私提示**：语音预览调用浏览器内置 Web Speech API（非教材原版录音），麦克风录音仅在本地浏览器内存中回放对比，不上传第三方服务器。

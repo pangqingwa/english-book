@@ -1,0 +1,6 @@
+{
+  "name": "English Master Builder — 初中英语智能学习与中考复习系统",
+  "description": "初中七至九年级英语同步学习、国际音标发音训练、听说读写与中考专项复习互动学习平台。",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

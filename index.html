@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>English Master Builder — 初中英语智能学习与中考复习系统</title>
+    <meta
+      name="description"
+      content="初中七至九年级英语同步学习、国际音标发音训练、听说读写与中考专项复习互动学习平台。"
+    />
+    <meta
+      property="og:title"
+      content="English Master Builder — 初中英语智能学习与中考复习系统"
+    />
+    <meta
+      property="og:description"
+      content="初中七至九年级英语同步学习、国际音标发音训练、听说读写与中考专项复习互动学习平台。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var mode = window.localStorage.getItem('emb_theme_mode_v1');
+          if (mode === 'dark' || mode === 'eyecare') {
+            var root = document.documentElement;
+            root.setAttribute('data-theme', mode);
+            root.classList.add('dark');
+            if (mode === 'eyecare') root.classList.add('eyecare');
+            root.style.colorScheme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
