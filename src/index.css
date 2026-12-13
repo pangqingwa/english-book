@@ -425,7 +425,22 @@ html:is([data-theme="dark"], [data-theme="eyecare"]) :is(
   }
 }
 
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
 @media print {
+  html[data-vocab-print="true"],
+  html[data-vocab-print="true"] body,
+  html[data-vocab-print="true"] main,
+  html[data-mistake-print="true"],
+  html[data-mistake-print="true"] body,
+  html[data-mistake-print="true"] main {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
   body {
     background: #ffffff !important;
     color: #0f172a !important;
@@ -460,6 +475,7 @@ html:is([data-theme="dark"], [data-theme="eyecare"]) :is(
   html[data-mistake-print="true"] .vocab-print-page {
     box-shadow: none !important;
     border-color: transparent !important;
+    padding: 4mm !important;
     page-break-after: always;
     break-after: page;
   }
@@ -748,13 +764,118 @@ html:is([data-theme="dark"], [data-theme="eyecare"]) .vocab-paper-sheet .border-
   transform: scaleX(1);
 }
 
+/* ============================================================================
+ * Streak Flame Pulse & Achievement Medal Shimmer Animations
+ * ============================================================================ */
+@keyframes streakFlamePulse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(0, -1.5px, 0) scale(1.1);
+    opacity: 0.92;
+  }
+}
+
+@keyframes streakRingPing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes badgeMedalShimmer {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  45% {
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes badgeIconPop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.5;
+  }
+  65% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.streak-flame-pulse {
+  will-change: transform, opacity;
+  animation: streakFlamePulse 2.2s ease-in-out infinite;
+}
+
+.streak-ring-ping {
+  will-change: transform, opacity;
+  animation: streakRingPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.badge-medal-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.badge-medal-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.58) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: badgeMedalShimmer 4.2s ease-in-out infinite;
+}
+
+.badge-icon-pop {
+  animation: badgeIconPop 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .combo-particle-piece,
   .combo-callout-float,
   .morphology-particle-piece,
   .morphology-enter,
-  .morphology-highlight-pop {
+  .morphology-highlight-pop,
+  .streak-flame-pulse,
+  .streak-ring-ping,
+  .badge-icon-pop {
     animation: none !important;
+  }
+
+  .badge-medal-shimmer::after {
+    animation: none !important;
+    display: none;
   }
 
   .morphology-disclosure,

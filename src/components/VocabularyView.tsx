@@ -37,6 +37,7 @@ import {
 import { speakEnglishText, stopEnglishSpeech } from '../utils/audioSpeech';
 import { VocabMemoryCurveD3 } from './VocabMemoryCurveD3';
 import { VocabPrintCardsModal } from './VocabPrintCardsModal';
+import { VocabPrintStudio } from './VocabPrintStudio';
 import { VocabSwipeFlashcardDeck } from './VocabSwipeFlashcardDeck';
 import { VocabAudioDictationPanel } from './VocabAudioDictationPanel';
 import { VocabMorphologyCard } from './VocabMorphologyCard';
@@ -87,7 +88,8 @@ type PracticeMode =
   | 'spelling'
   | 'dictation'
   | 'morphology_quiz'
-  | 'morphology_game';
+  | 'morphology_game'
+  | 'print_sheet';
 
 const PAGE_SIZE = 50;
 
@@ -252,6 +254,7 @@ export const VocabularyView: React.FC<VocabularyViewProps> = ({
       mode === 'dictation' ||
       mode === 'morphology_quiz' ||
       mode === 'morphology_game' ||
+      mode === 'print_sheet' ||
       mode === 'spelling'
     ) {
       return [];
@@ -512,6 +515,7 @@ export const VocabularyView: React.FC<VocabularyViewProps> = ({
             { id: 'dictation', label: '听写自测' },
             { id: 'morphology_quiz', label: '词根测验' },
             { id: 'morphology_game', label: '构词闯关' },
+            { id: 'print_sheet', label: '打印排版' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -1103,6 +1107,21 @@ export const VocabularyView: React.FC<VocabularyViewProps> = ({
           comboAnimationsEnabled={comboAnimationsEnabled}
           onRecordVocabReview={onRecordVocabReview}
           onBackToBrowse={() => setMode('browse')}
+        />
+      ) : mode === 'print_sheet' ? (
+        <VocabPrintStudio
+          variant="inline"
+          vocabulary={vocabulary}
+          filteredWords={filteredWords}
+          vocabProgress={vocabProgress}
+          showPhoneticUs={showPhoneticUs}
+          initialLayout="pocket_single_sheet"
+          initialLockSinglePage
+          initialScope={
+            searchQuery.trim() || bookFilter !== 'all' || unitFilter !== 'all' || statusFilter !== 'all'
+              ? 'current_filter'
+              : 'unfamiliar'
+          }
         />
       ) : (
         /* Practice Modes */

@@ -1,7 +1,12 @@
 import type { VocabProgressRecord, VocabularyWord } from '../types/learning';
 
 export type VocabPrintScope = 'unfamiliar' | 'current_filter' | 'favorites' | 'hard';
-export type VocabPrintLayout = 'pocket_cards' | 'fold_cards' | 'study_sheet';
+export type VocabPrintLayout =
+  | 'pocket_single_sheet'
+  | 'mini_cards_single'
+  | 'pocket_cards'
+  | 'fold_cards'
+  | 'study_sheet';
 export type VocabDictationMode = 'none' | 'hide_meaning' | 'hide_word';
 
 export interface VocabPrintSelectionOptions {
@@ -22,6 +27,8 @@ export interface PocketCardPngRenderOptions {
   layout: VocabPrintLayout;
   showPhoneticUs: boolean;
   showExample: boolean;
+  showMorphology?: boolean;
+  getMorphologyHint?: (word: VocabularyWord) => string | undefined;
   dictationMode: VocabDictationMode;
   scopeLabel: string;
   pageNumber: number;
@@ -29,9 +36,49 @@ export interface PocketCardPngRenderOptions {
 }
 
 export function getCardsPerPage(layout: VocabPrintLayout): number {
-  if (layout === 'pocket_cards') return 8;
-  if (layout === 'fold_cards') return 6;
-  return 16;
+  switch (layout) {
+    case 'pocket_single_sheet':
+      return 24;
+    case 'mini_cards_single':
+      return 12;
+    case 'pocket_cards':
+      return 8;
+    case 'fold_cards':
+      return 6;
+    case 'study_sheet':
+      return 16;
+  }
+}
+
+export function getSinglePageMaxCount(layout: VocabPrintLayout): number {
+  return getCardsPerPage(layout);
+}
+
+export function isSinglePagePresetLayout(layout: VocabPrintLayout): boolean {
+  return layout === 'pocket_single_sheet' || layout === 'mini_cards_single';
+}
+
+export function slicePagesForSinglePageLock<T>(
+  pages: T[][],
+  lockSinglePage: boolean,
+): T[][] {
+  if (!lockSinglePage) return pages;
+  return pages.slice(0, 1);
+}
+
+export function getLayoutDisplayTitle(layout: VocabPrintLayout): string {
+  switch (layout) {
+    case 'pocket_single_sheet':
+      return '初中英语 · 随身背 A4 折叠单页（24词双栏）';
+    case 'mini_cards_single':
+      return '初中英语 · 迷你随身裁切卡单页（3×4 便携卡）';
+    case 'pocket_cards':
+      return '初中英语 · 便携式随身单词小卡片';
+    case 'fold_cards':
+      return '初中英语 · 对折双面记忆卡片';
+    case 'study_sheet':
+      return '初中英语 · A4 生词记忆与默写清单';
+  }
 }
 
 export function getPrintScopeLabel(scope: VocabPrintScope): string {
@@ -175,18 +222,19 @@ export function renderVocabPrintPageToPngDataUrl(
   // Header bar
   ctx.fillStyle = '#0F172A';
   ctx.font = 'bold 30px "Segoe UI", "PingFang SC", sans-serif';
-  const titleText =
-    options.layout === 'pocket_cards'
-      ? '初中英语 · 便携式随身单词小卡片'
-      : options.layout === 'fold_cards'
-        ? '初中英语 · 对折双面记忆卡片'
-        : '初中英语 · A4 生词记忆与默写清单';
+  const titleText = getLayoutDisplayTitle(options.layout);
   ctx.fillText(titleText, marginX, headerTop + 26);
 
   ctx.fillStyle = '#475569';
   ctx.font = '18px "Segoe UI", "PingFang SC", sans-serif';
+  const subtitleHint =
+    options.layout === 'pocket_single_sheet'
+      ? '沿中央蓝色虚线对折即可放入口袋或遮挡自测'
+      : options.layout === 'study_sheet'
+        ? '可勾选右栏复盘打卡'
+        : '沿虚线裁切即可随身背诵';
   ctx.fillText(
-    `${options.scopeLabel} · 第 ${options.pageNumber}/${options.totalPages} 页 · 本页 ${pageWords.length} 词 · 沿虚线裁切即可随身背诵`,
+    `${options.scopeLabel} · 第 ${options.pageNumber}/${options.totalPages} 页 · 本页 ${pageWords.length} 词 · ${subtitleHint}`,
     marginX,
     headerTop + 60,
   );
@@ -203,7 +251,179 @@ export function renderVocabPrintPageToPngDataUrl(
   const contentWidth = W - marginX * 2;
   const contentHeight = H - contentTop - 68;
 
-  if (options.layout === 'study_sheet') {
+  if (options.layout === 'pocket_single_sheet') {
+    const cols = 2;
+    const rows = 12;
+    const colGap = 36;
+    const colW = Math.floor((contentWidth - colGap) / cols);
+    const rowH = Math.floor(contentHeight / rows);
+    const centerX = marginX + contentWidth / 2;
+
+    // Outer light border & center blue fold crease
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(marginX, contentTop, contentWidth, rowH * rows);
+
+    ctx.save();
+    ctx.strokeStyle = '#3B82F6';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([7, 6]);
+    ctx.beginPath();
+    ctx.moveTo(centerX, contentTop - 8);
+    ctx.lineTo(centerX, contentTop + rowH * rows + 8);
+    ctx.stroke();
+    ctx.restore();
+
+    pageWords.slice(0, 24).forEach((word, idx) => {
+      const col = Math.floor(idx / rows);
+      const row = idx % rows;
+      const x = marginX + col * (colW + colGap);
+      const y = contentTop + row * rowH;
+      const globalNo = (options.pageNumber - 1) * 24 + idx + 1;
+      const rec = vocabProgress[word.id];
+
+      if (row % 2 === 1) {
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillRect(x + 2, y + 1, colW - 4, rowH - 2);
+      }
+
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x + 8, y + rowH);
+      ctx.lineTo(x + colW - 8, y + rowH);
+      ctx.stroke();
+
+      // Index badge
+      ctx.fillStyle = rec?.isHardWord || (rec?.wrongCount ?? 0) > 0 ? '#BE123C' : '#1D4ED8';
+      ctx.font = 'bold 14px monospace';
+      ctx.fillText(String(globalNo).padStart(2, '0'), x + 14, y + 32);
+
+      // Word
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 24px "Segoe UI", sans-serif';
+      const wordStr = options.dictationMode === 'hide_word' ? '___________' : truncatePrintText(word.word, 16);
+      ctx.fillText(wordStr, x + 48, y + 34);
+
+      // IPA
+      ctx.fillStyle = '#64748B';
+      ctx.font = '14px monospace';
+      const ipaText = options.showPhoneticUs && word.ipaUs ? `${word.ipa} 美${word.ipaUs}` : word.ipa;
+      ctx.fillText(truncatePrintText(ipaText || '', 26), x + 48, y + 58);
+
+      // POS + Meaning
+      ctx.fillStyle = '#1E293B';
+      ctx.font = '18px "Segoe UI", "PingFang SC", sans-serif';
+      const meaningText =
+        options.dictationMode === 'hide_meaning'
+          ? `${word.pos} _________________`
+          : truncatePrintText(`${word.pos} ${word.meaningZh}`, 24);
+      ctx.fillText(meaningText, x + 48, y + 86);
+
+      // Optional morphology / example cue on bottom line
+      const cue =
+        (options.showMorphology ? options.getMorphologyHint?.(word) : undefined) ||
+        (options.showExample && word.exampleEn ? word.exampleEn : '');
+      if (cue) {
+        ctx.fillStyle = '#64748B';
+        ctx.font = '13px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(truncatePrintText(cue, 34), x + 48, y + 108);
+      }
+
+      // 3 compact checkboxes on the right edge
+      for (let b = 0; b < 3; b++) {
+        ctx.strokeStyle = '#94A3B8';
+        ctx.strokeRect(x + colW - 84 + b * 24, y + 18, 16, 16);
+      }
+    });
+  } else if (options.layout === 'mini_cards_single') {
+    const cols = 3;
+    const rows = 4;
+    const gapX = 18;
+    const gapY = 18;
+    const cardW = Math.floor((contentWidth - gapX * (cols - 1)) / cols);
+    const cardH = Math.floor((contentHeight - gapY * (rows - 1)) / rows);
+
+    pageWords.slice(0, 12).forEach((word, idx) => {
+      const col = idx % cols;
+      const row = Math.floor(idx / cols);
+      const x = marginX + col * (cardW + gapX);
+      const y = contentTop + row * (cardH + gapY);
+      const rec = vocabProgress[word.id];
+      const globalNo = (options.pageNumber - 1) * 12 + idx + 1;
+
+      ctx.save();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(x, y, cardW, cardH);
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([7, 5]);
+      ctx.strokeRect(x, y, cardW, cardH);
+      ctx.restore();
+
+      ctx.fillStyle = '#EFF6FF';
+      ctx.fillRect(x + 14, y + 14, 72, 24);
+      ctx.fillStyle = '#1D4ED8';
+      ctx.font = 'bold 13px monospace';
+      ctx.fillText(`#${String(globalNo).padStart(2, '0')} ${word.bookId.toUpperCase()}`, x + 20, y + 31);
+
+      if (rec?.isHardWord || (rec?.wrongCount ?? 0) > 0) {
+        ctx.fillStyle = '#FEF2F2';
+        ctx.fillRect(x + cardW - 76, y + 14, 62, 24);
+        ctx.fillStyle = '#BE123C';
+        ctx.font = 'bold 12px "Segoe UI", "PingFang SC", sans-serif';
+        ctx.fillText(rec?.isHardWord ? '难词' : `错${rec?.wrongCount}次`, x + cardW - 68, y + 31);
+      }
+
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 28px "Segoe UI", sans-serif';
+      const wordStr = options.dictationMode === 'hide_word' ? '___________' : truncatePrintText(word.word, 16);
+      ctx.fillText(wordStr, x + 16, y + 82);
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '15px monospace';
+      const ipaText = options.showPhoneticUs && word.ipaUs ? `${word.ipa} 美${word.ipaUs}` : word.ipa;
+      ctx.fillText(truncatePrintText(ipaText || '—', 24), x + 16, y + 112);
+
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x + 16, y + 130);
+      ctx.lineTo(x + cardW - 16, y + 130);
+      ctx.stroke();
+
+      ctx.fillStyle = '#1E293B';
+      ctx.font = 'bold 18px "Segoe UI", "PingFang SC", sans-serif';
+      const meaningText =
+        options.dictationMode === 'hide_meaning'
+          ? `${word.pos} ______________`
+          : `${word.pos} ${word.meaningZh}`;
+      const meaningLines = wrapCanvasText(ctx, meaningText, cardW - 32, 2);
+      meaningLines.forEach((line, lIdx) => {
+        ctx.fillText(line, x + 16, y + 160 + lIdx * 24);
+      });
+
+      const cue =
+        (options.showMorphology ? options.getMorphologyHint?.(word) : undefined) ||
+        (options.showExample && word.exampleEn ? word.exampleEn : '');
+      if (cue) {
+        ctx.fillStyle = '#475569';
+        ctx.font = '13px "Segoe UI", "PingFang SC", sans-serif';
+        const cueLines = wrapCanvasText(ctx, cue, cardW - 32, 2);
+        cueLines.forEach((line, lIdx) => {
+          ctx.fillText(line, x + 16, y + 224 + lIdx * 18);
+        });
+      }
+
+      ctx.fillStyle = '#64748B';
+      ctx.font = '12px "Segoe UI", "PingFang SC", sans-serif';
+      ctx.fillText('背诵打卡：', x + 16, y + cardH - 18);
+      for (let b = 0; b < 3; b++) {
+        ctx.strokeStyle = '#94A3B8';
+        ctx.strokeRect(x + 84 + b * 24, y + cardH - 31, 15, 15);
+      }
+    });
+  } else if (options.layout === 'study_sheet') {
     const rowCount = Math.max(16, pageWords.length);
     const rowH = Math.min(88, Math.floor(contentHeight / (rowCount + 1)));
 

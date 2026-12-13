@@ -41,9 +41,12 @@ import { PronunciationTrendD3 } from './PronunciationTrendD3';
 import { KnowledgeMasteryPanel } from './KnowledgeMasteryPanel';
 import { KnowledgeBubbleMapD3 } from './KnowledgeBubbleMapD3';
 import { WeeklyOverviewRechartsCard } from './WeeklyOverviewRechartsCard';
+import { SkillMasteryRadarCard } from './SkillMasteryRadarCard';
+import { loadRoleplayHistorySync } from '../utils/speakingRoleplayHistory';
 import type { QuizLaunchPreset } from './UnifiedQuizView';
 
 interface ReportViewProps {
+  studentId?: string;
   studentName?: string;
   dailyGoalMinutes?: number;
   bundle?: BaseCurriculumBundle;
@@ -55,6 +58,14 @@ interface ReportViewProps {
   unitProgress: Record<string, UnitProgressState>;
   vocabProgress: Record<string, VocabProgressRecord>;
   completedGrammarIds?: string[];
+  practicedPhonemeIds?: string[];
+  totalPhonemesCount?: number;
+  completedListeningIds?: string[];
+  totalListeningsCount?: number;
+  completedReadingIds?: string[];
+  totalReadingsCount?: number;
+  savedWritings?: Record<string, { text: string; updatedAt: number }>;
+  totalWritingPromptsCount?: number;
   mistakes: MistakeRecord[];
   quizAttempts: QuizAttemptRecord[];
   studyLogs: StudySessionLog[];
@@ -67,6 +78,7 @@ interface ReportViewProps {
 }
 
 export const ReportView: React.FC<ReportViewProps> = ({
+  studentId,
   studentName = '初中同学',
   dailyGoalMinutes = 30,
   bundle,
@@ -78,6 +90,14 @@ export const ReportView: React.FC<ReportViewProps> = ({
   unitProgress,
   vocabProgress,
   completedGrammarIds = [],
+  practicedPhonemeIds = [],
+  totalPhonemesCount = 0,
+  completedListeningIds = [],
+  totalListeningsCount = 0,
+  completedReadingIds = [],
+  totalReadingsCount = 0,
+  savedWritings = {},
+  totalWritingPromptsCount = 0,
   mistakes,
   quizAttempts,
   studyLogs,
@@ -142,10 +162,18 @@ export const ReportView: React.FC<ReportViewProps> = ({
         )
       : 0;
 
+  const roleplaySessionsCount = useMemo(
+    () => loadRoleplayHistorySync(studentId).length,
+    [studentId],
+  );
+
   const hasAnyData =
     studyLogs.length > 0 ||
     quizAttempts.length > 0 ||
     pronunciationScores.length > 0 ||
+    completedListeningIds.length > 0 ||
+    completedReadingIds.length > 0 ||
+    Object.keys(savedWritings).length > 0 ||
     Object.keys(vocabProgress).length > 0 ||
     Object.keys(unitProgress).length > 0;
 
@@ -464,6 +492,30 @@ export const ReportView: React.FC<ReportViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* 六维英语能力雷达图 (Recharts RadarChart) */}
+      <SkillMasteryRadarCard
+        completedListeningIds={completedListeningIds}
+        totalListenings={totalListeningsCount || bundle?.listenings.length || 0}
+        practicedPhonemeIds={practicedPhonemeIds}
+        totalPhonemes={totalPhonemesCount || bundle?.phonemes.length || 0}
+        pronunciationScores={pronunciationScores}
+        roleplaySessionsCount={roleplaySessionsCount}
+        completedReadingIds={completedReadingIds}
+        totalReadings={totalReadingsCount || bundle?.readings.length || 0}
+        savedWritings={savedWritings}
+        totalWritingPrompts={totalWritingPromptsCount || bundle?.writingPrompts.length || 0}
+        vocabProgress={vocabProgress}
+        totalVocabCount={vocabulary.length}
+        completedGrammarIds={completedGrammarIds}
+        totalGrammarCount={grammar.length}
+        mistakes={mistakes}
+        quizAttempts={quizAttempts}
+        studyLogs={studyLogs}
+        knowledgeMastery={mergedKnowledgeMastery}
+        knowledgeCatalog={knowledgeCatalog}
+        onNavigateModule={onNavigateModule}
+      />
 
       {/* 本周学习概览 (Recharts 7日学习时长趋势与学习强度分布) */}
       <WeeklyOverviewRechartsCard

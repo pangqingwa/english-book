@@ -2098,12 +2098,24 @@ ${cleanOrigExp ? `【基础解析参考】${cleanOrigExp}` : ''}`,
 
   const httpServer = http.createServer(app);
 
+  // Diagnostic check for Gemini Live availability (booleans only, never exposes keys)
+  app.get('/api/speaking/live-health', (_req, res) => {
+    const geminiKey = getGeminiApiKey();
+    res.json({
+      ok: true,
+      hasGeminiKey: Boolean(geminiKey),
+      isVertexExpressKey: geminiKey ? isVertexExpressKey(geminiKey) : false,
+      hmrDisabled: process.env.DISABLE_HMR === 'true',
+    });
+  });
+
   // WebSocket bridge for Gemini Live API (gemini-4-live) real-time duplex voice roleplay
   const speakingLiveWss = new WebSocketServer({ noServer: true });
 
   speakingLiveWss.on('connection', (clientWs: WebSocket) => {
     let liveSession: Awaited<ReturnType<GoogleGenAI['live']['connect']>> | null = null;
     let isClosing = false;
+    let sessionTerminated = false;
 
     const safeSend = (payload: unknown) => {
       if (clientWs.readyState === clientWs.OPEN) {
@@ -2114,6 +2126,7 @@ ${cleanOrigExp ? `【基础解析参考】${cleanOrigExp}` : ''}`,
     const cleanup = () => {
       if (isClosing) return;
       isClosing = true;
+      sessionTerminated = true;
       if (liveSession) {
         try {
           liveSession.close();
@@ -2147,7 +2160,7 @@ ${cleanOrigExp ? `【基础解析参考】${cleanOrigExp}` : ''}`,
           if (!geminiKey) {
             safeSend({
               type: 'error',
-              message: 'Gemini Live 实时语音对话需要有效的 GEMINI_API_KEY，请在 Settings > Secrets 中配置。',
+              message: 'Gemini Live 实时语音对话需要有效的 GEMINI_API_KEY，请在 Settings > Secrets 中配置（当前可先使用「语音说话」或文字对话）。',
             });
             clientWs.close();
             return;
@@ -2173,7 +2186,7 @@ ${cleanOrigExp ? `【基础解析参考】${cleanOrigExp}` : ''}`,
             targetExpressions: Array.isArray(msg.targetExpressions) ? msg.targetExpressions : [],
           });
 
-          liveSession = await liveAi.live.connect({
+          const connectedSession = await liveAi.live.connect({
             model: 'gemini-4-live',
             config: {
               responseModalities: [Modality.AUDIO],
@@ -2216,17 +2229,44 @@ ${cleanOrigExp ? `【基础解析参考】${cleanOrigExp}` : ''}`,
                 }
               },
               onerror: (errEvent) => {
+                sessionTerminated = true;
                 safeSend({
                   type: 'error',
-                  message: `Gemini Live 连接异常：${String(errEvent?.message ?? '请稍后重试')}`,
+                  message: `Gemini Live 上游连接异常：${String(errEvent?.message ?? '请检查 API 密钥或网络环境，可先改用「语音说话」模式')}`,
                 });
               },
-              onclose: () => {
-                safeSend({ type: 'session_closed' });
+              onclose: (closeEvent) => {
+                sessionTerminated = true;
+                const code = (closeEvent as { code?: number } | undefined)?.code;
+                const reason = String((closeEvent as { reason?: string } | undefined)?.reason ?? '').trim();
+                if (code === 1008 || /api key|permission|unauthenticated|quota/i.test(reason)) {
+                  safeSend({
+                    type: 'error',
+                    message:
+                      'Gemini Live 实时语音鉴权未通过（GEMINI_API_KEY 无效、未开通 Live API 权限或配额受限），请检查 Settings > Secrets 密钥配置；目前可先使用「语音说话」或文字对话。',
+                  });
+                } else if (code && code !== 1000 && code !== 1005) {
+                  safeSend({
+                    type: 'error',
+                    message: `Gemini Live 实时语音通道已关闭（错误码 ${code}${reason ? `：${reason}` : ''}），建议改用「语音说话」或文字对话模式。`,
+                  });
+                } else {
+                  safeSend({ type: 'session_closed' });
+                }
               },
             },
           });
 
+          if (sessionTerminated || isClosing || clientWs.readyState !== clientWs.OPEN) {
+            try {
+              connectedSession.close();
+            } catch {
+              // ignore
+            }
+            return;
+          }
+
+          liveSession = connectedSession;
           safeSend({ type: 'ready', voiceName });
           return;
         }
@@ -2249,11 +2289,13 @@ ${cleanOrigExp ? `【基础解析参考】${cleanOrigExp}` : ''}`,
 
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
+    const hmrDisabled = process.env.DISABLE_HMR === 'true';
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
         allowedHosts: true,
-        ws: { server: httpServer },
+        hmr: hmrDisabled ? false : { server: httpServer },
+        ws: hmrDisabled ? false : undefined,
       },
       appType: 'spa',
     });

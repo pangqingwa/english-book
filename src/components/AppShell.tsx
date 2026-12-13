@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  ArrowRight,
+  Award,
   BookOpen,
   BookMarked,
   Brain,
@@ -7,6 +9,7 @@ import {
   ChevronRight,
   ClipboardCheck,
   FileText,
+  Flame,
   GraduationCap,
   Headphones,
   Home,
@@ -34,6 +37,9 @@ import type {
   ThemeMode,
   VocabularyWord,
 } from '../types/learning';
+import type { AchievementBadge } from '../utils/achievements';
+import { computeStreakMilestoneSummary } from '../utils/streakMotivation';
+import { renderBadgeIcon } from './AchievementsPanel';
 import { GlobalQuickSearch } from './GlobalQuickSearch';
 
 export interface NavItemConfig {
@@ -76,6 +82,10 @@ interface AppShellProps {
   grammar?: GrammarPoint[];
   onSelectVocabWord?: (word: VocabularyWord) => void;
   onSelectGrammarPoint?: (point: GrammarPoint) => void;
+  streakDays?: number;
+  studiedToday?: boolean;
+  achievementBadges?: AchievementBadge[];
+  animationsEnabled?: boolean;
   children: React.ReactNode;
 }
 
@@ -94,14 +104,43 @@ export const AppShell: React.FC<AppShellProps> = ({
   grammar = [],
   onSelectVocabWord,
   onSelectGrammarPoint,
+  streakDays = 0,
+  studiedToday = false,
+  achievementBadges = [],
+  animationsEnabled = true,
   children,
 }) => {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [streakPopoverOpen, setStreakPopoverOpen] = useState(false);
+  const streakPopoverRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!streakPopoverOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (
+        streakPopoverRef.current &&
+        !streakPopoverRef.current.contains(e.target as Node)
+      ) {
+        setStreakPopoverOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setStreakPopoverOpen(false);
+    };
+    window.addEventListener('mousedown', handlePointerDown);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('mousedown', handlePointerDown);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [streakPopoverOpen]);
 
   const activeNav = NAV_ITEMS.find((n) => n.id === activeSection) ?? NAV_ITEMS[0];
   const currentBook = books.find((b) => b.id === currentBookId);
   const isNight = themeMode === 'dark' || themeMode === 'eyecare';
+  const unlockedBadges = achievementBadges.filter((b) => b.unlocked);
+  const streakMilestone = computeStreakMilestoneSummary(streakDays, studiedToday);
 
   const handleNavClick = (id: NavSectionId) => {
     onSelectSection(id);
@@ -323,6 +362,132 @@ export const AppShell: React.FC<AppShellProps> = ({
                 </span>
               </button>
             )}
+
+            {/* Compact Animated Streak & Badge Header Trigger */}
+            <div ref={streakPopoverRef} className="relative">
+              <button
+                type="button"
+                data-testid="header-streak-badge-trigger"
+                aria-expanded={streakPopoverOpen}
+                aria-label={`连续打卡 ${streakDays} 天，已获 ${unlockedBadges.length} 枚勋章`}
+                onClick={() => setStreakPopoverOpen((v) => !v)}
+                className={`px-2 sm:px-2.5 py-1.5 text-xs font-medium rounded-lg border inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-blue-600 ${
+                  streakDays > 0
+                    ? 'bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100'
+                    : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                <Flame
+                  className={`w-3.5 h-3.5 shrink-0 ${
+                    streakDays > 0
+                      ? `text-amber-500 fill-amber-500 ${animationsEnabled ? 'streak-flame-pulse' : ''}`
+                      : 'text-slate-400'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span className="font-mono tabular-nums font-bold">{streakDays}</span>
+                <span className="hidden sm:inline">天</span>
+                <span className="text-slate-300 hidden md:inline" aria-hidden="true">·</span>
+                <Award className="w-3.5 h-3.5 text-indigo-600 hidden md:inline shrink-0" aria-hidden="true" />
+                <span className="hidden md:inline font-mono tabular-nums">
+                  {unlockedBadges.length}勋章
+                </span>
+              </button>
+
+              {streakPopoverOpen && (
+                <div
+                  data-testid="header-streak-badge-popover"
+                  role="dialog"
+                  aria-label="连续打卡与勋章速览"
+                  className="absolute right-0 mt-2 w-72 sm:w-80 bg-white border border-slate-200 rounded-xl shadow-lg p-4 z-50 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center">
+                        <Flame
+                          className={`w-4 h-4 ${
+                            streakDays > 0 ? 'text-amber-500 fill-amber-500' : 'text-slate-400'
+                          }`}
+                        />
+                      </div>
+                      <div>
+                        <div className="text-sm font-bold text-slate-900 tabular-nums">
+                          连续打卡 {streakDays} 天
+                        </div>
+                        <div className="text-[11px] text-slate-500">{streakMilestone.tierTitle}</div>
+                      </div>
+                    </div>
+                    <span
+                      className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
+                        studiedToday
+                          ? 'bg-emerald-50 text-emerald-700'
+                          : 'bg-slate-100 text-slate-600'
+                      }`}
+                    >
+                      {studiedToday ? '今日已打卡' : '今日待打卡'}
+                    </span>
+                  </div>
+
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    {streakMilestone.encouragementMessage}
+                  </p>
+
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between text-[11px] text-slate-500 tabular-nums">
+                      <span>距 {streakMilestone.nextMilestoneDays} 天里程碑</span>
+                      <span className="font-mono font-semibold text-slate-800">
+                        {streakMilestone.milestoneProgressPct}%
+                      </span>
+                    </div>
+                    <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-amber-500 rounded-full"
+                        style={{ width: `${streakMilestone.milestoneProgressPct}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-100 space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-slate-800">
+                        已点亮勋章 ({unlockedBadges.length}/{achievementBadges.length})
+                      </span>
+                    </div>
+                    {unlockedBadges.length > 0 ? (
+                      <div className="flex flex-wrap gap-1.5">
+                        {unlockedBadges.slice(0, 4).map((b) => (
+                          <span
+                            key={b.id}
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-medium bg-amber-50 text-amber-800 border-amber-200 ${
+                              animationsEnabled ? 'badge-medal-shimmer' : ''
+                            }`}
+                          >
+                            {renderBadgeIcon(b.iconKey, 'w-3 h-3')}
+                            <span>{b.title}</span>
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="text-[11px] text-slate-500">
+                        完成日常训练即可点亮首枚勋章，去仪表盘查看解锁条件！
+                      </div>
+                    )}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStreakPopoverOpen(false);
+                      onSelectSection('dashboard');
+                    }}
+                    className="w-full py-2 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <span>前往仪表盘查看勋章墙</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              )}
+            </div>
 
             <button
               type="button"

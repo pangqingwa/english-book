@@ -1,8 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
+  BookmarkCheck,
   Bot,
   CheckCircle2,
+  FileJson,
+  FileText,
+  History,
   Loader2,
   Mic,
   MicOff,
@@ -10,6 +14,7 @@ import {
   PhoneOff,
   Plus,
   RotateCcw,
+  Save,
   Send,
   Sparkles,
   Square,
@@ -32,6 +37,20 @@ import {
   type RoleplayTurnEvaluation,
   type RoleplayVoiceName,
 } from '../utils/speakingRoleplay';
+import {
+  buildRoleplayExportFilename,
+  buildRoleplaySessionRecord,
+  buildScenarioPresetFromHistoryRecord,
+  clearRoleplayHistorySync,
+  deleteRoleplayHistoryRecord,
+  formatRoleplaySessionAsJson,
+  formatRoleplaySessionAsMarkdown,
+  loadRoleplayHistorySync,
+  upsertRoleplaySessionRecord,
+  type RoleplaySessionRecord,
+} from '../utils/speakingRoleplayHistory';
+import { RoleplayVoiceWaveform, type RoleplayWaveformMode } from './RoleplayVoiceWaveform';
+import { RoleplayHistoryDrawer } from './RoleplayHistoryDrawer';
 
 interface BrowserSpeechRecognitionLike {
   lang: string;
@@ -47,6 +66,7 @@ interface BrowserSpeechRecognitionLike {
 
 export interface GeminiRoleplayPanelProps {
   linkedScenario?: SpeakingScenario;
+  studentId?: string;
   ttsRate: number;
   onTurnEvaluated?: (result: {
     scenarioTitle: string;
@@ -54,6 +74,18 @@ export interface GeminiRoleplayPanelProps {
     spokenText: string;
     feedbackZh: string;
   }) => void;
+}
+
+function triggerFileDownload(filename: string, content: string, mimeType: string) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function formatClockNow(): string {
@@ -78,6 +110,7 @@ function blobToBase64DataUrl(blob: Blob): Promise<string> {
 
 export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
   linkedScenario,
+  studentId,
   ttsRate,
   onTurnEvaluated,
 }) => {
@@ -137,8 +170,14 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
   const [isRecordingTurn, setIsRecordingTurn] = useState(false);
   const [recordingSec, setRecordingSec] = useState(0);
   const [speakingAudioId, setSpeakingAudioId] = useState<string | null>(null);
+  const [turnInputAnalyser, setTurnInputAnalyser] = useState<AnalyserNode | null>(null);
+  const [ttsOutputAnalyser, setTtsOutputAnalyser] = useState<AnalyserNode | null>(null);
+  const [liveInputAnalyser, setLiveInputAnalyser] = useState<AnalyserNode | null>(null);
+  const [liveOutputAnalyser, setLiveOutputAnalyser] = useState<AnalyserNode | null>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
+  const turnInputCtxRef = useRef<AudioContext | null>(null);
+  const ttsCtxRef = useRef<AudioContext | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const recognitionRef = useRef<BrowserSpeechRecognitionLike | null>(null);
   const liveTranscriptPreviewRef = useRef('');
@@ -146,6 +185,15 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
   const ttsAudioCacheRef = useRef<Map<string, string>>(new Map());
   const streamAbortRef = useRef<AbortController | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+
+  // Roleplay session history & export state
+  const [activeSessionId, setActiveSessionId] = useState<string>(() => `rp-sess-${Date.now()}`);
+  const sessionCreatedAtRef = useRef<number>(Date.now());
+  const [historyRecords, setHistoryRecords] = useState<RoleplaySessionRecord[]>(() =>
+    loadRoleplayHistorySync(studentId),
+  );
+  const [historyDrawerOpen, setHistoryDrawerOpen] = useState(false);
+  const [saveFeedbackText, setSaveFeedbackText] = useState<string | null>(null);
 
   // Gemini Live WebSocket duplex voice state
   const [liveStatus, setLiveStatus] = useState<'idle' | 'connecting' | 'active'>('idle');
@@ -160,17 +208,42 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
   const liveNextPlayTimeRef = useRef(0);
   const liveUserTranscriptBufRef = useRef('');
   const liveAiTranscriptBufRef = useRef('');
+  const liveReadyRef = useRef(false);
+  const liveErrorReportedRef = useRef(false);
   const messagesRef = useRef<RoleplayMessage[]>(messages);
 
   useEffect(() => {
     messagesRef.current = messages;
   }, [messages]);
 
+  useEffect(() => {
+    setHistoryRecords(loadRoleplayHistorySync(studentId));
+  }, [studentId]);
+
+  // Auto-save active conversation to student-scoped local history once the student has spoken at least once
+  useEffect(() => {
+    const hasStudentTurn = messages.some((m) => m.role === 'user' && Boolean(m.textEn.trim()));
+    const stillStreaming = messages.some((m) => m.streaming);
+    if (!hasStudentTurn || stillStreaming) return;
+    const record = buildRoleplaySessionRecord({
+      sessionId: activeSessionId,
+      scenario: activeScenario,
+      voiceName,
+      messages,
+      createdAt: sessionCreatedAtRef.current,
+    });
+    if (!record) return;
+    const updated = upsertRoleplaySessionRecord(record, studentId);
+    setHistoryRecords(updated);
+  }, [messages, activeSessionId, activeScenario, voiceName, studentId]);
+
   // Reset conversation smoothly when switching scenarios
   const resetConversationForScenario = (scenario: RoleplayScenarioPreset) => {
     streamAbortRef.current?.abort();
     stopLiveSession();
     stopTurnPlayback();
+    setActiveSessionId(`rp-sess-${Date.now()}`);
+    sessionCreatedAtRef.current = Date.now();
     setMessages([
       {
         id: `ai-open-${Date.now()}`,
@@ -185,6 +258,7 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
     setErrorMsg(null);
     setEvalStageMessage(null);
     setIsStreaming(false);
+    setSaveFeedbackText(null);
   };
 
   useEffect(() => {
@@ -199,6 +273,14 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
     return () => window.clearInterval(id);
   }, [isRecordingTurn]);
 
+  const stopTurnInputAudioGraph = () => {
+    setTurnInputAnalyser(null);
+    if (turnInputCtxRef.current) {
+      void turnInputCtxRef.current.close().catch(() => {});
+      turnInputCtxRef.current = null;
+    }
+  };
+
   const stopTurnPlayback = () => {
     stopEnglishSpeech();
     if (activeHtmlAudioRef.current) {
@@ -209,6 +291,11 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
         // ignore
       }
       activeHtmlAudioRef.current = null;
+    }
+    setTtsOutputAnalyser(null);
+    if (ttsCtxRef.current) {
+      void ttsCtxRef.current.close().catch(() => {});
+      ttsCtxRef.current = null;
     }
     setSpeakingAudioId(null);
   };
@@ -226,6 +313,8 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
       liveMicStreamRef.current.getTracks().forEach((t) => t.stop());
       liveMicStreamRef.current = null;
     }
+    setLiveInputAnalyser(null);
+    setLiveOutputAnalyser(null);
     if (liveInputCtxRef.current) {
       void liveInputCtxRef.current.close().catch(() => {});
       liveInputCtxRef.current = null;
@@ -245,6 +334,7 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
     liveNextPlayTimeRef.current = 0;
     liveUserTranscriptBufRef.current = '';
     liveAiTranscriptBufRef.current = '';
+    liveReadyRef.current = false;
     setLiveInputInterim('');
     setLiveOutputInterim('');
     setLiveMicLevel(0);
@@ -256,6 +346,7 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
       streamAbortRef.current?.abort();
       stopLiveSession();
       stopTurnPlayback();
+      stopTurnInputAudioGraph();
       if (mediaStreamRef.current) {
         mediaStreamRef.current.getTracks().forEach((t) => t.stop());
       }
@@ -269,6 +360,34 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
     };
   }, []);
 
+  const playDataUrlAudioWithAnalyser = async (dataUrl: string) => {
+    const audio = new Audio(dataUrl);
+    activeHtmlAudioRef.current = audio;
+    audio.onended = () => stopTurnPlayback();
+    audio.onerror = () => stopTurnPlayback();
+
+    try {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (AudioCtx) {
+        const ctx = new AudioCtx();
+        ttsCtxRef.current = ctx;
+        const src = ctx.createMediaElementSource(audio);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.78;
+        src.connect(analyser);
+        analyser.connect(ctx.destination);
+        setTtsOutputAnalyser(analyser);
+      }
+    } catch {
+      setTtsOutputAnalyser(null);
+    }
+
+    await audio.play();
+  };
+
   const playGeminiVoiceOrFallback = async (text: string, audioKey: string) => {
     const clean = text.trim();
     if (!clean) return;
@@ -278,16 +397,14 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
     const cacheKey = `${voiceName}::${clean}`;
     const cachedUrl = ttsAudioCacheRef.current.get(cacheKey);
     if (cachedUrl) {
-      const audio = new Audio(cachedUrl);
-      activeHtmlAudioRef.current = audio;
-      audio.onended = () => setSpeakingAudioId(null);
-      audio.onerror = () => setSpeakingAudioId(null);
-      void audio.play().catch(() => {
+      try {
+        await playDataUrlAudioWithAnalyser(cachedUrl);
+      } catch {
         speakEnglishText(clean, ttsRate, undefined, {
-          onEnd: () => setSpeakingAudioId(null),
-          onError: () => setSpeakingAudioId(null),
+          onEnd: () => stopTurnPlayback(),
+          onError: () => stopTurnPlayback(),
         });
-      });
+      }
       return;
     }
 
@@ -309,11 +426,7 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
       if (resp.ok && data.audioBase64) {
         const dataUrl = `data:${data.mimeType || 'audio/wav'};base64,${data.audioBase64}`;
         ttsAudioCacheRef.current.set(cacheKey, dataUrl);
-        const audio = new Audio(dataUrl);
-        activeHtmlAudioRef.current = audio;
-        audio.onended = () => setSpeakingAudioId(null);
-        audio.onerror = () => setSpeakingAudioId(null);
-        await audio.play();
+        await playDataUrlAudioWithAnalyser(dataUrl);
         return;
       }
     } catch {
@@ -601,6 +714,25 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       mediaStreamRef.current = stream;
+
+      try {
+        const AudioCtx =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          turnInputCtxRef.current = ctx;
+          const src = ctx.createMediaStreamSource(stream);
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 256;
+          analyser.smoothingTimeConstant = 0.78;
+          src.connect(analyser);
+          setTurnInputAnalyser(analyser);
+        }
+      } catch {
+        setTurnInputAnalyser(null);
+      }
+
       const preferredTypes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg', 'audio/mp4'];
       const chosenType = preferredTypes.find((t) =>
         typeof MediaRecorder.isTypeSupported === 'function' ? MediaRecorder.isTypeSupported(t) : false,
@@ -620,6 +752,7 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
       recorder.onstop = async () => {
         stream.getTracks().forEach((t) => t.stop());
         mediaStreamRef.current = null;
+        stopTurnInputAudioGraph();
         const mime = (chosenType || recorder.mimeType || 'audio/webm').split(';')[0];
         const blob = new Blob(audioChunksRef.current, { type: mime });
         const webSpeechText = liveTranscriptPreviewRef.current.trim();
@@ -653,6 +786,7 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
       recorder.start();
       setIsRecordingTurn(true);
     } catch {
+      stopTurnInputAudioGraph();
       if (recognitionRef.current) {
         try {
           recognitionRef.current.stop();
@@ -677,8 +811,42 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
     }
 
     setErrorMsg(null);
+    liveReadyRef.current = false;
+    liveErrorReportedRef.current = false;
     setLiveStatus('connecting');
     stopTurnPlayback();
+
+    const diagnoseLiveFailure = async (closeCode?: number) => {
+      if (liveErrorReportedRef.current) return;
+      liveErrorReportedRef.current = true;
+      try {
+        const res = await fetch('/api/speaking/live-health');
+        if (res.ok) {
+          const health = (await res.json()) as {
+            hasGeminiKey?: boolean;
+            isVertexExpressKey?: boolean;
+          };
+          if (!health.hasGeminiKey) {
+            setErrorMsg(
+              '未能连接 Gemini Live：当前环境未配置 GEMINI_API_KEY，可先改用“点击录音说话”或文字对话模式。',
+            );
+            return;
+          }
+          if (health.isVertexExpressKey) {
+            setErrorMsg(
+              '当前环境使用的是 Vertex Express 格式密钥，暂不支持 Gemini Live 双向语音；请改用“点击录音说话”或文字对话模式。',
+            );
+            return;
+          }
+        }
+      } catch {
+        // fallback to generic message below
+      }
+      const codeSuffix = closeCode && closeCode !== 1000 ? `（代码 ${closeCode}）` : '';
+      setErrorMsg(
+        `无法连接 Gemini Live 实时语音通道${codeSuffix}，可能是代理限制 WebSocket 升级或当前 API Key 无 Live 权限；可改用“点击录音说话”或文字对话模式。`,
+      );
+    };
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -692,6 +860,12 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
       liveInputCtxRef.current = inputCtx;
       liveOutputCtxRef.current = outputCtx;
       liveNextPlayTimeRef.current = outputCtx.currentTime;
+
+      const outAnalyser = outputCtx.createAnalyser();
+      outAnalyser.fftSize = 256;
+      outAnalyser.smoothingTimeConstant = 0.78;
+      outAnalyser.connect(outputCtx.destination);
+      setLiveOutputAnalyser(outAnalyser);
 
       const wsProto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const ws = new WebSocket(`${wsProto}//${window.location.host}/ws/speaking-live`);
@@ -721,8 +895,15 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
           };
 
           if (msg.type === 'ready') {
+            liveReadyRef.current = true;
             setLiveStatus('active');
             const source = inputCtx.createMediaStreamSource(stream);
+            const inAnalyser = inputCtx.createAnalyser();
+            inAnalyser.fftSize = 256;
+            inAnalyser.smoothingTimeConstant = 0.78;
+            source.connect(inAnalyser);
+            setLiveInputAnalyser(inAnalyser);
+
             const processor = inputCtx.createScriptProcessor(4096, 1, 1);
             liveProcessorRef.current = processor;
             source.connect(processor);
@@ -745,7 +926,7 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
             buffer.getChannelData(0).set(floatSamples);
             const srcNode = ctx.createBufferSource();
             srcNode.buffer = buffer;
-            srcNode.connect(ctx.destination);
+            srcNode.connect(outAnalyser);
             const startAt = Math.max(ctx.currentTime, liveNextPlayTimeRef.current);
             srcNode.start(startAt);
             liveNextPlayTimeRef.current = startAt + buffer.duration;
@@ -800,9 +981,13 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
               liveNextPlayTimeRef.current = liveOutputCtxRef.current.currentTime;
             }
           } else if (msg.type === 'error') {
+            liveErrorReportedRef.current = true;
             setErrorMsg(msg.message || 'Gemini Live 实时语音连接异常');
             stopLiveSession();
           } else if (msg.type === 'session_closed') {
+            if (!liveReadyRef.current && !liveErrorReportedRef.current) {
+              void diagnoseLiveFailure();
+            }
             stopLiveSession();
           }
         } catch {
@@ -811,7 +996,16 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
       };
 
       ws.onerror = () => {
-        setErrorMsg('无法连接 Gemini Live 实时语音通道，可改用“点击录音说话”或文字对话模式。');
+        if (!liveErrorReportedRef.current) {
+          void diagnoseLiveFailure();
+        }
+        stopLiveSession();
+      };
+
+      ws.onclose = (ev) => {
+        if (!liveReadyRef.current && !liveErrorReportedRef.current && ev.code !== 1000) {
+          void diagnoseLiveFailure(ev.code);
+        }
         stopLiveSession();
       };
     } catch {
@@ -848,6 +1042,81 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
     resetConversationForScenario(created);
   };
 
+  const handleSaveCurrentSession = () => {
+    const record = buildRoleplaySessionRecord({
+      sessionId: activeSessionId,
+      scenario: activeScenario,
+      voiceName,
+      messages,
+      createdAt: sessionCreatedAtRef.current,
+    });
+    if (!record) {
+      setErrorMsg('请先完成至少一轮口语表达后再保存复盘记录。');
+      return;
+    }
+    const updated = upsertRoleplaySessionRecord(record, studentId);
+    setHistoryRecords(updated);
+    setSaveFeedbackText('已保存至历史记录');
+    window.setTimeout(() => setSaveFeedbackText(null), 2400);
+  };
+
+  const handleExportSession = (record: RoleplaySessionRecord, ext: 'md' | 'json') => {
+    const filename = buildRoleplayExportFilename(record, ext);
+    if (ext === 'md') {
+      triggerFileDownload(
+        filename,
+        formatRoleplaySessionAsMarkdown(record),
+        'text/markdown;charset=utf-8',
+      );
+    } else {
+      triggerFileDownload(
+        filename,
+        formatRoleplaySessionAsJson(record),
+        'application/json;charset=utf-8',
+      );
+    }
+  };
+
+  const handleExportCurrentSession = (ext: 'md' | 'json') => {
+    const record = buildRoleplaySessionRecord({
+      sessionId: activeSessionId,
+      scenario: activeScenario,
+      voiceName,
+      messages,
+      createdAt: sessionCreatedAtRef.current,
+    });
+    if (!record) {
+      setErrorMsg('请先完成至少一轮英语对话再导出复盘文件。');
+      return;
+    }
+    const updated = upsertRoleplaySessionRecord(record, studentId);
+    setHistoryRecords(updated);
+    handleExportSession(record, ext);
+  };
+
+  const handleLoadHistorySession = (record: RoleplaySessionRecord) => {
+    streamAbortRef.current?.abort();
+    stopLiveSession();
+    stopTurnPlayback();
+
+    const matchedPreset = availableScenarios.find((s) => s.id === record.scenarioId);
+    if (!matchedPreset) {
+      setCustomScenario(buildScenarioPresetFromHistoryRecord(record));
+    }
+    setSelectedScenarioId(record.scenarioId);
+    setVoiceName(record.voiceName);
+    setActiveSessionId(record.id);
+    sessionCreatedAtRef.current = record.createdAt;
+    setMessages(record.messages);
+    const lastUser = [...record.messages].reverse().find((m) => m.role === 'user');
+    setSelectedTurnId(lastUser?.id ?? null);
+    setErrorMsg(null);
+    setEvalStageMessage(null);
+    setIsStreaming(false);
+    setSaveFeedbackText('已载入历史对话，可继续对话或点击任意回合查看纠错');
+    window.setTimeout(() => setSaveFeedbackText(null), 3200);
+  };
+
   // Determine which student turn is currently inspected in the right-side Real-Time Error Correction Dashboard
   const inspectedUserMessage = useMemo(() => {
     const userMsgs = messages.filter((m) => m.role === 'user');
@@ -863,6 +1132,24 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
   const quickStarters = activeEval?.nextHintEn
     ? [activeEval.nextHintEn]
     : activeScenario.starterPromptsEn;
+
+  const userTurnCount = useMemo(
+    () => messages.filter((m) => m.role === 'user' && Boolean(m.textEn.trim())).length,
+    [messages],
+  );
+
+  const waveformMode: RoleplayWaveformMode =
+    liveStatus === 'connecting'
+      ? 'live-connecting'
+      : liveStatus === 'active'
+        ? 'live-active'
+        : isRecordingTurn
+          ? 'recording'
+          : speakingAudioId !== null
+            ? 'ai-speaking'
+            : isStreaming
+              ? 'streaming'
+              : 'idle';
 
   return (
     <div className="space-y-5" data-testid="gemini-roleplay-panel">
@@ -890,15 +1177,15 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <label className="flex items-center gap-1.5 text-xs text-slate-600">
-              <span>AI 音色</span>
+          <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto min-w-0">
+            <label className="flex items-center gap-1.5 text-xs text-slate-600 max-w-full min-w-0">
+              <span className="whitespace-nowrap">AI 音色</span>
               <select
                 aria-label="选择 Gemini 语音音色"
                 data-testid="roleplay-voice-select"
                 value={voiceName}
                 onChange={(e) => setVoiceName(e.target.value as RoleplayVoiceName)}
-                className="border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs bg-white text-slate-800"
+                className="border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs bg-white text-slate-800 max-w-full min-w-0"
               >
                 {ROLEPLAY_VOICE_OPTIONS.map((v) => (
                   <option key={v.id} value={v.id}>
@@ -936,6 +1223,16 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
                   <span>开启 Live 实时语音通话</span>
                 </>
               )}
+            </button>
+
+            <button
+              type="button"
+              data-testid="roleplay-history-toggle-btn"
+              onClick={() => setHistoryDrawerOpen(true)}
+              className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <History className="w-3.5 h-3.5 text-blue-600" aria-hidden="true" />
+              <span className="font-mono tabular-nums">历史复盘 ({historyRecords.length})</span>
             </button>
 
             <button
@@ -1076,10 +1373,49 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
         {/* Left Zone (7 cols): Voice & Multi-Turn Roleplay Dialogue */}
         <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl flex flex-col overflow-hidden">
           <div className="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/60">
-            <div className="text-xs font-semibold text-slate-800">
-              自由对话互动流 · 共 {messages.filter((m) => m.role === 'user').length} 轮口语表达
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-800">
+              <span>自由对话互动流 · 共 {userTurnCount} 轮口语表达</span>
+              {saveFeedbackText && (
+                <span
+                  data-testid="roleplay-save-feedback"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700"
+                >
+                  <BookmarkCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{saveFeedbackText}</span>
+                </span>
+              )}
             </div>
-            <div className="flex items-center gap-3 text-xs text-slate-600">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-600">
+              <button
+                type="button"
+                data-testid="roleplay-save-btn"
+                disabled={userTurnCount === 0}
+                onClick={handleSaveCurrentSession}
+                className="px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-700 disabled:opacity-40 rounded-md inline-flex items-center gap-1 whitespace-nowrap"
+              >
+                <Save className="w-3 h-3" aria-hidden="true" />
+                <span>保存复盘</span>
+              </button>
+              <button
+                type="button"
+                data-testid="roleplay-export-md-btn"
+                disabled={userTurnCount === 0}
+                onClick={() => handleExportCurrentSession('md')}
+                className="px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-700 disabled:opacity-40 rounded-md inline-flex items-center gap-1 whitespace-nowrap"
+              >
+                <FileText className="w-3 h-3" aria-hidden="true" />
+                <span>导出 .md</span>
+              </button>
+              <button
+                type="button"
+                data-testid="roleplay-export-json-btn"
+                disabled={userTurnCount === 0}
+                onClick={() => handleExportCurrentSession('json')}
+                className="px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-blue-400 hover:text-blue-700 disabled:opacity-40 rounded-md inline-flex items-center gap-1 whitespace-nowrap"
+              >
+                <FileJson className="w-3 h-3" aria-hidden="true" />
+                <span>JSON</span>
+              </button>
               <label className="inline-flex items-center gap-1.5 cursor-pointer">
                 <input
                   type="checkbox"
@@ -1240,8 +1576,16 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Starter Hints + Voice/Text Input Composer */}
+          {/* Dynamic Speech Waveform Visualizer + Starter Hints + Voice/Text Input Composer */}
           <div className="p-4 border-t border-slate-100 bg-slate-50/50 space-y-3">
+            <RoleplayVoiceWaveform
+              mode={waveformMode}
+              inputAnalyser={liveStatus === 'active' ? liveInputAnalyser : turnInputAnalyser}
+              outputAnalyser={liveStatus === 'active' ? liveOutputAnalyser : ttsOutputAnalyser}
+              fallbackLevel={liveStatus === 'active' ? liveMicLevel : 0}
+              recordingSec={recordingSec}
+            />
+
             {quickStarters.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="text-[11px] text-slate-500 mr-1">开口建议：</span>
@@ -1532,6 +1876,22 @@ export const GeminiRoleplayPanel: React.FC<GeminiRoleplayPanelProps> = ({
           )}
         </div>
       </div>
+
+      <RoleplayHistoryDrawer
+        open={historyDrawerOpen}
+        records={historyRecords}
+        activeSessionId={activeSessionId}
+        onClose={() => setHistoryDrawerOpen(false)}
+        onLoadSession={handleLoadHistorySession}
+        onExportMarkdown={(rec) => handleExportSession(rec, 'md')}
+        onExportJson={(rec) => handleExportSession(rec, 'json')}
+        onDeleteSession={(recordId) => {
+          setHistoryRecords(deleteRoleplayHistoryRecord(recordId, studentId));
+        }}
+        onClearAll={() => {
+          setHistoryRecords(clearRoleplayHistorySync(studentId));
+        }}
+      />
     </div>
   );
 };

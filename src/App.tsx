@@ -19,15 +19,18 @@ import type {
 import { getBaseBundle, mergeImportedPayloads } from './utils/curriculumData';
 import { attachQuestionContexts } from './utils/quizMaterialResolver';
 import {
+  computeStreakDays,
   createEmptyLearningState,
   DEFAULT_SETTINGS,
   getDateKey,
+  getTodayStudyMinutes,
   loadLearningState,
   loadUserSettings,
   saveLearningState,
   saveUserSettings,
   type PersistedLearningState,
 } from './utils/storage';
+import { evaluateAchievements } from './utils/achievements';
 import { createInitialVocabProgress, updateVocabProgress } from './utils/spacedRepetition';
 import { mergeMistakeRecords, type GradedQuizResult } from './utils/quizEngine';
 import {
@@ -643,6 +646,40 @@ export default function App() {
     setSelectedUnitId(null);
   };
 
+  const headerStreakDays = useMemo(
+    () => computeStreakDays(learningState.studyLogs),
+    [learningState.studyLogs],
+  );
+  const headerStudiedToday = useMemo(
+    () => getTodayStudyMinutes(learningState.studyLogs) > 0,
+    [learningState.studyLogs],
+  );
+  const headerAchievementBadges = useMemo(
+    () =>
+      evaluateAchievements({
+        studyLogs: learningState.studyLogs,
+        completedGrammarIds: learningState.completedGrammarIds,
+        practicedPhonemeIds: learningState.practicedPhonemeIds,
+        pronunciationScores: learningState.pronunciationScores ?? [],
+        vocabProgress: learningState.vocabProgress,
+        unitProgress: learningState.unitProgress,
+        completedReadingIds: learningState.completedReadingIds,
+        quizAttempts: learningState.quizAttempts,
+        dailyGoalMinutes: settings.dailyGoalMinutes,
+      }),
+    [
+      learningState.studyLogs,
+      learningState.completedGrammarIds,
+      learningState.practicedPhonemeIds,
+      learningState.pronunciationScores,
+      learningState.vocabProgress,
+      learningState.unitProgress,
+      learningState.completedReadingIds,
+      learningState.quizAttempts,
+      settings.dailyGoalMinutes,
+    ],
+  );
+
   if (!hydrated) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center text-sm text-slate-600">
@@ -666,6 +703,10 @@ export default function App() {
       grammar={bundle.grammar}
       onSelectVocabWord={handleQuickJumpToVocabWord}
       onSelectGrammarPoint={(point) => handleOpenGrammar(point.id)}
+      streakDays={headerStreakDays}
+      studiedToday={headerStudiedToday}
+      achievementBadges={headerAchievementBadges}
+      animationsEnabled={settings.comboAnimationsEnabled ?? true}
       onStartDailyQuiz={() =>
         handleLaunchPresetQuiz({
           mode: 'random',
@@ -826,6 +867,7 @@ export default function App() {
         <SpeakingView
           books={bundle.books}
           speakings={bundle.speakings}
+          studentId={activeStudentId}
           ttsRate={settings.ttsRate}
           onRecordPronunciationScore={handleRecordPronunciationScore}
           onLogSpeakingPractice={(title) =>
@@ -940,6 +982,7 @@ export default function App() {
 
       {activeSection === 'report' && (
         <ReportView
+          studentId={activeStudentId}
           studentName={settings.studentName}
           dailyGoalMinutes={settings.dailyGoalMinutes}
           bundle={bundle}
@@ -951,6 +994,14 @@ export default function App() {
           unitProgress={learningState.unitProgress}
           vocabProgress={learningState.vocabProgress}
           completedGrammarIds={learningState.completedGrammarIds}
+          practicedPhonemeIds={learningState.practicedPhonemeIds}
+          totalPhonemesCount={bundle.phonemes.length}
+          completedListeningIds={learningState.completedListeningIds}
+          totalListeningsCount={bundle.listenings.length}
+          completedReadingIds={learningState.completedReadingIds}
+          totalReadingsCount={bundle.readings.length}
+          savedWritings={learningState.savedWritings}
+          totalWritingPromptsCount={bundle.writingPrompts.length}
           mistakes={learningState.mistakes}
           quizAttempts={learningState.quizAttempts}
           studyLogs={learningState.studyLogs}

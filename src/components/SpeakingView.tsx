@@ -23,6 +23,7 @@ import { speakEnglishText } from '../utils/audioSpeech';
 interface SpeakingViewProps {
   books?: TextbookVolume[];
   speakings: SpeakingScenario[];
+  studentId?: string;
   ttsRate: number;
   onLogSpeakingPractice: (title: string) => void;
   onRecordPronunciationScore?: (
@@ -35,6 +36,7 @@ type SpeakingFilter = 'all' | 'textbook' | 'original' | BookId;
 export const SpeakingView: React.FC<SpeakingViewProps> = ({
   books = [],
   speakings,
+  studentId,
   ttsRate,
   onLogSpeakingPractice,
   onRecordPronunciationScore,
@@ -153,6 +155,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
       {speakingMode === 'roleplay' ? (
         <GeminiRoleplayPanel
           linkedScenario={active}
+          studentId={studentId}
           ttsRate={ttsRate}
           onTurnEvaluated={(res) => {
             onRecordPronunciationScore?.({

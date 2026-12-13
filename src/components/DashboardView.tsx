@@ -263,8 +263,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         onNavigate={onNavigate}
       />
 
-      {/* Top Unlocked Virtual Achievement Badges Strip */}
-      <DashboardBadgeStrip badges={achievementBadges} />
+      {/* Top Animated Study Streak & Virtual Achievement Badges Strip */}
+      <DashboardBadgeStrip
+        badges={achievementBadges}
+        streakDays={streakDays}
+        studiedToday={studiedToday}
+        last7Days={last7Days}
+        animationsEnabled={settings.comboAnimationsEnabled ?? true}
+        onNavigate={onNavigate}
+      />
 
       {/* Welcome & Current Progress Header */}
       <section className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
@@ -327,7 +334,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <span className="text-xs font-medium text-slate-600">连续学习 (Study Streak)</span>
             <Flame
               className={`w-4 h-4 shrink-0 ${
-                streakDays > 0 ? 'text-amber-500 fill-amber-500' : 'text-slate-300'
+                streakDays > 0
+                  ? `text-amber-500 fill-amber-500 ${
+                      settings.comboAnimationsEnabled !== false ? 'streak-flame-pulse' : ''
+                    }`
+                  : 'text-slate-300'
               }`}
               aria-hidden="true"
             />
@@ -609,7 +620,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       />
 
       {/* Full Achievement Badges System Showcase */}
-      <AchievementsShowcaseCard badges={achievementBadges} />
+      <AchievementsShowcaseCard
+        badges={achievementBadges}
+        animationsEnabled={settings.comboAnimationsEnabled ?? true}
+        onNavigate={onNavigate}
+      />
 
       {/* Today's Tasks + Module Progress */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">

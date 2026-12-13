@@ -3,8 +3,12 @@ import assert from 'node:assert/strict';
 import type { VocabProgressRecord, VocabularyWord } from '../types/learning';
 import {
   getCardsPerPage,
+  getLayoutDisplayTitle,
+  getSinglePageMaxCount,
+  isSinglePagePresetLayout,
   paginatePrintItems,
   selectWordsForPrint,
+  slicePagesForSinglePageLock,
   truncatePrintText,
 } from './vocabPrintCards';
 
@@ -126,11 +130,23 @@ test('paginatePrintItems, getCardsPerPage, and truncatePrintText behave determin
   assert.equal(getCardsPerPage('pocket_cards'), 8);
   assert.equal(getCardsPerPage('fold_cards'), 6);
   assert.equal(getCardsPerPage('study_sheet'), 16);
+  assert.equal(getCardsPerPage('pocket_single_sheet'), 24);
+  assert.equal(getCardsPerPage('mini_cards_single'), 12);
+
+  assert.equal(getSinglePageMaxCount('pocket_single_sheet'), 24);
+  assert.equal(getSinglePageMaxCount('mini_cards_single'), 12);
+  assert.equal(isSinglePagePresetLayout('pocket_single_sheet'), true);
+  assert.equal(isSinglePagePresetLayout('mini_cards_single'), true);
+  assert.equal(isSinglePagePresetLayout('pocket_cards'), false);
 
   const pages = paginatePrintItems([1, 2, 3, 4, 5], 2);
   assert.deepEqual(pages, [[1, 2], [3, 4], [5]]);
+  assert.deepEqual(slicePagesForSinglePageLock(pages, true), [[1, 2]]);
+  assert.deepEqual(slicePagesForSinglePageLock(pages, false), pages);
   assert.deepEqual(paginatePrintItems([], 8), []);
 
   assert.equal(truncatePrintText('  hello   world  ', 20), 'hello world');
   assert.equal(truncatePrintText('abcdefghij', 6), 'abcde…');
+  assert.match(getLayoutDisplayTitle('pocket_single_sheet'), /24词/);
+  assert.match(getLayoutDisplayTitle('mini_cards_single'), /3×4/);
 });
