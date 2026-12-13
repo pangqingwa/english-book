@@ -1,0 +1,1455 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceNote": "完整依据《初中英语目录.md》与六册原版教材整理：七年级上至九年级下共44个正式单元 + 七年级上册3个Starter Unit，全部单元正文、Reading Plus、Listening Scripts、不规则动词表与九下戏剧剧本均已导入。",
+  "books": [
+    {
+      "id": "7a",
+      "title": "七年级上册",
+      "shortTitle": "七上",
+      "gradeLabel": "七年级",
+      "termLabel": "上册",
+      "hasUnitPronunciation": true,
+      "unitCountLabel": "3个 Starter Unit + 7个正式单元",
+      "appendices": [
+        { "title": "Reading Plus", "page": 75, "description": "拓展阅读篇目（已导入全部 7 篇教材原文）" },
+        { "title": "Listening Scripts", "page": 82, "description": "单元听力录音文本（已导入全部 35 段原文）" },
+        { "title": "Pronunciation", "page": 92, "description": "语音知识汇总与发音指导" },
+        { "title": "Grammar", "page": 95, "description": "本册重点语法项目总结" },
+        { "title": "Vocabulary in Each Unit", "page": 106, "description": "分单元词汇表" },
+        { "title": "Vocabulary A-Z", "page": 113, "description": "按字母顺序排列总词汇表" },
+        { "title": "Vocabulary from Primary School", "page": 119, "description": "小学阶段衔接词汇表" },
+        { "title": "Reference Word List", "page": 126, "description": "参考词汇表" }
+      ]
+    },
+    {
+      "id": "7b",
+      "title": "七年级下册",
+      "shortTitle": "七下",
+      "gradeLabel": "七年级",
+      "termLabel": "下册",
+      "hasUnitPronunciation": true,
+      "unitCountLabel": "8个正式单元",
+      "appendices": [
+        { "title": "Reading Plus", "page": 65, "description": "拓展阅读篇目（已导入全部 8 篇教材原文）" },
+        { "title": "Listening Scripts", "page": 74, "description": "单元听力录音文本（已导入全部 26 段原文）" },
+        { "title": "Pronunciation", "page": 83, "description": "字母组合与语流语音规则" },
+        { "title": "Grammar", "page": 88, "description": "本册重点语法项目总结" },
+        { "title": "Vocabulary in Each Unit", "page": 97, "description": "分单元词汇表" },
+        { "title": "Vocabulary A-Z", "page": 106, "description": "按字母顺序排列总词汇表" },
+        { "title": "Vocabulary from Primary School", "page": 115, "description": "小学阶段衔接词汇表" },
+        { "title": "Irregular Verbs", "page": 118, "description": "不规则动词变化表" }
+      ]
+    },
+    {
+      "id": "8a",
+      "title": "八年级上册",
+      "shortTitle": "八上",
+      "gradeLabel": "八年级",
+      "termLabel": "上册",
+      "hasUnitPronunciation": true,
+      "unitCountLabel": "8个正式单元",
+      "appendices": [
+        { "title": "Reading Plus", "page": 81, "description": "拓展阅读篇目（已导入全部 8 篇教材原文）" },
+        { "title": "Listening Scripts", "page": 93, "description": "单元听力录音文本（已导入全部 23 段原文）" },
+        { "title": "Pronunciation", "page": 102, "description": "语音辨析与语流总复习" },
+        { "title": "Grammar", "page": 104, "description": "本册重点语法项目总结" },
+        { "title": "Vocabulary in Each Unit", "page": 111, "description": "分单元词汇表" },
+        { "title": "Vocabulary A-Z", "page": 123, "description": "按字母顺序排列总词汇表" },
+        { "title": "Vocabulary from Primary School", "page": 135, "description": "小学阶段衔接词汇表" },
+        { "title": "Irregular Verbs", "page": 136, "description": "不规则动词变化表" }
+      ]
+    },
+    {
+      "id": "8b",
+      "title": "八年级下册",
+      "shortTitle": "八下",
+      "gradeLabel": "八年级",
+      "termLabel": "下册",
+      "hasUnitPronunciation": false,
+      "unitCountLabel": "8个正式单元",
+      "appendices": [
+        { "title": "Reading Plus", "page": 81, "description": "拓展阅读篇目（已导入全部 8 篇教材原文）" },
+        { "title": "Listening Scripts", "page": 95, "description": "单元听力录音文本（已导入全部 34 段原文）" },
+        { "title": "Grammar", "page": 105, "description": "本册重点语法项目总结" },
+        { "title": "Vocabulary in Each Unit", "page": 113, "description": "分单元词汇表" },
+        { "title": "Vocabulary A-Z", "page": 125, "description": "按字母顺序排列总词汇表" },
+        { "title": "Vocabulary from Primary School", "page": 136, "description": "小学阶段衔接词汇表" },
+        { "title": "Irregular Verbs", "page": 137, "description": "不规则动词变化表" }
+      ]
+    },
+    {
+      "id": "9a",
+      "title": "九年级上册",
+      "shortTitle": "九上",
+      "gradeLabel": "九年级",
+      "termLabel": "上册",
+      "hasUnitPronunciation": false,
+      "unitCountLabel": "8个正式单元",
+      "appendices": [
+        { "title": "Reading Plus", "page": 81, "description": "拓展阅读篇目（已导入全部 8 篇教材原文）" },
+        { "title": "Listening Scripts", "page": 94, "description": "单元听力录音文本（已导入全部 24 段原文）" },
+        { "title": "Grammar", "page": 104, "description": "本册重点语法项目总结" },
+        { "title": "Vocabulary in Each Unit", "page": 107, "description": "分单元词汇表" },
+        { "title": "Vocabulary A-Z", "page": 117, "description": "按字母顺序排列总词汇表" },
+        { "title": "Vocabulary from Primary School", "page": 126, "description": "小学阶段衔接词汇表" },
+        { "title": "Irregular Verbs", "page": 127, "description": "不规则动词变化表" }
+      ]
+    },
+    {
+      "id": "9b",
+      "title": "九年级下册",
+      "shortTitle": "九下",
+      "gradeLabel": "九年级",
+      "termLabel": "下册",
+      "hasUnitPronunciation": false,
+      "unitCountLabel": "5个正式单元",
+      "appendices": [
+        { "title": "Reading Plus", "page": 51, "description": "拓展阅读篇目（已导入全部 5 篇教材原文）" },
+        { "title": "Drama", "page": 60, "description": "戏剧阅读专题（已导入《九色鹿》全本）" },
+        { "title": "Listening Scripts", "page": 74, "description": "单元听力录音文本（已导入全部 16 段原文）" },
+        { "title": "Grammar", "page": 81, "description": "本册重点语法项目总结" },
+        { "title": "Vocabulary in Each Unit", "page": 88, "description": "分单元词汇表" },
+        { "title": "Vocabulary A-Z", "page": 94, "description": "按字母顺序排列总词汇表" },
+        { "title": "Irregular Verbs", "page": 99, "description": "不规则动词变化表" }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "7a-starter-1",
+      "bookId": "7a",
+      "unitNumber": "Starter Unit 1",
+      "isStarter": true,
+      "title": "Hello!",
+      "page": 1,
+      "themeZh": "问候与开启对话",
+      "objectives": [
+        "掌握用英语互相问候与告别的基本表达",
+        "掌握26个英文字母的规范读写与发音",
+        "学会在初次见面时礼貌询问姓名并拼写"
+      ],
+      "sectionA": {
+        "guidingQuestion": "How do you greet people?",
+        "listening": "Listening and Speaking: Greet each other",
+        "speaking": "Greet each other naturally in daily school scenes",
+        "pronunciation": ["26 letters"]
+      },
+      "sectionB": {
+        "guidingQuestion": "How do you start a conversation?",
+        "reading": "Reading and Writing: Start a conversation",
+        "writing": "Write a short greeting dialogue",
+        "keySentences": [
+          "Hi. / Hello. / Good morning.",
+          "How are you?",
+          "Nice to meet you.",
+          "What's your name?",
+          "How do you spell your name?"
+        ]
+      },
+      "project": "Learn how to use a dictionary",
+      "projectSteps": [
+        "复习26个字母A-Z排列顺序",
+        "按首字母顺序排列5个常见英文单词",
+        "查词典并记录词性、音标与中文释义"
+      ],
+      "contentStatus": "pilot_ready",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "7a-starter-2",
+      "bookId": "7a",
+      "unitNumber": "Starter Unit 2",
+      "isStarter": true,
+      "title": "Keep Tidy!",
+      "page": 7,
+      "themeZh": "物品、颜色与方位",
+      "objectives": [
+        "能够询问并回答书包或房间内的常见物品及颜色",
+        "初步感知元音字母 a, e, i, o, u 的开音节发音规律",
+        "使用 in / on / under 描述物品位置"
+      ],
+      "sectionA": {
+        "guidingQuestion": "What do you have?",
+        "listening": "Listening and Speaking: Ask about things you have",
+        "speaking": "Describe school things and colours",
+        "pronunciation": ["a, e, i, o, u (1)"]
+      },
+      "sectionB": {
+        "guidingQuestion": "Where do you put your things?",
+        "reading": "Reading and Writing: Describe things around you",
+        "writing": "Describe where things are in a tidy room",
+        "keySentences": [
+          "What do you have in your schoolbag?",
+          "What colour is the cap?",
+          "What colour are the rulers?",
+          "Some books are in / on / under the box."
+        ]
+      },
+      "project": "Guess what it is",
+      "projectSteps": [
+        "选择教室或书包里的一件物品",
+        "用颜色和位置线索（in / on / under）写2句英文提示",
+        "口头朗读提示并请同伴猜出物品名称"
+      ],
+      "contentStatus": "pilot_ready",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "7a-starter-3",
+      "bookId": "7a",
+      "unitNumber": "Starter Unit 3",
+      "isStarter": true,
+      "title": "Welcome!",
+      "page": 13,
+      "themeZh": "庭院、农场与数量表达",
+      "objectives": [
+        "学会使用 this / that / these / those 指示远近单复数事物",
+        "能够使用 How many...? 询问数量并作答",
+        "对比元音字母 a, e, i, o, u 在闭音节中的常见发音"
+      ],
+      "sectionA": {
+        "guidingQuestion": "What is fun in a yard?",
+        "listening": "Listening and Speaking: Talk about things in a yard",
+        "speaking": "Ask and answer about plants and animals in a yard",
+        "pronunciation": ["a, e, i, o, u (2)"]
+      },
+      "sectionB": {
+        "guidingQuestion": "What is fun on a farm?",
+        "reading": "Reading and Writing: Describe a farm",
+        "writing": "Write a short paragraph introducing a farm",
+        "keySentences": [
+          "What's this / that?",
+          "What are these / those?",
+          "How many rabbits do they have?"
+        ]
+      },
+      "project": "Design your own farm",
+      "projectSteps": [
+        "构思农场的动物和植物种类及数量",
+        "用英文写出至少3个句子介绍农场",
+        "配合数字和颜色细节完成展示"
+      ],
+      "contentStatus": "pilot_ready",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "7a-unit-1",
+      "bookId": "7a",
+      "unitNumber": "Unit 1",
+      "title": "You and Me",
+      "bigQuestion": "How do we make new friends?",
+      "page": 19,
+      "themeZh": "结交新朋友与自我介绍",
+      "objectives": [
+        "掌握一般现在时中 be 动词 (am/is/are) 与人称代词主格的搭配",
+        "准确区分前元音 /iː/, /ɪ/, /e/, /æ/ 并掌握常见缩略形式",
+        "能够撰写个人交友简介并礼貌回复交友帖子"
+      ],
+      "sectionA": {
+        "guidingQuestion": "How do we get to know each other?",
+        "listening": "Conversations with new people at school",
+        "speaking": "Introduce oneself and others",
+        "pronunciation": ["/iː/, /ɪ/, /e/, /æ/", "Contractions"]
+      },
+      "sectionB": {
+        "guidingQuestion": "What do we need to know about a new friend?",
+        "reading": "Two students' posts looking for friends",
+        "writing": "Reply to one of the posts",
+        "grammar": [
+          "Simple present tense (be)",
+          "Subject pronouns (I, you, he, she, it, we, they)"
+        ]
+      },
+      "project": "Make your own personal profile",
+      "projectSteps": [
+        "列出姓名、年龄、来自哪里、班级及个人爱好",
+        "检查人称代词与 am/is/are 搭配是否正确",
+        "撰写一段完整的英文自我介绍"
+      ],
+      "contentStatus": "pilot_ready",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "7a-unit-2",
+      "bookId": "7a",
+      "unitNumber": "Unit 2",
+      "title": "We're Family!",
+      "bigQuestion": "What does family mean to you?",
+      "page": 27,
+      "themeZh": "家庭成员与亲情",
+      "objectives": [
+        "掌握一般现在时中实义动词 (do/does) 的变化与名词所有格 ('s)",
+        "区分中后元音 /ɜː/, /ə/, /ʌ/, /ɑː/ 与单词重音规律",
+        "能够借助照片介绍家庭成员的外貌、性格与爱好"
+      ],
+      "sectionA": {
+        "guidingQuestion": "What is your family like?",
+        "listening": "Introductions to family members",
+        "speaking": "Talk about what family members are like",
+        "pronunciation": ["/ɜː/, /ə/; /ʌ/, /ɑː/", "Word stress (1)"]
+      },
+      "sectionB": {
+        "guidingQuestion": "What do you like about your family?",
+        "reading": "A description of a family photo",
+        "writing": "Introduce your family using a photo",
+        "grammar": ["Simple present tense (do)", "Possessive ('s)"]
+      },
+      "project": "Make your own family tree",
+      "projectSteps": [
+        "梳理家庭成员称谓与关系",
+        "使用 's 所有格表达成员之间的关系或物品归属",
+        "用第三人称单数描述家人的日常喜好"
+      ],
+      "contentStatus": "pilot_ready",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "7a-unit-3",
+      "bookId": "7a",
+      "unitNumber": "Unit 3",
+      "title": "My School",
+      "bigQuestion": "What do you like about your school?",
+      "page": 35,
+      "themeZh": "校园环境与方位表达",
+      "objectives": [
+        "掌握 There be 句型与方位介词短语的准确搭配",
+        "辨析后元音 /ɔː/, /ɒ/, /uː/, /ʊ/ 并体会多音节重音",
+        "能够通过电子邮件向朋友介绍自己的学校"
+      ],
+      "sectionA": {
+        "guidingQuestion": "What is your school like?",
+        "listening": "Conversations about places in the new school",
+        "speaking": "Talk about the classroom",
+        "pronunciation": ["/ɔː/, /ɒ/; /uː/, /ʊ/", "Word stress (2)"]
+      },
+      "sectionB": {
+        "guidingQuestion": "What fun things do you do at school?",
+        "reading": "An email to a friend about the new school",
+        "writing": "Email a friend to describe your school",
+        "grammar": [
+          "There be structure",
+          "Prepositions of position (in front of, behind, between, next to, across from)"
+        ]
+      },
+      "project": "Let me show you around!",
+      "projectSteps": [
+        "绘制校园主要建筑的方位草图",
+        "用 There is / There are 和方位介词写出导览词",
+        "练习口头介绍校园路线"
+      ],
+      "contentStatus": "pilot_ready",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "7a-unit-4",
+      "bookId": "7a",
+      "unitNumber": "Unit 4",
+      "title": "My Favourite Subject",
+      "bigQuestion": "Why do we learn different subjects?",
+      "page": 43,
+      "themeZh": "学校课程与学习理由",
+      "objectives": [
+        "掌握连词 and, but, because 连接句子与表达因果/转折的用法",
+        "掌握8个双元音及基本连读规则",
+        "能够谈论喜爱的学科并说明理由"
+      ],
+      "sectionA": {
+        "guidingQuestion": "Why do you like this subject?",
+        "listening": "Conversations about today's subjects",
+        "speaking": "Talk about the subjects you like and why",
+        "pronunciation": ["/eɪ/, /aɪ/, /ɔɪ/; /əʊ/, /aʊ/; /ɪə/, /eə/, /ʊə/", "Linking"]
+      },
+      "sectionB": {
+        "guidingQuestion": "What can you learn from different subjects?",
+        "reading": "Two posts about school subjects",
+        "writing": "Write a post about your subjects",
+        "grammar": ["Conjunctions (and, but, because)"]
+      },
+      "project": "Design a weekly class timetable",
+      "projectSteps": [
+        "整理周一至周五的学科名称",
+        "用 because 说明最喜欢和需要加强的科目",
+        "完成英文课表与说明"
+      ],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "7a-unit-5",
+      "bookId": "7a",
+      "unitNumber": "Unit 5",
+      "title": "Fun Clubs",
+      "bigQuestion": "Why do we join school clubs?",
+      "page": 51,
+      "themeZh": "校园社团与个人能力",
+      "objectives": [
+        "掌握情态动词 can 表示能力的基本句式",
+        "辨析清浊辅音 /p/-/b/, /t/-/d/, /k/-/g/, /f/-/v/ 与不完全爆破",
+        "能够写信申请加入感兴趣的校园社团"
+      ],
+      "sectionA": {
+        "guidingQuestion": "How do you choose a school club?",
+        "listening": "Conversations about joining school clubs",
+        "speaking": "Discuss what club you want to join",
+        "pronunciation": ["/p/, /b/; /t/, /d/; /k/, /g/; /f/, /v/", "Incomplete plosion"]
+      },
+      "sectionB": {
+        "guidingQuestion": "What can you learn in a school club?",
+        "reading": "School club ads",
+        "writing": "Email a club leader to join the club",
+        "grammar": ["Modal verb for ability (can)"]
+      },
+      "project": "Start your own club",
+      "projectSteps": [
+        "确定社团名称、活动时间与招募要求",
+        "使用 can 描述成员能学会的技能",
+        "制作一份简短的英文招新海报文案"
+      ],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "7a-unit-6",
+      "bookId": "7a",
+      "unitNumber": "Unit 6",
+      "title": "A Day in the Life",
+      "bigQuestion": "How can you make good use of your time?",
+      "page": 59,
+      "themeZh": "日常作息与时间管理",
+      "objectives": [
+        "掌握英语时间表达与 what time / when / what 引导的特殊疑问句",
+        "辨析摩擦音、破擦音及体会句子重音",
+        "能够采访并记录他人与自己的日常作息"
+      ],
+      "sectionA": {
+        "guidingQuestion": "How do you spend your school day?",
+        "listening": "Conversations about morning routines",
+        "speaking": "Interview someone about his or her school day routine",
+        "pronunciation": ["/s/, /z/; /ʃ/, /ʒ/; /tʃ/, /dʒ/; /θ/, /ð/", "Sentence stress"]
+      },
+      "sectionB": {
+        "guidingQuestion": "How different are people's daily routines?",
+        "reading": "A school day of a boy from Finland",
+        "writing": "Write about your school day",
+        "grammar": ["Time expressions", "Wh- questions (what time, when, what)"]
+      },
+      "project": "Interview people about their daily routines",
+      "projectSteps": [
+        "拟定3个关于作息时间的英文采访问题",
+        "记录受访者的时间点与活动内容",
+        "整理成一段连贯的作息介绍"
+      ],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "7a-unit-7",
+      "bookId": "7a",
+      "unitNumber": "Unit 7",
+      "title": "Happy Birthday!",
+      "bigQuestion": "Why do we celebrate birthdays?",
+      "page": 67,
+      "themeZh": "生日庆祝与日期表达",
+      "objectives": [
+        "掌握序数词的构成与日期表达，复习 Wh- 特殊疑问句",
+        "掌握辅音 /h/, /r/, /l/, /m/, /n/, /ŋ/, /w/, /j/ 及语调变化",
+        "能够分享有意义的生日庆祝方式"
+      ],
+      "sectionA": {
+        "guidingQuestion": "How do we celebrate birthdays?",
+        "listening": "Conversations about birthdays",
+        "speaking": "Shop for a birthday party",
+        "pronunciation": ["/h/, /r/, /l/, /m/, /n/, /ŋ/, /w/, /j/", "Intonation"]
+      },
+      "sectionB": {
+        "guidingQuestion": "How do you make your birthday meaningful?",
+        "reading": "Two posts about birthdays",
+        "writing": "Write a post about how you celebrate your birthday",
+        "grammar": ["Ordinal numbers", "Wh- questions review"]
+      },
+      "project": "Celebrate your birthdays together",
+      "projectSteps": [
+        "记录班级同学或家人的生日日期（用序数词）",
+        "设计一份简单的生日活动与购物清单",
+        "用英文写出祝福语"
+      ],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+
+    {
+      "id": "7b-unit-1",
+      "bookId": "7b",
+      "unitNumber": "Unit 1",
+      "title": "Animal Friends",
+      "bigQuestion": "Why are animals important?",
+      "page": 1,
+      "themeZh": "动物保护与特征描述",
+      "objectives": ["掌握 Wh- 疑问句、形容词与名词复数", "掌握 a/ai/ay/al/aw 组合发音及非重读词"],
+      "sectionA": {
+        "guidingQuestion": "Why do you like animals?",
+        "listening": "Instructions to students and a conversation at the zoo",
+        "speaking": "Talk about your favourite animals",
+        "pronunciation": ["a /eɪ/, /æ/; ai /eɪ/; ay /eɪ/; al /ɔː/; aw /ɔː/", "Unstressed words"]
+      },
+      "sectionB": {
+        "guidingQuestion": "How are animals part of our lives?",
+        "reading": "A post about a girl's favourite animal—the elephant",
+        "writing": "Write a post about your favourite animal",
+        "grammar": ["Wh- questions", "Adjectives", "Plurals"]
+      },
+      "project": "Design a zoo",
+      "projectSteps": ["规划动物园分区", "写出每种动物的英文介绍与习性"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "7b-unit-2",
+      "bookId": "7b",
+      "unitNumber": "Unit 2",
+      "title": "No Rules, No Order",
+      "bigQuestion": "Why do we need rules?",
+      "page": 9,
+      "themeZh": "校规班规与行为准则",
+      "objectives": ["掌握祈使句与情态动词 can, have to, must", "掌握 e/ea/ee/ear 发音与句子重音"],
+      "sectionA": {
+        "guidingQuestion": "What rules do we follow?",
+        "listening": "Conversations and an announcement about school rules",
+        "speaking": "Talk about school rules",
+        "pronunciation": ["e /iː/, /e/; ea /iː/, /e/; ee /iː/; ear /ɪə/, /eə/", "Sentence stress (1)"]
+      },
+      "sectionB": {
+        "guidingQuestion": "How can rules help us?",
+        "reading": "A letter of complaint and advice on rules",
+        "writing": "Write a letter to give advice",
+        "grammar": ["Imperatives", "Modal verbs (can, have to, must)"]
+      },
+      "project": "Make class rules",
+      "projectSteps": ["讨论班级秩序问题", "用祈使句和 must/can't 制定班规"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "7b-unit-3",
+      "bookId": "7b",
+      "unitNumber": "Unit 3",
+      "title": "Keep Fit",
+      "bigQuestion": "How do we keep fit?",
+      "page": 17,
+      "themeZh": "体育锻炼与健康习惯",
+      "objectives": ["掌握名词性物主代词与频率副词", "掌握 i/ie/y 发音规律与重音模式"],
+      "sectionA": {
+        "guidingQuestion": "How often do you do sport or exercise?",
+        "listening": "Conversations about sports items and exercise habits",
+        "speaking": "Find the owners of sports items and ask about their exercise habits",
+        "pronunciation": ["i /aɪ/, /ɪ/; ie /aɪ/, /iː/; y /aɪ/, /i/, /j/", "Stress patterns"]
+      },
+      "sectionB": {
+        "guidingQuestion": "How is exercise good for us?",
+        "reading": "Teenagers' accounts of their favourite ways to keep fit",
+        "writing": "Write about your favourite way to keep fit",
+        "grammar": ["Possessive pronouns", "Adverbs of frequency"]
+      },
+      "project": "Compare exercise habits",
+      "projectSteps": ["使用频率副词统计锻炼习惯", "写出简短的运动对比结论"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "7b-unit-4",
+      "bookId": "7b",
+      "unitNumber": "Unit 4",
+      "title": "Eat Well",
+      "bigQuestion": "How do we eat well?",
+      "page": 25,
+      "themeZh": "饮食偏好与健康营养",
+      "objectives": ["掌握选择疑问句及可数与不可数名词", "掌握 o/oa/oo/ou/ow 发音与选择疑问句语调"],
+      "sectionA": {
+        "guidingQuestion": "What do we like to eat?",
+        "listening": "Conversations about meals and food preferences",
+        "speaking": "Order food and talk about preferences",
+        "pronunciation": ["o /əʊ/, /ɒ/, /ʌ/; oa /əʊ/; oo /uː/, /ʊ/; ou /aʊ/; ow /əʊ/, /aʊ/", "Intonation in alternative questions"]
+      },
+      "sectionB": {
+        "guidingQuestion": "How do we make healthy eating choices?",
+        "reading": "A newsletter article about improving eating habits",
+        "writing": "Write about your eating habits",
+        "grammar": ["Alternative questions", "Countable and uncountable nouns"]
+      },
+      "project": "Create a restaurant menu",
+      "projectSteps": ["分类主食、饮品与甜点", "标注价格并设计点餐对话"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "7b-unit-5",
+      "bookId": "7b",
+      "unitNumber": "Unit 5",
+      "title": "Here and Now",
+      "bigQuestion": "What brings people together?",
+      "page": 33,
+      "themeZh": "此时此刻与全球时区生活",
+      "objectives": ["掌握现在进行时（1）的构成与用法", "掌握 u 的发音规律与句子重音（2）"],
+      "sectionA": {
+        "guidingQuestion": "What are you doing right now?",
+        "listening": "Phone conversations to invite friends to do something",
+        "speaking": "Have a phone conversation to find out what others are doing",
+        "pronunciation": ["u /juː/, /uː/, /ʌ/", "Sentence stress (2)"]
+      },
+      "sectionB": {
+        "guidingQuestion": "How do we share our lives with others?",
+        "reading": "Descriptions of what people around the world are doing at the same time",
+        "writing": "Write a description of people's activities",
+        "grammar": ["Present continuous tense (1)"]
+      },
+      "project": "Draw a group of flats",
+      "projectSteps": ["构想公寓中不同住户正在做的事情", "用现在进行时逐一描述"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "7b-unit-6",
+      "bookId": "7b",
+      "unitNumber": "Unit 6",
+      "title": "Rain or Shine",
+      "bigQuestion": "How does the weather affect us?",
+      "page": 41,
+      "themeZh": "天气变化与户外活动",
+      "objectives": ["深化现在进行时（2）与天气描述", "掌握 r 音节发音及句子节奏"],
+      "sectionA": {
+        "guidingQuestion": "What's the weather like?",
+        "listening": "A weather report and a conversation about weather and activities",
+        "speaking": "Talk about the weather and activities in different places",
+        "pronunciation": ["ar /ɑː/; er /ɜː/; ir /ɜː/; or /ɔː/, /ɜː/; ur /ɜː/", "Rhythm"]
+      },
+      "sectionB": {
+        "guidingQuestion": "How do we feel about the weather?",
+        "reading": "Posts about climbing Mount Huangshan",
+        "writing": "Write a description of weather and activities",
+        "grammar": ["Present continuous tense (2)"]
+      },
+      "project": "Give a live weather report",
+      "projectSteps": ["选择城市并记录天气与温度", "编写现场天气播报稿并试读"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "7b-unit-7",
+      "bookId": "7b",
+      "unitNumber": "Unit 7",
+      "title": "A Day to Remember",
+      "bigQuestion": "What makes a day special?",
+      "page": 49,
+      "themeZh": "难忘的一天与研学日记",
+      "objectives": ["掌握一般过去时（1）的动词变化与表达", "掌握 c/ck/g/x 发音及否定缩略形式"],
+      "sectionA": {
+        "guidingQuestion": "What was your special day like?",
+        "listening": "Conversations about special days",
+        "speaking": "Talk about a school trip",
+        "pronunciation": ["c /k/, /s/; ck /k/; g /g/, /dʒ/; x /ks/", "Contractions in negative forms"]
+      },
+      "sectionB": {
+        "guidingQuestion": "What did you learn on that special day?",
+        "reading": "A diary entry about a school trip to a farm",
+        "writing": "Write a diary entry about a school trip",
+        "grammar": ["Simple past tense (1)"]
+      },
+      "project": "Write a chain story about a memorable day",
+      "projectSteps": ["使用一般过去时衔接时间顺序", "写出一次特别经历的开头、经过与收获"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "7b-unit-8",
+      "bookId": "7b",
+      "unitNumber": "Unit 8",
+      "title": "Once upon a Time",
+      "bigQuestion": "Why do we tell stories?",
+      "page": 57,
+      "themeZh": "经典故事与寓意思考",
+      "objectives": ["巩固一般过去时（2）并复述经典故事", "掌握 ch/ph/sh/th/wh 组合及语音同化现象"],
+      "sectionA": {
+        "guidingQuestion": "What are your favourite stories?",
+        "listening": "Conversations which tell stories",
+        "speaking": "Retell a story",
+        "pronunciation": ["ch /tʃ/; ph /f/; sh /ʃ/; th /θ/, /ð/; wh /w/, /h/", "Assimilation"]
+      },
+      "sectionB": {
+        "guidingQuestion": "What can stories teach us?",
+        "reading": "The story The Ugly Duckling",
+        "writing": "Write an ending for a story",
+        "grammar": ["Simple past tense (2)"]
+      },
+      "project": "Create and perform a short play",
+      "projectSteps": ["挑选故事片段分配角色", "编写对话台词并尝试朗读表演"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+
+    {
+      "id": "8a-unit-1",
+      "bookId": "8a",
+      "unitNumber": "Unit 1",
+      "title": "Happy Holiday",
+      "bigQuestion": "What makes a great holiday?",
+      "page": 1,
+      "themeZh": "假期经历与不定代词",
+      "objectives": ["掌握复合不定代词与一般过去时复习", "辨析前元音与把握语音节奏"],
+      "sectionA": {
+        "guidingQuestion": "How do people spend their holidays?",
+        "listening": "Conversations about holiday experiences",
+        "speaking": "Talk about holiday experiences",
+        "pronunciation": ["/iː/, /ɪ/, /i/, /e/, /æ/; rhythm"]
+      },
+      "sectionB": {
+        "guidingQuestion": "What can we learn from holiday experiences?",
+        "reading": "Vincent's summer holiday diary",
+        "writing": "Write a holiday story",
+        "grammar": ["Indefinite pronouns", "A review of the simple past tense"],
+        "vocabularyFocus": ["Words related to holiday"]
+      },
+      "project": "Make a holiday to-do list",
+      "projectSteps": ["总结假期收获", "制定下一段假期的待办清单"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "8a-unit-2",
+      "bookId": "8a",
+      "unitNumber": "Unit 2",
+      "title": "Home Sweet Home",
+      "bigQuestion": "What does home mean to you?",
+      "page": 11,
+      "themeZh": "家务分担与家庭温暖",
+      "objectives": ["掌握 Can/Could 表示礼貌请求与许可", "掌握意群与停顿"],
+      "sectionA": {
+        "guidingQuestion": "What can you do for your home?",
+        "listening": "Conversations about chores at home",
+        "speaking": "Discuss arrangements for your guests' arrival",
+        "pronunciation": ["/ɔː/, /ɒ/, /uː/, /ʊ/, /ɑː/, /ʌ/", "Sense groups and pauses"]
+      },
+      "sectionB": {
+        "guidingQuestion": "How do you feel at home?",
+        "reading": "A story of going home for the Spring Festival",
+        "writing": "Email a friend for help with decorating your room",
+        "grammar": ["Can / Could for polite requests and permission"],
+        "vocabularyFocus": ["Words related to home"]
+      },
+      "project": "Find out who does the most chores at home",
+      "projectSteps": ["记录家庭成员家务清单", "用礼貌请求句型交流分工"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "8a-unit-3",
+      "bookId": "8a",
+      "unitNumber": "Unit 3",
+      "title": "Same or Different?",
+      "bigQuestion": "How do we compare with each other?",
+      "page": 21,
+      "themeZh": "人物比较与个性尊重",
+      "objectives": ["掌握形容词/副词比较级与 as...as 结构", "区分 /ɜː/, /ə/ 与句末语调"],
+      "sectionA": {
+        "guidingQuestion": "How are we different from each other?",
+        "listening": "Conversations about what's alike and different",
+        "speaking": "Compare yourself with a partner",
+        "pronunciation": ["/ɜː/, /ə/; intonation"]
+      },
+      "sectionB": {
+        "guidingQuestion": "How do we understand differences?",
+        "reading": "Posts on similarities and differences between friends",
+        "writing": "Write a reply to a post on friends",
+        "grammar": ["Comparatives with -(i)er and more; as ... as"],
+        "vocabularyFocus": ["Words related to comparison"]
+      },
+      "project": "See who changed the most",
+      "projectSteps": ["对比过去与现在的变化", "使用比较级完成描述"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "8a-unit-4",
+      "bookId": "8a",
+      "unitNumber": "Unit 4",
+      "title": "Amazing Plants and Animals",
+      "bigQuestion": "What makes plants and animals amazing?",
+      "page": 31,
+      "themeZh": "自然界动植物奇观",
+      "objectives": ["掌握形容词/副词最高级与名词后缀", "掌握辅音连缀与句子重音"],
+      "sectionA": {
+        "guidingQuestion": "What can plants and animals do?",
+        "listening": "Conversations about animals and plants",
+        "speaking": "Talk about amazing bamboo",
+        "pronunciation": ["/eɪ/, /aɪ/, /ɔɪ/, /bl/, /kl/, /gl/, /br/, /kr/, /gr/", "Sentence stress"]
+      },
+      "sectionB": {
+        "guidingQuestion": "How are plants and animals connected with us?",
+        "reading": "A popular science article on bees",
+        "writing": "Rewrite an article about the blue whale",
+        "grammar": ["Superlatives with -(i)est and most"],
+        "vocabularyFocus": ["Noun suffixes (-ance, -(t)ion, -ness, -ity)"]
+      },
+      "project": "Make a poster about a plant or an animal",
+      "projectSteps": ["收集一种动植物的“世界之最”特征", "用最高级写出海报介绍"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "8a-unit-5",
+      "bookId": "8a",
+      "unitNumber": "Unit 5",
+      "title": "What a Delicious Meal!",
+      "bigQuestion": "Why do we learn to cook?",
+      "page": 41,
+      "themeZh": "烹饪步骤与感叹句",
+      "objectives": ["掌握感叹句与顺序副词", "掌握双元音、辅音连缀及语调停顿"],
+      "sectionA": {
+        "guidingQuestion": "How do we make food?",
+        "listening": "A conversation about making mashed potatoes",
+        "speaking": "Describe the process for making food",
+        "pronunciation": ["/əʊ/, /aʊ/, /ɪə/, /eə/, /ʊə/, /sk/, /st/, /sp/, /str/", "Intonation and pauses"]
+      },
+      "sectionB": {
+        "guidingQuestion": "What does cooking give us?",
+        "reading": "A reflection on food and memory",
+        "writing": "Write a post on how to make a dish",
+        "grammar": ["Exclamatory sentences; countable / uncountable nouns"],
+        "vocabularyFocus": ["Adverbs of sequence", "Measure words"]
+      },
+      "project": "Create a recipe for a tasty dish",
+      "projectSteps": ["列出食材与用量", "使用 First, Next, Then, Finally 写出步骤"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "8a-unit-6",
+      "bookId": "8a",
+      "unitNumber": "Unit 6",
+      "title": "Plan for Yourself",
+      "bigQuestion": "Why do we need plans?",
+      "page": 51,
+      "themeZh": "职业理想与个人规划",
+      "objectives": ["掌握 be going to 将来表达与不定式作宾语", "掌握弱读现象"],
+      "sectionA": {
+        "guidingQuestion": "When do we make plans?",
+        "listening": "Conversations about dream jobs",
+        "speaking": "Talk about future intentions",
+        "pronunciation": ["/h/, /w/, /θ/, /ð/, /k/, /kw/, /ʃ/, /ʒ/; weak forms"]
+      },
+      "sectionB": {
+        "guidingQuestion": "How can we make good plans?",
+        "reading": "An expository essay on making resolutions",
+        "writing": "Write about your resolutions",
+        "grammar": ["Future with be going to; infinitives as objects"],
+        "vocabularyFocus": ["Words related to jobs"]
+      },
+      "project": "Make plans for solving problems",
+      "projectSteps": ["确定一个待改进的学习或生活问题", "用 be going to 写出执行计划"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "8a-unit-7",
+      "bookId": "8a",
+      "unitNumber": "Unit 7",
+      "title": "When Tomorrow Comes",
+      "bigQuestion": "What will the future look like?",
+      "page": 61,
+      "themeZh": "未来预测与一般将来时",
+      "objectives": ["掌握 will 引导的一般将来时与 more/less/fewer 比较", "复习辅音与语调"],
+      "sectionA": {
+        "guidingQuestion": "What are your predictions about the future?",
+        "listening": "Conversations about what's coming up",
+        "speaking": "Make predictions about the future",
+        "pronunciation": ["/n/, /ŋ/, /ŋk/, /ŋg/, /tʃ/, /dʒ/, /ʃ/, /r/", "Intonation"]
+      },
+      "sectionB": {
+        "guidingQuestion": "How can we prepare for the future?",
+        "reading": "An interview with a futurist",
+        "writing": "Write a description of your life in 20 years",
+        "grammar": ["Simple future tense (will)"],
+        "vocabularyFocus": ["Quantities with more, less, fewer", "Opposite words"]
+      },
+      "project": "Create a picture about the future",
+      "projectSteps": ["设想20年后的学习与城市生活", "用 will 和 more/less/fewer 描述画面"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "8a-unit-8",
+      "bookId": "8a",
+      "unitNumber": "Unit 8",
+      "title": "Let's Communicate!",
+      "bigQuestion": "What makes good communication?",
+      "page": 71,
+      "themeZh": "有效沟通与条件状语从句",
+      "objectives": ["掌握零条件句与第一条件句（if 主将从现）", "掌握成音节组合及语音总复习"],
+      "sectionA": {
+        "guidingQuestion": "How do we communicate?",
+        "listening": "Conversations with family members near and far",
+        "speaking": "Encourage people to communicate",
+        "pronunciation": ["/-pl/, /-bl/, /-kl/, /-gl/, /-tl/, /-dl/, /-fn/, /-vn/, /-sn/, /-zn/, /-tn/, /-dn/", "Pronunciation review"]
+      },
+      "sectionB": {
+        "guidingQuestion": "How can we communicate better?",
+        "reading": "A guide on how to make a better conversation",
+        "writing": "Write an invitation letter",
+        "grammar": ["Zero and first conditionals"],
+        "vocabularyFocus": ["Words related to communication", "Noun suffixes (-er, -or, -th, -ment, -ship)"]
+      },
+      "project": "Tell a chain story",
+      "projectSteps": ["使用 If..., ... will... 构思条件连锁故事", "完成故事接龙写作"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+
+    {
+      "id": "8b-unit-1",
+      "bookId": "8b",
+      "unitNumber": "Unit 1",
+      "title": "Time to Relax",
+      "bigQuestion": "Why are free-time activities important?",
+      "page": 1,
+      "themeZh": "课余爱好与不定式用法",
+      "objectives": ["掌握不定式作目的状语和宾语补足语", "掌握休闲活动搭配短语"],
+      "sectionA": {
+        "guidingQuestion": "How do you spend your free time?",
+        "listening": "A survey on free-time activities; A conversation about taking up a hobby",
+        "speaking": "Talk about hobbies and reasons for taking up a hobby"
+      },
+      "sectionB": {
+        "guidingQuestion": "How can a hobby improve your life?",
+        "reading": "A description of two teenagers' hobbies",
+        "writing": "Write about your hobby",
+        "grammar": ["Infinitives as adverbials and object complements"],
+        "vocabularyFocus": ["Collocations related to free-time activities"]
+      },
+      "project": "Do a survey on popular free-time activities",
+      "projectSteps": ["设计3个课余活动调查问题", "总结常见爱好及其积极影响"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "8b-unit-2",
+      "bookId": "8b",
+      "unitNumber": "Unit 2",
+      "title": "Stay Healthy",
+      "bigQuestion": "How do we take care of ourselves?",
+      "page": 11,
+      "themeZh": "健康建议与急救安全",
+      "objectives": ["掌握 should/could 提建议及反身代词", "掌握常见健康词汇与词尾变化"],
+      "sectionA": {
+        "guidingQuestion": "What should we do when we don't feel well?",
+        "listening": "Conversations about health problems",
+        "speaking": "Act out a conversation between a doctor and a patient"
+      },
+      "sectionB": {
+        "guidingQuestion": "How should we stay safe?",
+        "reading": "A story about a cooking accident",
+        "writing": "Write a doctor-patient conversation",
+        "grammar": ["Modal verbs for advice (should, could)", "Reflexive pronouns"],
+        "vocabularyFocus": ["Words describing health problems", "Word endings (-self / -selves, -less, -ache)"]
+      },
+      "project": "Make a health brochure",
+      "projectSteps": ["选定一种常见身体不适或安全场景", "用 should / shouldn't 写出建议清单"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "8b-unit-3",
+      "bookId": "8b",
+      "unitNumber": "Unit 3",
+      "title": "Growing Up",
+      "bigQuestion": "How do we deal with our emotions?",
+      "page": 21,
+      "themeZh": "情绪管理与成长沟通",
+      "objectives": ["掌握连词 although, until, so that", "区分积极与消极情绪形容词"],
+      "sectionA": {
+        "guidingQuestion": "What makes you upset?",
+        "listening": "Conversations about a problem between friends",
+        "speaking": "Talk about feelings and share solutions"
+      },
+      "sectionB": {
+        "guidingQuestion": "How can we stay positive?",
+        "reading": "A story about a teenager's problem with his team",
+        "writing": "Write a thank-you letter",
+        "grammar": ["Conjunctions (although, until, so that)"],
+        "vocabularyFocus": ["Positive and negative adjectives about feelings and emotions"]
+      },
+      "project": "Share and solve problems",
+      "projectSteps": ["写下一次情绪困扰", "用 although / so that 提出解决思路"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "8b-unit-4",
+      "bookId": "8b",
+      "unitNumber": "Unit 4",
+      "title": "The Wonders of Nature",
+      "bigQuestion": "How do we connect with nature?",
+      "page": 31,
+      "themeZh": "自然奇观与大数字表达",
+      "objectives": ["复习形容词/副词比较级与最高级", "掌握大数字读写及地理特征表达"],
+      "sectionA": {
+        "guidingQuestion": "What is amazing about nature?",
+        "listening": "A geography game show; A Q&A session with a deep-sea researcher",
+        "speaking": "Talk about geographical features in China"
+      },
+      "sectionB": {
+        "guidingQuestion": "Why do we explore nature?",
+        "reading": "An article about Chinese achievements on Mount Qomolangma",
+        "writing": "Write an advertisement for a natural wonder",
+        "grammar": ["Comparative and superlative adjectives / adverbs (review)", "Large numbers"],
+        "vocabularyFocus": ["Opposite words", "How + adjective / adverb"]
+      },
+      "project": "Design a poster about a natural wonder",
+      "projectSteps": ["查阅一处自然奇观的数据（高度/长度/面积）", "完成宣传文案"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "8b-unit-5",
+      "bookId": "8b",
+      "unitNumber": "Unit 5",
+      "title": "Nature's Temper",
+      "bigQuestion": "How do natural disasters affect our lives?",
+      "page": 41,
+      "themeZh": "自然灾害与过去进行时",
+      "objectives": ["掌握过去进行时 (was/were doing) 的用法", "积累灾害应对搭配与合成词"],
+      "sectionA": {
+        "guidingQuestion": "What happens during a natural disaster?",
+        "listening": "Conversations about experiences during natural disasters; Street interviews after a typhoon and a weather report",
+        "speaking": "Talk about experiences during a typhoon"
+      },
+      "sectionB": {
+        "guidingQuestion": "What can we do to prepare for the worst?",
+        "reading": "A story about a girl who saved people from a tsunami",
+        "writing": "Write a story about a day with bad weather",
+        "grammar": ["Past continuous tense"],
+        "vocabularyFocus": ["Collocations related to natural disasters", "Compound words"]
+      },
+      "project": "Make a chain story",
+      "projectSteps": ["结合 when/while 描述恶劣天气发生时的场景", "编写防灾自救要点"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "8b-unit-6",
+      "bookId": "8b",
+      "unitNumber": "Unit 6",
+      "title": "Crossing Cultures",
+      "bigQuestion": "How do we communicate with people from different cultures?",
+      "page": 51,
+      "themeZh": "跨文化礼仪与交际",
+      "objectives": ["掌握 so...that, unless, as soon as 引导的状语从句", "掌握否定前缀与 -ing/-ed 形容词"],
+      "sectionA": {
+        "guidingQuestion": "How different are our cultures?",
+        "listening": "Conversations about greetings from different cultures; A conversation about Indian customs",
+        "speaking": "Give advice on table manners"
+      },
+      "sectionB": {
+        "guidingQuestion": "How do we show respect to other cultures?",
+        "reading": "An email about French party manners",
+        "writing": "Write an email to give advice on Chinese customs",
+        "grammar": ["Conjunctions (so ... that, unless, as soon as)"],
+        "vocabularyFocus": ["Prefixes (un-, in- / im-)", "Adjectives (-ing, -ed)"]
+      },
+      "project": "Compare two countries' customs",
+      "projectSteps": ["对比两个国家的见面礼仪或餐桌习俗", "写出礼貌建议邮件"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "8b-unit-7",
+      "bookId": "8b",
+      "unitNumber": "Unit 7",
+      "title": "A Good Read",
+      "bigQuestion": "Why should we read great books?",
+      "page": 61,
+      "themeZh": "经典名著与阅读感悟",
+      "objectives": ["掌握现在完成时与 already, yet, never, ever, just 搭配", "学习文学作品读后感写法"],
+      "sectionA": {
+        "guidingQuestion": "What great books have you read?",
+        "listening": "Conversations about different types of books; Book reports",
+        "speaking": "Exchange ideas about a book you have read"
+      },
+      "sectionB": {
+        "guidingQuestion": "What can we learn from great books?",
+        "reading": "A summary of The Secret Garden",
+        "writing": "Write a book report",
+        "grammar": ["Present perfect tense (already, yet, never, ever, just)"],
+        "vocabularyFocus": ["Suffixes of adjectives", "Words with different parts of speech"]
+      },
+      "project": "Make a reading log",
+      "projectSteps": ["记录已读和计划阅读书目", "写出主要人物与个人评价"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "8b-unit-8",
+      "bookId": "8b",
+      "unitNumber": "Unit 8",
+      "title": "Making a Difference",
+      "bigQuestion": "Why should we help others?",
+      "page": 71,
+      "themeZh": "志愿服务与社会担当",
+      "objectives": ["掌握现在完成时中 since 与 for 的辨析", "能够撰写志愿服务申请邮件"],
+      "sectionA": {
+        "guidingQuestion": "What can we do to help?",
+        "listening": "Interviews with volunteers; Conversations about volunteering",
+        "speaking": "Talk about volunteer experiences"
+      },
+      "sectionB": {
+        "guidingQuestion": "How does helping others make a difference?",
+        "reading": "A speech by a volunteer from Blue Sky Rescue",
+        "writing": "Write an application email",
+        "grammar": ["Present perfect tense (since, for)"],
+        "vocabularyFocus": ["Words and phrases related to volunteering"]
+      },
+      "project": "Start a volunteer group",
+      "projectSteps": ["确立公益服务主题", "编写招募启事或申请邮件"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+
+    {
+      "id": "9a-unit-1",
+      "bookId": "9a",
+      "unitNumber": "Unit 1",
+      "title": "The Changing World",
+      "bigQuestion": "What brings about changes?",
+      "page": 1,
+      "themeZh": "时代变迁与今昔对比",
+      "objectives": ["对比一般过去时与现在完成时的核心区别", "掌握变化主题词汇与复合词"],
+      "sectionA": {
+        "guidingQuestion": "What changes have taken place around you?",
+        "listening": "Conversations about changes in one's hometown",
+        "speaking": "Talk about big changes in the last 10 years"
+      },
+      "sectionB": {
+        "guidingQuestion": "How do changes influence us?",
+        "reading": "A report on changes brought by a railway",
+        "writing": "Write about changes in your life since primary school",
+        "grammar": ["Compare simple past tense and present perfect tense"],
+        "vocabularyFocus": ["Compound words", "Words related to changes"]
+      },
+      "project": "Compare then and now",
+      "projectSteps": ["对比家乡十年前与现在的变化", "混合使用一般过去时与现在完成时撰写短文"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "9a-unit-2",
+      "bookId": "9a",
+      "unitNumber": "Unit 2",
+      "title": "Inspiring People",
+      "bigQuestion": "Who inspires us?",
+      "page": 11,
+      "themeZh": "榜样人物与崇高品格",
+      "objectives": ["掌握 It is/was... (of/for sb) to do... 与强调句基础", "掌握职业后缀 -ist, -er, -ian"],
+      "sectionA": {
+        "guidingQuestion": "Who do we admire?",
+        "listening": "Conversations about inspiring people",
+        "speaking": "Discuss who you admire and why"
+      },
+      "sectionB": {
+        "guidingQuestion": "What makes people admirable?",
+        "reading": "A biography of a seed scientist",
+        "writing": "Write a post about an inspiring person",
+        "grammar": ["It is / was ... (of / for sb) to do ...", "It is / was ... that ..."],
+        "vocabularyFocus": ["Suffixes (-ist, -er, -ian)", "Words related to professions"]
+      },
+      "project": "Make a wall of inspiration",
+      "projectSteps": ["收集一位榜样人物的事迹", "写出介绍短文并提炼优秀品质"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "9a-unit-3",
+      "bookId": "9a",
+      "unitNumber": "Unit 3",
+      "title": "Smart Learning",
+      "bigQuestion": "What makes a good learner?",
+      "page": 21,
+      "themeZh": "高效学习方法与宾语从句",
+      "objectives": ["掌握 that, if, whether 引导的宾语从句", "掌握学习策略搭配"],
+      "sectionA": {
+        "guidingQuestion": "How do we learn?",
+        "listening": "Conversations about how to learn better",
+        "speaking": "Discuss ways to improve active learning"
+      },
+      "sectionB": {
+        "guidingQuestion": "How can we get better at learning?",
+        "reading": "An informative text on how to improve learning",
+        "writing": "Write about your reading habits",
+        "grammar": ["Object clauses with that, if, and whether"],
+        "vocabularyFocus": ["Collocations related to learning"]
+      },
+      "project": "Carry out a survey on learning",
+      "projectSteps": ["汇总高效学习习惯", "使用宾语从句总结调查结论"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "9a-unit-4",
+      "bookId": "9a",
+      "unitNumber": "Unit 4",
+      "title": "Our Memory",
+      "bigQuestion": "How can we have a good memory?",
+      "page": 31,
+      "themeZh": "记忆规律与方法探索",
+      "objectives": ["掌握特殊疑问词引导的宾语从句及其陈述语序", "探讨提升记忆力的科学方法"],
+      "sectionA": {
+        "guidingQuestion": "What do we remember?",
+        "listening": "Conversations about memory problems and solutions",
+        "speaking": "Talk about a happy memory of your family"
+      },
+      "sectionB": {
+        "guidingQuestion": "How can we improve our memory?",
+        "reading": "An informative text on how to improve memory",
+        "writing": "Write a diary entry about your memory challenge",
+        "grammar": ["Object clauses with question words"],
+        "vocabularyFocus": ["Words related to memory"]
+      },
+      "project": "Debate: Do we need to memorize things?",
+      "projectSteps": ["梳理正反两方论点", "撰写简短的英文辩论陈词"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "9a-unit-5",
+      "bookId": "9a",
+      "unitNumber": "Unit 5",
+      "title": "Power of Ideas",
+      "bigQuestion": "What do creative ideas bring about?",
+      "page": 41,
+      "themeZh": "发明创造与被动语态",
+      "objectives": ["掌握一般现在时和一般过去时的被动语态", "能够介绍重要发明的诞生与影响"],
+      "sectionA": {
+        "guidingQuestion": "What changes can inventions bring to our lives?",
+        "listening": "Conversations about inventions at an exhibition",
+        "speaking": "Talk about important inventions"
+      },
+      "sectionB": {
+        "guidingQuestion": "How do we turn ideas into reality?",
+        "reading": "An informative text about the invention of paper",
+        "writing": "Write about an invention",
+        "grammar": ["Passive voice in the simple present and past tenses"],
+        "vocabularyFocus": ["Words related to inventions"]
+      },
+      "project": "Come up with your own invention",
+      "projectSteps": ["描述一个小发明解决的问题", "用被动语态说明材质与制作方式"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "9a-unit-6",
+      "bookId": "9a",
+      "unitNumber": "Unit 6",
+      "title": "Beyond Earth",
+      "bigQuestion": "What does it take to explore space?",
+      "page": 51,
+      "themeZh": "航天探索与将来被动语态",
+      "objectives": ["掌握一般将来时的被动语态 (will be done)", "了解中国航天与太空探索词汇"],
+      "sectionA": {
+        "guidingQuestion": "Why do we explore space?",
+        "listening": "News about space exploration; A Q&A session of a live class in space",
+        "speaking": "Discuss reasons for space exploration"
+      },
+      "sectionB": {
+        "guidingQuestion": "How far can we go into space?",
+        "reading": "A popular science article on space exploration",
+        "writing": "Describe your space dream",
+        "grammar": ["Passive voice in the simple future tense"],
+        "vocabularyFocus": ["Compound words", "Words related to space exploration"]
+      },
+      "project": "Make a poster about China's space programme",
+      "projectSteps": ["梳理中国航天重要成就", "撰写英文海报说明"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "9a-unit-7",
+      "bookId": "9a",
+      "unitNumber": "Unit 7",
+      "title": "Feel the Rhythm",
+      "bigQuestion": "Why do we need music?",
+      "page": 61,
+      "themeZh": "音乐魅力与定语从句",
+      "objectives": ["掌握由 that, which, who 引导的定语从句", "能够表达不同场合的音乐偏好"],
+      "sectionA": {
+        "guidingQuestion": "What do you like about music?",
+        "listening": "Conversations about a school concert",
+        "speaking": "Talk about music you like on different occasions"
+      },
+      "sectionB": {
+        "guidingQuestion": "What is the power of music?",
+        "reading": "A biography of Chopin",
+        "writing": "Write your music story",
+        "grammar": ["Relative clauses with that, which, and who"],
+        "vocabularyFocus": ["Words related to music"]
+      },
+      "project": "Give a presentation on a famous musician",
+      "projectSteps": ["选择一位音乐家并用定语从句介绍其作品", "撰写演讲提纲"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "9a-unit-8",
+      "bookId": "9a",
+      "unitNumber": "Unit 8",
+      "title": "More than a Game",
+      "bigQuestion": "How does sport inspire us?",
+      "page": 71,
+      "themeZh": "体育精神与主谓一致",
+      "objectives": ["掌握主谓一致原则", "能够介绍体育赛事与优秀运动员"],
+      "sectionA": {
+        "guidingQuestion": "Why do we like sports events?",
+        "listening": "Conversations about Sports Day; A live sports report",
+        "speaking": "Talk about Olympic sports events"
+      },
+      "sectionB": {
+        "guidingQuestion": "How does sport bring us together?",
+        "reading": "A speech about Beijing as the first city to host both the Summer and the Winter Olympics",
+        "writing": "Write an introduction to an admirable athlete",
+        "grammar": ["Subject-verb agreement"],
+        "vocabularyFocus": ["Words related to sports events"]
+      },
+      "project": "Introduce your favourite sports event",
+      "projectSteps": ["选定一项体育赛事说明规则与意义", "检查整篇文章的主谓一致"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+
+    {
+      "id": "9b-unit-1",
+      "bookId": "9b",
+      "unitNumber": "Unit 1",
+      "title": "Let's Celebrate!",
+      "bigQuestion": "Why do people celebrate festivals?",
+      "page": 1,
+      "themeZh": "节日文化与句式分类",
+      "objectives": ["辨析简单句、并列句和复合句", "能够用英文介绍传统或世界节日"],
+      "sectionA": {
+        "guidingQuestion": "How do people celebrate festivals?",
+        "listening": "Conversations about festivals",
+        "speaking": "Share festival experiences"
+      },
+      "sectionB": {
+        "guidingQuestion": "What can festivals bring us?",
+        "reading": "An informative text about New Year celebrations",
+        "writing": "Write a letter about your favourite festival",
+        "grammar": ["Simple, compound, and complex sentences"],
+        "vocabularyFocus": ["Words related to festivals"]
+      },
+      "project": "Give a presentation on a festival",
+      "projectSteps": ["整理节日的时间、习俗与文化内涵", "尝试使用多种句型完成讲稿"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "9b-unit-2",
+      "bookId": "9b",
+      "unitNumber": "Unit 2",
+      "title": "A Look into the Past",
+      "bigQuestion": "How do we find out about the past?",
+      "page": 11,
+      "themeZh": "历史文物与推测表达",
+      "objectives": ["掌握情态动词表示推测 (must/might/could/can't)", "关注同形异词性与文物词汇"],
+      "sectionA": {
+        "guidingQuestion": "What can ancient objects tell us about history?",
+        "listening": "Conversations about historical objects and sites",
+        "speaking": "Introduce historical objects or sites"
+      },
+      "sectionB": {
+        "guidingQuestion": "How can we bring the past back to life?",
+        "reading": "An informative text about Sanxingdui",
+        "writing": "Write a presentation script about a historical object or site",
+        "grammar": ["Modal verbs for possibilities"],
+        "vocabularyFocus": ["Nouns and verbs with the same form", "Words related to historical objects and sites"]
+      },
+      "project": "Bring the past to life",
+      "projectSteps": ["选择一件历史文物或遗址", "用情态动词作出合理推测并撰写解说词"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "9b-unit-3",
+      "bookId": "9b",
+      "unitNumber": "Unit 3",
+      "title": "A Taste of Art",
+      "bigQuestion": "Why do we need art?",
+      "page": 21,
+      "themeZh": "艺术鉴赏与不定式总复习",
+      "objectives": ["复习动词不定式作宾语、状语和宾补", "能够描述艺术作品与艺术体验"],
+      "sectionA": {
+        "guidingQuestion": "What do you like about art?",
+        "listening": "Conversations about artworks",
+        "speaking": "Describe a piece of artwork"
+      },
+      "sectionB": {
+        "guidingQuestion": "How can art inspire us?",
+        "reading": "A personal experience with Chinese calligraphy",
+        "writing": "Write a short introduction to an artist",
+        "grammar": ["A review of infinitives as the object, adverbial, and object complement"],
+        "vocabularyFocus": ["Words related to art"]
+      },
+      "project": "Hold an art exhibition",
+      "projectSteps": ["挑选一件艺术作品写展签介绍", "分享艺术带来的启发"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "9b-unit-4",
+      "bookId": "9b",
+      "unitNumber": "Unit 4",
+      "title": "Reduce, Reuse, Recycle",
+      "bigQuestion": "Why should we protect our environment?",
+      "page": 31,
+      "themeZh": "环境保护与从句总复习",
+      "objectives": ["复习状语从句与宾语从句", "能够探讨环境污染成因与低碳环保方案"],
+      "sectionA": {
+        "guidingQuestion": "What causes pollution?",
+        "listening": "Conversations about reports on pollution and a school trip",
+        "speaking": "Talk about 'Reduce, Reuse, Recycle' in everyday life"
+      },
+      "sectionB": {
+        "guidingQuestion": "How can we protect our environment?",
+        "reading": "A news story about protecting the Yangtze River",
+        "writing": "Write a post about an environmental concern",
+        "grammar": ["A review of adverbial clauses and object clauses"],
+        "vocabularyFocus": ["Words related to pollution and solutions"]
+      },
+      "project": "Make a leaflet about the three Rs",
+      "projectSteps": ["分别写出 Reduce, Reuse, Recycle 的具体做法", "设计环保倡议文案"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    },
+    {
+      "id": "9b-unit-5",
+      "bookId": "9b",
+      "unitNumber": "Unit 5",
+      "title": "Open to New Beginnings",
+      "bigQuestion": "Why do we celebrate graduation?",
+      "page": 41,
+      "themeZh": "毕业感恩与中考时态总复习",
+      "objectives": ["系统复习初中阶段核心时态", "撰写毕业演讲稿并展望未来"],
+      "sectionA": {
+        "guidingQuestion": "How has your junior high experience shaped you?",
+        "listening": "Conversations about memories of junior high and plans after graduation",
+        "speaking": "Discuss future plans"
+      },
+      "sectionB": {
+        "guidingQuestion": "What do you have to say upon graduation?",
+        "reading": "A head teacher's speech at a graduation ceremony",
+        "writing": "Write a graduation speech",
+        "grammar": ["A review of different tenses"],
+        "vocabularyFocus": ["Words related to graduation and plans", "Word formation"]
+      },
+      "project": "Create a class yearbook",
+      "projectSteps": ["回顾初中三年难忘记忆", "写下毕业寄语与未来规划"],
+      "contentStatus": "pending_import",
+      "source": "教材目录信息"
+    }
+  ]
+}

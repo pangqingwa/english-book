@@ -1,0 +1,400 @@
+[
+  {
+    "id": "g-simple-present",
+    "category": "时态体系",
+    "title": "一般现在时 (Simple Present Tense)",
+    "subtitle": "表示经常发生的动作、日常习惯或客观事实",
+    "bookId": "7a",
+    "unitId": "7a-unit-1",
+    "isSystemExtension": false,
+    "source": "教材目录信息",
+    "plainExplanation": "不要被“一般”两个字吓到！一般现在时其实专门用来描述三件事：1）每天都在做的习惯；2）现在的状态（比如年龄、身份）；3）太阳从东边升起这类永远不变的事实。",
+    "structures": [
+      "be动词型：主语 + am / is / are + 表语",
+      "实义动词型：主语 + 动词原形（主语为第三人称单数时动词加 -s/-es）"
+    ],
+    "usageConditions": [
+      "常见时间标志词：every day, always, usually, often, sometimes, on Sundays",
+      "主语是 I 用 am；you/we/they 或复数名词用 are；he/she/it 或单数名词用 is / 动词三单"
+    ],
+    "examples": [
+      { "en": "I am a student in Grade 7.", "zh": "我是一名七年级的学生。", "highlight": "am" },
+      { "en": "She reads English every morning.", "zh": "她每天早上读英语。", "highlight": "reads" },
+      { "en": "The earth moves around the sun.", "zh": "地球绕着太阳转。", "highlight": "moves" }
+    ],
+    "sentenceForms": {
+      "affirmative": "He likes playing football.",
+      "negative": "He doesn't like playing football.",
+      "question": "Does he like playing football?"
+    },
+    "commonMistakes": [
+      {
+        "wrong": "She don't like milk.",
+        "right": "She doesn't like milk.",
+        "reason": "主语 she 是第三人称单数，否定助动词必须用 doesn't，不能用 don't。"
+      },
+      {
+        "wrong": "Does he likes music?",
+        "right": "Does he like music?",
+        "reason": "前面已经有了助动词 does，后面的实义动词必须变回原形 like！"
+      }
+    ],
+    "comparison": [
+      {
+        "vsTopic": "一般现在时 vs 现在进行时",
+        "difference": "一般现在时讲“平时经常做”(He walks to school every day)；现在进行时讲“此时此刻正在做”(He is walking to school now)。"
+      }
+    ],
+    "memoryTip": "口诀：三单主语真挑剔，肯定动词加 s；疑问否定请 does，背后动词打回原形！",
+    "animationType": "tense_timeline",
+    "exerciseIds": ["q-gram-1", "q-gram-2"]
+  },
+  {
+    "id": "g-present-continuous",
+    "category": "时态体系",
+    "title": "现在进行时 (Present Continuous Tense)",
+    "subtitle": "表示此时此刻正在进行的动作",
+    "bookId": "7b",
+    "unitId": "7b-unit-5",
+    "isSystemExtension": false,
+    "source": "教材目录信息",
+    "plainExplanation": "当你用手机拍一张“此时此刻”的照片，画面里大家正在做的动作，就用现在进行时！记住它是一个“双人组合”：be动词 + 动词-ing，缺一不可。",
+    "structures": [
+      "主语 + am / is / are + 动词-ing"
+    ],
+    "usageConditions": [
+      "常见信号词：now, right now, at the moment, Look!, Listen!",
+      "动词变 -ing 规则：直接加 ing；以不发音 e 结尾去 e 加 ing；重读闭音节双写尾字母加 ing（如 run -> running）"
+    ],
+    "examples": [
+      { "en": "Look! The boys are playing basketball on the playground.", "zh": "看！男生们正在操场上打篮球。", "highlight": "are playing" },
+      { "en": "I am writing an email to my pen friend now.", "zh": "我现在正在给笔友写电子邮件。", "highlight": "am writing" }
+    ],
+    "sentenceForms": {
+      "affirmative": "They are reading books now.",
+      "negative": "They aren't reading books now.",
+      "question": "Are they reading books now?"
+    },
+    "commonMistakes": [
+      {
+        "wrong": "He reading a book now.",
+        "right": "He is reading a book now.",
+        "reason": "千万不能漏掉 be 动词 is！只有动词-ing不能单独作谓语。"
+      }
+    ],
+    "comparison": [
+      {
+        "vsTopic": "现在进行时 vs 过去进行时",
+        "difference": "现在进行时是“现在正在做”（am/is/are + doing）；过去进行时是“过去某个时间点正在做”（was/were + doing）。"
+      }
+    ],
+    "memoryTip": "口诀：be + doing 像一对好朋友，少了 be 就站不住！",
+    "animationType": "present_continuous",
+    "exerciseIds": ["q-gram-3"]
+  },
+  {
+    "id": "g-there-be",
+    "category": "重要句型",
+    "title": "There be 句型与方位介词",
+    "subtitle": "表示“某地有某物/某人”",
+    "bookId": "7a",
+    "unitId": "7a-unit-3",
+    "isSystemExtension": false,
+    "source": "教材目录信息",
+    "plainExplanation": "中文说“教室里有一张桌子”，英文不能说 Classroom has a desk，而要用 There is a desk in the classroom。There be 强调“客观存在有”，并遵守“就近原则”。",
+    "structures": [
+      "There is + 单数可数名词 / 不可数名词 + 地点",
+      "There are + 复数名词 + 地点"
+    ],
+    "usageConditions": [
+      "就近原则：当出现多个并列主语时，be 动词由离它最近的那个名词决定单复数。",
+      "常用方位介词：in front of, behind, between...and..., next to, across from"
+    ],
+    "examples": [
+      { "en": "There is a pen and two books on the desk.", "zh": "桌子上有一支钢笔和两本书。", "highlight": "is a pen" },
+      { "en": "The library is across from the dining hall.", "zh": "图书馆在餐厅的对面。", "highlight": "across from" }
+    ],
+    "sentenceForms": {
+      "affirmative": "There are some trees in front of the building.",
+      "negative": "There aren't any trees in front of the building.",
+      "question": "Are there any trees in front of the building?"
+    },
+    "commonMistakes": [
+      {
+        "wrong": "There have many students in the hall.",
+        "right": "There are many students in the hall.",
+        "reason": "There be 句型中只能用 be 动词，绝对不能把 there 和 have 混用成 there have！"
+      }
+    ],
+    "comparison": [
+      {
+        "vsTopic": "There be vs have/has",
+        "difference": "There be 表示“某处存在有”；have/has 表示“某人/某物拥有”（如 I have a blue pen）。"
+      }
+    ],
+    "memoryTip": "就近原则记心间：挨着 be 动词的那个词是单数就用 is，是复数就用 are！",
+    "animationType": "tense_timeline",
+    "exerciseIds": ["q-gram-4"]
+  },
+  {
+    "id": "g-comparatives",
+    "category": "重要句型",
+    "title": "形容词比较级与最高级",
+    "subtitle": "两者对比用比较级，三者及以上对比用最高级",
+    "bookId": "8a",
+    "unitId": "8a-unit-3",
+    "isSystemExtension": false,
+    "source": "教材目录信息",
+    "plainExplanation": "想说“汤姆比我高”或“他是班里最高的男生”时，就需要变化形容词的尾巴（-er / -est）或者在前面加 more / most。",
+    "structures": [
+      "比较级：A + be + 形容词比较级 + than + B",
+      "同级比较：A + be + as + 原级 + as + B",
+      "最高级：A + be + the + 形容词最高级 + in / of 范围"
+    ],
+    "usageConditions": [
+      "短词加 -er / -est（如 tall -> taller -> tallest）",
+      "多音节词前加 more / most（如 interesting -> more interesting -> most interesting）",
+      "最高级前面通常要加定冠词 the"
+    ],
+    "examples": [
+      { "en": "Sam is taller than his brother.", "zh": "萨姆比他哥哥高。", "highlight": "taller than" },
+      { "en": "Mount Qomolangma is the highest mountain in the world.", "zh": "珠穆朗玛峰是世界上最高的山峰。", "highlight": "the highest" }
+    ],
+    "sentenceForms": {
+      "affirmative": "This book is more interesting than that one.",
+      "negative": "This book is not as interesting as that one.",
+      "question": "Which book is the most interesting of the three?"
+    },
+    "commonMistakes": [
+      {
+        "wrong": "He is more taller than me.",
+        "right": "He is much taller than me.",
+        "reason": "more 不能和 -er 重复使用！修饰比较级程度要用 much, a lot, a little。"
+      }
+    ],
+    "comparison": [
+      {
+        "vsTopic": "比较级 vs 最高级范围",
+        "difference": "两人/两物对比用比较级 + than；三人及以上范围（in our class / of all）用 the + 最高级。"
+      }
+    ],
+    "memoryTip": "比较级记 than，最高级记 the + 范围，千万别把 more 和 -er 叠在一起穿两件外套！",
+    "animationType": "comparatives",
+    "exerciseIds": ["q-gram-5"]
+  },
+  {
+    "id": "g-passive-voice",
+    "category": "重要句型",
+    "title": "被动语态 (Passive Voice)",
+    "subtitle": "当动作的承受者成为主角时使用 be + 过去分词",
+    "bookId": "9a",
+    "unitId": "9a-unit-5",
+    "isSystemExtension": false,
+    "source": "教材目录信息",
+    "plainExplanation": "主动语态是“谁做了什么”（Someone builds the house），被动语态则是把重点换到“什么东西被怎么了”（The house is built）。核心公式只有四个字：be + 过去分词 (done)。",
+    "structures": [
+      "一般现在时被动：am / is / are + 过去分词",
+      "一般过去时被动：was / were + 过去分词",
+      "一般将来时被动：will be + 过去分词"
+    ],
+    "usageConditions": [
+      "不知道动作执行者是谁，或者没必要指出时",
+      "强调动作的承受者（如发明物、作品、规则等）"
+    ],
+    "examples": [
+      { "en": "Paper was invented in ancient China.", "zh": "造纸术是在中国古代发明的。", "highlight": "was invented" },
+      { "en": "The classroom is cleaned by students every afternoon.", "zh": "教室每天下午由学生打扫。", "highlight": "is cleaned" }
+    ],
+    "sentenceForms": {
+      "affirmative": "The house is built by the workers.",
+      "negative": "The house isn't built by the workers.",
+      "question": "Is the house built by the workers?"
+    },
+    "commonMistakes": [
+      {
+        "wrong": "The bridge built in 2020.",
+        "right": "The bridge was built in 2020.",
+        "reason": "桥不能自己建自己，必须使用被动语态 was built。"
+      }
+    ],
+    "comparison": [
+      {
+        "vsTopic": "主动语态 vs 被动语态",
+        "difference": "判断主语和动词的关系：主语能发出动作就用主动；主语是动作的承受者就用 be + 过去分词。"
+      }
+    ],
+    "memoryTip": "变被动三步走：1.宾语提前变主语；2.加上对应时态 be；3.动词变成过去分词！",
+    "animationType": "passive_voice",
+    "exerciseIds": ["q-gram-6"]
+  },
+  {
+    "id": "g-object-clause",
+    "category": "句子结构",
+    "title": "宾语从句 (Object Clauses)",
+    "subtitle": "用一个完整句子充当动词或介词的宾语",
+    "bookId": "9a",
+    "unitId": "9a-unit-3",
+    "isSystemExtension": false,
+    "source": "教材目录信息",
+    "plainExplanation": "平时我们说 I know his name（我知道他的名字），如果把名词换成一句话，就变成 I know what his name is（我知道他叫什么名字）。记住初中中考必考三要素：引导词、陈述语序、时态呼应。",
+    "structures": [
+      "主句 + that + 陈述句",
+      "主句 + if / whether + 陈述句（是否）",
+      "主句 + 疑问词 (what/where/how/when) + 主语 + 谓语"
+    ],
+    "usageConditions": [
+      "语序铁律：无论原句是不是问句，放进宾语从句后一律用“主语在前、谓语在后”的陈述语序！",
+      "时态呼应：主句过去时，从句一般也用相应过去时（但客观真理永远用一般现在时）"
+    ],
+    "examples": [
+      { "en": "I wonder if it will rain tomorrow.", "zh": "我想知道明天是否会下雨。", "highlight": "if it will rain" },
+      { "en": "Could you tell me where the library is?", "zh": "你能告诉我图书馆在哪里吗？", "highlight": "where the library is" }
+    ],
+    "sentenceForms": {
+      "affirmative": "He says (that) he likes reading.",
+      "negative": "I don't think he is right.",
+      "question": "Do you know where she lives?"
+    },
+    "commonMistakes": [
+      {
+        "wrong": "Could you tell me where is the library?",
+        "right": "Could you tell me where the library is?",
+        "reason": "宾语从句必须使用陈述语序，不能把 is 放在主语 the library 前面。"
+      }
+    ],
+    "comparison": [
+      {
+        "vsTopic": "if 引导宾语从句 vs 条件状语从句",
+        "difference": "作“是否”讲（宾语从句）时，明天用 will；作“如果”讲（条件状语从句）时，主将从现！"
+      }
+    ],
+    "memoryTip": "宾语从句三把钥匙：引导词选对、陈述语序排好、主过从过真理除外！",
+    "animationType": "object_clause",
+    "exerciseIds": ["q-gram-7"]
+  },
+  {
+    "id": "g-conditionals",
+    "category": "重要句型",
+    "title": "条件状语从句 (If Conditionals)",
+    "subtitle": "表示“如果……就会……”的条件与结果逻辑",
+    "bookId": "8a",
+    "unitId": "8a-unit-8",
+    "isSystemExtension": false,
+    "source": "教材目录信息",
+    "plainExplanation": "条件状语从句就像编程里的 if...then：如果前面的条件成立，后面的结果就会发生。中考最常考的规则叫“主将从现”。",
+    "structures": [
+      "零条件句（客观规律）：If + 一般现在时, 主语 + 一般现在时",
+      "第一条件句（主将从现）：If + 一般现在时, 主语 + will + 动词原形"
+    ],
+    "usageConditions": [
+      "虽然说的是将来的事，但 if 所在的从句只能用一般现在时表示将来，不能直接用 will！",
+      "unless 相当于 if...not（除非）"
+    ],
+    "examples": [
+      { "en": "If it doesn't rain tomorrow, we will go for a picnic.", "zh": "如果明天不下雨，我们就去野餐。", "highlight": "doesn't rain ... will go" },
+      { "en": "If you heat ice, it turns into water.", "zh": "如果你加热冰，它会变成水。", "highlight": "heat ... turns" }
+    ],
+    "sentenceForms": {
+      "affirmative": "If you study hard, you will make progress.",
+      "negative": "If you don't hurry, you will be late.",
+      "question": "What will happen if we miss the bus?"
+    },
+    "commonMistakes": [
+      {
+        "wrong": "If it will rain tomorrow, I will stay at home.",
+        "right": "If it rains tomorrow, I will stay at home.",
+        "reason": "主将从现：if 条件从句中不能用 will rain，必须用一般现在时 rains。"
+      }
+    ],
+    "comparison": [
+      {
+        "vsTopic": "if vs unless",
+        "difference": "if 表示“如果”，unless 表示“除非 / 如果不”（You won't pass unless you work hard）。"
+      }
+    ],
+    "memoryTip": "主将从现口诀：主句用 will 盼将来，if 从句用现在；客观真理两边都现在！",
+    "animationType": "conditional",
+    "exerciseIds": ["q-gram-8"]
+  },
+  {
+    "id": "g-nouns-pronouns-ext",
+    "category": "基础语法",
+    "title": "名词单复数与代词体系总览",
+    "subtitle": "可数/不可数名词、人称代词、物主代词与反身代词",
+    "isSystemExtension": true,
+    "source": "系统原创",
+    "plainExplanation": "系统整理初中阶段名词与代词核心考点：可数名词复数变化规律、不可数名词量化（a cup of / two pieces of）、主格/宾格/形容词性物主代词/名词性物主代词及反身代词区分。",
+    "structures": [
+      "人称代词主格 (I/you/he/she/it/we/they) 作主语",
+      "形容词性物主代词 (my/your/his/her) + 名词 = 名词性物主代词 (mine/yours/his/hers)"
+    ],
+    "usageConditions": [
+      "动词和介词后面要用人称代词宾格（me, him, her, them）",
+      "反身代词常用于 enjoy oneself, teach oneself, by oneself"
+    ],
+    "examples": [
+      { "en": "This isn't my ruler. Mine is in the pencil box.", "zh": "这不是我的尺子，我的在文具盒里。", "highlight": "my ... Mine" }
+    ],
+    "sentenceForms": {
+      "affirmative": "She teaches herself English.",
+      "negative": "She doesn't need help; she can do it herself.",
+      "question": "Is this book yours?"
+    },
+    "commonMistakes": [
+      {
+        "wrong": "This is mine pen.",
+        "right": "This is my pen. / This pen is mine.",
+        "reason": "名词性物主代词 mine 后面不能再接名词。"
+      }
+    ],
+    "comparison": [
+      {
+        "vsTopic": "形容词性物主代词 vs 名词性物主代词",
+        "difference": "形物代像“帽子”，后面必须戴着名词；名物代能独立站岗，后面不加名词。"
+      }
+    ],
+    "memoryTip": "形物代带名，名物代独行！",
+    "animationType": "comparatives",
+    "exerciseIds": ["q-gram-1"]
+  },
+  {
+    "id": "g-verbs-modals-ext",
+    "category": "动词体系",
+    "title": "情态动词与非谓语动词基础",
+    "subtitle": "can / must / have to / should 及动词不定式入门",
+    "isSystemExtension": true,
+    "source": "系统原创",
+    "plainExplanation": "情态动词（can, may, must, should）自身有词义但不能单独作谓语，后面必须紧跟动词原形，且没有人称和数的变化。",
+    "structures": [
+      "主语 + 情态动词 + 动词原形",
+      "want / plan / decide / hope + to do (不定式作宾语)"
+    ],
+    "usageConditions": [
+      "Must I...? 的否定回答通常用 No, you needn't / don't have to，而不用 mustn't（mustn't 表示“禁止”）"
+    ],
+    "examples": [
+      { "en": "You mustn't run in the hallways.", "zh": "你禁止在走廊里奔跑。", "highlight": "mustn't run" }
+    ],
+    "sentenceForms": {
+      "affirmative": "We should protect the environment.",
+      "negative": "We shouldn't waste water.",
+      "question": "Can you play the guitar?"
+    },
+    "commonMistakes": [
+      {
+        "wrong": "He can swims very fast.",
+        "right": "He can swim very fast.",
+        "reason": "情态动词 can 后面永远接动词原形，不能加 s。"
+      }
+    ],
+    "comparison": [
+      {
+        "vsTopic": "must vs have to",
+        "difference": "must 强调主观认为“必须”，have to 强调客观条件迫使“不得不”，且 have to 有人称和时态变化（has to / had to）。"
+      }
+    ],
+    "memoryTip": "情态动词是个“照妖镜”，管你主语是谁，后面动词统统变原形！",
+    "animationType": "tense_timeline",
+    "exerciseIds": ["q-gram-2"]
+  }
+]

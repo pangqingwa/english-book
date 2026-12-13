@@ -1,0 +1,1124 @@
+{
+  "listenings": [
+    {
+      "id": "lis-7a-u1-1",
+      "title": "新同学自我介绍对话（系统原创同步练）",
+      "bookId": "7a",
+      "unitId": "7a-unit-1",
+      "level": "七年级",
+      "type": "对话理解",
+      "source": "系统原创",
+      "keywords": ["Class 2", "Grade 7", "from Nanjing", "playing tennis"],
+      "scriptLines": [
+        { "speaker": "Li Ming", "text": "Hello! My name is Li Ming. Nice to meet you.", "zh": "你好！我叫李明。很高兴认识你。" },
+        { "speaker": "Emma", "text": "Nice to meet you too, Li Ming. I am Emma from Nanjing.", "zh": "我也很高兴认识你，李明。我是来自南京的艾玛。" },
+        { "speaker": "Li Ming", "text": "Are you in Class 2, Grade 7?", "zh": "你在七年级二班吗？" },
+        { "speaker": "Emma", "text": "Yes, I am! My favourite sport is playing tennis after school.", "zh": "是的！我最喜欢的运动是放学后打网球。" }
+      ],
+      "questionIds": ["q-lis-1", "q-lis-2"]
+    },
+    {
+      "id": "lis-7a-u3-1",
+      "title": "介绍新学校校园场所（系统原创同步练）",
+      "bookId": "7a",
+      "unitId": "7a-unit-3",
+      "level": "七年级",
+      "type": "短文理解",
+      "source": "系统原创",
+      "keywords": ["library", "across from", "dining hall", "sports field"],
+      "scriptLines": [
+        { "speaker": "Guide", "text": "Welcome to Sunshine Middle School.", "zh": "欢迎来到阳光中学。" },
+        { "speaker": "Guide", "text": "Our school library is across from the dining hall.", "zh": "我们学校的图书馆在餐厅对面。" },
+        { "speaker": "Guide", "text": "Behind the library, there is a large sports field.", "zh": "图书馆后面有一个大运动场。" },
+        { "speaker": "Guide", "text": "Students often read books in the library between classes.", "zh": "学生们课间经常在图书馆看书。" }
+      ],
+      "questionIds": ["q-lis-3"]
+    },
+    {
+      "id": "lis-zk-1",
+      "title": "中考听力专项：时间、地点与计划提取（系统原创）",
+      "level": "中考专项",
+      "type": "对话理解",
+      "source": "系统原创",
+      "keywords": ["Saturday morning", "science museum", "9:30", "by underground"],
+      "scriptLines": [
+        { "speaker": "Boy", "text": "Hi, Lucy. What are you going to do this Saturday morning?", "zh": "嗨，露西。这周六早上你打算做什么？" },
+        { "speaker": "Lucy", "text": "I am going to visit the science museum with my brother.", "zh": "我打算和我哥哥去参观科学博物馆。" },
+        { "speaker": "Boy", "text": "When will you meet? At nine o'clock?", "zh": "你们什么时候碰面？九点吗？" },
+        { "speaker": "Lucy", "text": "At nine thirty at the museum gate. We will take the underground there.", "zh": "九点半在博物馆门口。我们将乘地铁去那里。" }
+      ],
+      "questionIds": ["q-lis-4"]
+    }
+  ],
+  "speakings": [
+    {
+      "id": "spk-greeting",
+      "title": "日常问候与开启对话",
+      "titleEn": "Daily Greetings & Starting a Conversation",
+      "bookId": "7a",
+      "unitId": "7a-starter-1",
+      "descriptionZh": "练习在校园或日常场景中礼貌地打招呼、询问对方近况与姓名拼写。",
+      "usefulExpressions": [
+        { "en": "Good morning! How are you?", "zh": "早上好！你好吗？" },
+        { "en": "I'm fine, thank you. And you?", "zh": "我很好，谢谢。你呢？" },
+        { "en": "How do you spell your name?", "zh": "你的名字怎么拼写？" }
+      ],
+      "dialogue": [
+        { "role": "A", "name": "Chen Jie", "en": "Good morning! May I have your name?", "zh": "早上好！请问你叫什么名字？" },
+        { "role": "B", "name": "Peter", "en": "Good morning! My name is Peter Brown.", "zh": "早上好！我叫彼得·布朗。" },
+        { "role": "A", "name": "Chen Jie", "en": "How do you spell your first name?", "zh": "你的名字怎么拼写？" },
+        { "role": "B", "name": "Peter", "en": "P-E-T-E-R, Peter. Nice to meet you!", "zh": "P-E-T-E-R，彼得。很高兴认识你！" }
+      ],
+      "keyWords": ["greet", "spell", "conversation", "nice to meet you"],
+      "source": "系统原创"
+    },
+    {
+      "id": "spk-family",
+      "title": "家庭成员介绍",
+      "titleEn": "Introducing Family Members",
+      "bookId": "7a",
+      "unitId": "7a-unit-2",
+      "descriptionZh": "借助家庭照片向新朋友介绍家人的外貌、性格或共同爱好。",
+      "usefulExpressions": [
+        { "en": "This is a photo of my family.", "zh": "这是我的全家福照片。" },
+        { "en": "Who is the boy next to you?", "zh": "你旁边的男孩是谁？" },
+        { "en": "My father likes playing Chinese chess.", "zh": "我爸爸喜欢下中国象棋。" }
+      ],
+      "dialogue": [
+        { "role": "A", "name": "Teng Fei", "en": "Is this your family photo, Kate?", "zh": "凯特，这是你的全家福吗？" },
+        { "role": "B", "name": "Kate", "en": "Yes! On the left are my parents. In the middle is my little sister.", "zh": "是的！左边是我父母，中间是我妹妹。" },
+        { "role": "A", "name": "Teng Fei", "en": "What does your father like doing on weekends?", "zh": "你爸爸周末喜欢做什么？" },
+        { "role": "B", "name": "Kate", "en": "He loves cooking delicious food for us.", "zh": "他喜欢给我们做美味的食物。" }
+      ],
+      "keyWords": ["family photo", "parents", "weekend", "delicious"],
+      "source": "系统原创"
+    },
+    {
+      "id": "spk-school-life",
+      "title": "校园生活与问路指路",
+      "titleEn": "School Life & Asking the Way",
+      "bookId": "7a",
+      "unitId": "7a-unit-3",
+      "descriptionZh": "用 There be 与方位介词为新同学介绍教学楼、图书馆和操场的位置。",
+      "usefulExpressions": [
+        { "en": "Excuse me, where is the school library?", "zh": "打扰一下，学校图书馆在哪里？" },
+        { "en": "It's across from the science building.", "zh": "它在科学楼的对面。" },
+        { "en": "There is a big garden next to it.", "zh": "它旁边有一个大花园。" }
+      ],
+      "dialogue": [
+        { "role": "A", "name": "New Student", "en": "Excuse me, is there a dining hall in our school?", "zh": "打扰一下，我们学校有餐厅吗？" },
+        { "role": "B", "name": "Volunteer", "en": "Yes, there is. Go straight and you will see it behind the sports field.", "zh": "有的。直走你就会看到它在运动场后面。" },
+        { "role": "A", "name": "New Student", "en": "Thank you very much!", "zh": "非常感谢！" },
+        { "role": "B", "name": "Volunteer", "en": "You're welcome. Enjoy your school life!", "zh": "不客气，祝你校园生活愉快！" }
+      ],
+      "keyWords": ["across from", "behind", "next to", "sports field"],
+      "source": "系统原创"
+    },
+    {
+      "id": "spk-graduation",
+      "title": "未来计划与毕业交流",
+      "titleEn": "Future Plans & Graduation",
+      "bookId": "9b",
+      "unitId": "9b-unit-5",
+      "descriptionZh": "适合九年级毕业复习场景，练习回顾初中生活与展望未来计划。",
+      "usefulExpressions": [
+        { "en": "I have learned so much during the past three years.", "zh": "过去三年我学到了很多。" },
+        { "en": "I'm going to keep reading and working hard.", "zh": "我打算继续阅读并努力学习。" }
+      ],
+      "dialogue": [
+        { "role": "A", "name": "Lin Tao", "en": "How time flies! We are going to graduate soon.", "zh": "时间过得真快！我们很快就要毕业了。" },
+        { "role": "B", "name": "Mei", "en": "Yes. What will you miss most about junior high school?", "zh": "是啊。你最怀念初中生活的什么？" },
+        { "role": "A", "name": "Lin Tao", "en": "I will never forget our teachers and classmates who always helped me.", "zh": "我永远不会忘记一直帮助我的老师和同学们。" },
+        { "role": "B", "name": "Mei", "en": "Me too. Let's stay in touch and work hard for our dreams!", "zh": "我也是。让我们保持联系，为梦想继续努力！" }
+      ],
+      "keyWords": ["graduate", "miss", "never forget", "stay in touch"],
+      "source": "系统原创"
+    },
+    {
+      "id": "spk-restaurant",
+      "title": "餐厅点餐与饮食偏好",
+      "titleEn": "Ordering Food at a Restaurant",
+      "bookId": "7b",
+      "unitId": "7b-unit-4",
+      "descriptionZh": "高频生活与中考口语场景，练习礼貌点餐、询问特色菜、表达口味偏好与结账。",
+      "usefulExpressions": [
+        { "en": "May I take your order now?", "zh": "现在可以为您点餐了吗？" },
+        { "en": "I'd like a bowl of beef noodles, please.", "zh": "我想要一碗牛肉面。" },
+        { "en": "Would you like anything to drink?", "zh": "您需要喝点什么吗？" },
+        { "en": "Could we have the bill, please?", "zh": "请问可以结账吗？" }
+      ],
+      "dialogue": [
+        { "role": "A", "name": "Waiter", "en": "Welcome to Sunshine Noodles! May I take your order?", "zh": "欢迎来到阳光面馆！请问现在可以点餐吗？" },
+        { "role": "B", "name": "Customer", "en": "Yes, please. What is your special dish today?", "zh": "好的。请问今天有什么特色菜？" },
+        { "role": "A", "name": "Waiter", "en": "Our tomato and beef noodles are very popular. They come in small, medium, and large bowls.", "zh": "我们的番茄牛肉面很受欢迎，有小碗、中碗和大碗可选。" },
+        { "role": "B", "name": "Customer", "en": "Sounds delicious! I'd like a medium bowl with less spice, please.", "zh": "听起来很美味！我想要一碗中碗，少放点辣。" },
+        { "role": "A", "name": "Waiter", "en": "Sure. Would you like a cup of warm green tea with that?", "zh": "好的。需要配一杯热绿茶吗？" },
+        { "role": "B", "name": "Customer", "en": "Yes, thank you. That will be all for now.", "zh": "好的，谢谢。暂时就点这些。" }
+      ],
+      "keyWords": ["take your order", "special dish", "medium", "less spice"],
+      "source": "系统原创"
+    },
+    {
+      "id": "spk-shopping",
+      "title": "商店购物与挑选尺码",
+      "titleEn": "Shopping for Clothes & Asking Prices",
+      "bookId": "7a",
+      "unitId": "7a-unit-7",
+      "descriptionZh": "练习在服装店或文具店询问价格、试穿尺码、比较颜色与礼貌成交。",
+      "usefulExpressions": [
+        { "en": "Can I help you?", "zh": "请问有什么可以帮您？" },
+        { "en": "How much is this blue jacket?", "zh": "这件蓝色夹克多少钱？" },
+        { "en": "May I try it on in a larger size?", "zh": "我可以试穿大一号的吗？" },
+        { "en": "It fits well. I'll take it!", "zh": "很合身，我买了！" }
+      ],
+      "dialogue": [
+        { "role": "A", "name": "Clerk", "en": "Good afternoon! Can I help you find anything?", "zh": "下午好！有什么可以帮您找的吗？" },
+        { "role": "B", "name": "Shopper", "en": "Yes, I'm looking for a light sports jacket for my school sports day.", "zh": "是的，我想为学校运动会挑一件轻便的运动夹克。" },
+        { "role": "A", "name": "Clerk", "en": "How about this navy blue one? It's soft and comfortable.", "zh": "这件藏青色的怎么样？它很柔软舒适。" },
+        { "role": "B", "name": "Shopper", "en": "I like the color. May I try it on in size M?", "zh": "我喜欢这个颜色。我可以试穿 M 码吗？" },
+        { "role": "A", "name": "Clerk", "en": "Of course! The fitting room is over there. It's on sale for 120 yuan today.", "zh": "当然！试衣间在那边。今天特价 120 元。" },
+        { "role": "B", "name": "Shopper", "en": "It fits really well and the price is fair. I'll take it!", "zh": "非常合身，价格也公道。我买下了！" }
+      ],
+      "keyWords": ["looking for", "try it on", "on sale", "fits well"],
+      "source": "系统原创"
+    },
+    {
+      "id": "spk-doctor",
+      "title": "就医问诊与健康建议",
+      "titleEn": "Seeing a Doctor & Health Advice",
+      "bookId": "8a",
+      "unitId": "8a-unit-5",
+      "descriptionZh": "练习描述身体不适症状、回答医生提问并听懂用药与作息建议。",
+      "usefulExpressions": [
+        { "en": "What's the matter with you?", "zh": "你怎么了？" },
+        { "en": "I have a sore throat and a slight fever.", "zh": "我喉咙痛，还有点低烧。" },
+        { "en": "How long have you felt like this?", "zh": "你这样感觉多久了？" },
+        { "en": "Drink plenty of warm water and get enough rest.", "zh": "多喝温水，保证充足休息。" }
+      ],
+      "dialogue": [
+        { "role": "A", "name": "Doctor", "en": "Good morning. What seems to be the trouble today?", "zh": "早上好。今天哪里不舒服？" },
+        { "role": "B", "name": "Student", "en": "I've had a headache and a cough since yesterday evening.", "zh": "从昨天晚上开始我就一直头疼、咳嗽。" },
+        { "role": "A", "name": "Doctor", "en": "Let me take your temperature. Hmm, 37.8 degrees. You have a mild cold.", "zh": "我给你量下体温。嗯，37.8度。你得了轻微感冒。" },
+        { "role": "B", "name": "Student", "en": "Is it serious? Can I still go to my basketball practice?", "zh": "严重吗？我还能去参加篮球训练吗？" },
+        { "role": "A", "name": "Doctor", "en": "Nothing serious, but you shouldn't exercise today. Take this medicine twice a day and drink more warm water.", "zh": "不严重，但今天不要剧烈运动。每天吃两次药，多喝温水。" },
+        { "role": "B", "name": "Student", "en": "Got it, thank you so much, Doctor!", "zh": "明白了，非常感谢医生！" }
+      ],
+      "keyWords": ["headache", "take your temperature", "mild cold", "twice a day"],
+      "source": "系统原创"
+    },
+    {
+      "id": "spk-library",
+      "title": "图书馆借书与阅读推荐",
+      "titleEn": "Borrowing Books at the Library",
+      "bookId": "8b",
+      "unitId": "8b-unit-4",
+      "descriptionZh": "练习在图书馆查询馆藏、询问借阅期限、续借手续与交流阅读心得。",
+      "usefulExpressions": [
+        { "en": "Could you help me find a book about space science?", "zh": "您能帮我找一本关于太空科普的书吗？" },
+        { "en": "How long may I keep these books?", "zh": "这些书我可以借多久？" },
+        { "en": "You can renew them online before the due date.", "zh": "您可以在到期前在线续借。" },
+        { "en": "I strongly recommend this science reader.", "zh": "我强烈推荐这本科普读物。" }
+      ],
+      "dialogue": [
+        { "role": "A", "name": "Student", "en": "Excuse me, where can I find English popular-science readers for junior high students?", "zh": "打扰一下，请问初中生英语科普读物在哪里找？" },
+        { "role": "B", "name": "Librarian", "en": "They are on the third shelf in the English Corner on the second floor.", "zh": "在二楼英语角的第三个书架上。" },
+        { "role": "A", "name": "Student", "en": "Great! I'd like to borrow these two books. How long can I keep them?", "zh": "太好了！我想借这两本书。可以借多久呢？" },
+        { "role": "B", "name": "Librarian", "en": "You can keep them for two weeks. Please return them on time or renew them online.", "zh": "可以借两周。请按时归还或在线续借。" },
+        { "role": "A", "name": "Student", "en": "Thank you! I'll take good care of them.", "zh": "谢谢！我会爱护好书籍的。" }
+      ],
+      "keyWords": ["borrow", "keep", "return on time", "renew"],
+      "source": "系统原创"
+    },
+    {
+      "id": "spk-weekend-sports",
+      "title": "邀请朋友周末运动",
+      "titleEn": "Inviting a Friend for Weekend Sports",
+      "bookId": "7b",
+      "unitId": "7b-unit-3",
+      "descriptionZh": "练习发出活动邀请、约定时间地点、委婉调整计划与鼓励坚持锻炼。",
+      "usefulExpressions": [
+        { "en": "Are you free this Saturday morning?", "zh": "这周六上午你有空吗？" },
+        { "en": "Would you like to play badminton with me?", "zh": "你愿意和我一起打羽毛球吗？" },
+        { "en": "Let's meet at the park gate at nine.", "zh": "我们九点在公园门口见吧。" },
+        { "en": "Regular exercise keeps us energetic.", "zh": "规律锻炼让我们保持充沛精力。" }
+      ],
+      "dialogue": [
+        { "role": "A", "name": "Leo", "en": "Hey Mia! What are you going to do this Saturday morning?", "zh": "嗨米娅！这周六上午你打算做什么？" },
+        { "role": "B", "name": "Mia", "en": "I have to finish my math homework first, and then I'll be free after ten.", "zh": "我得先写完数学作业，十点以后就有空了。" },
+        { "role": "A", "name": "Leo", "en": "Awesome! Would you like to play badminton at the community sports center?", "zh": "太棒了！想一起去社区体育中心打羽毛球吗？" },
+        { "role": "B", "name": "Mia", "en": "I'd love to! Playing sports is a great way to relax after a busy week.", "zh": "我很想去！忙碌一周后运动是很好的放松方式。" },
+        { "role": "A", "name": "Leo", "en": "Let's meet at the main entrance at 10:30. Don't forget your water bottle!", "zh": "我们 10:30 在正门见。别忘了带水壶！" },
+        { "role": "B", "name": "Mia", "en": "Deal! See you on Saturday!", "zh": "一言为定！周六见！" }
+      ],
+      "keyWords": ["free", "badminton", "relax", "main entrance"],
+      "source": "系统原创"
+    },
+    {
+      "id": "spk-eco-volunteer",
+      "title": "校园环保志愿活动讨论",
+      "titleEn": "Planning a School Eco-Volunteer Activity",
+      "bookId": "9b",
+      "unitId": "9b-unit-4",
+      "descriptionZh": "贴合九年级与中考环保热点话题，练习提出建议、分配任务与表达环保理念。",
+      "usefulExpressions": [
+        { "en": "How can we reduce waste at school?", "zh": "我们如何在校园里减少浪费？" },
+        { "en": "Why don't we organize a recycling day?", "zh": "我们何不组织一个回收利用日？" },
+        { "en": "Small actions can make a big difference.", "zh": "小小的行动也能带来大改变。" },
+        { "en": "Count me in! I can design the posters.", "zh": "算我一个！我可以负责设计海报。" }
+      ],
+      "dialogue": [
+        { "role": "A", "name": "Club Leader", "en": "Earth Day is coming next Friday. Any ideas for our volunteer club?", "zh": "下周五就是地球日了。大家对我们志愿社团有什么好点子吗？" },
+        { "role": "B", "name": "Member", "en": "Why don't we set up recycling bins for paper and plastic bottles around the playground?", "zh": "我们何不在操场周围增设纸张和塑料瓶分类回收箱？" },
+        { "role": "A", "name": "Club Leader", "en": "That's a practical idea! We could also invite students to exchange old books.", "zh": "这个主意很实用！我们还可以邀请同学们交换旧书。" },
+        { "role": "B", "name": "Member", "en": "Count me in! I can design colorful posters to encourage everyone to reduce, reuse, and recycle.", "zh": "算我一个！我可以设计彩色海报，鼓励大家减量、复用和回收。" },
+        { "role": "A", "name": "Club Leader", "en": "Wonderful! Remember, even small daily habits can make a big difference to our planet.", "zh": "太棒了！记住，哪怕小小的日常习惯也能为地球带来巨大改变。" }
+      ],
+      "keyWords": ["volunteer", "recycling bins", "practical", "make a big difference"],
+      "source": "系统原创"
+    },
+    {
+      "id": "spk-travel-plan",
+      "title": "假期旅行规划与交通问询",
+      "titleEn": "Holiday Travel Plans & Transportation",
+      "bookId": "8a",
+      "unitId": "8a-unit-1",
+      "descriptionZh": "练习用一般将来时与现在完成时讨论旅行目的地、交通方式和当地文化体验。",
+      "usefulExpressions": [
+        { "en": "Have you ever been to Xi'an?", "zh": "你去过西安吗？" },
+        { "en": "We plan to take the high-speed train there.", "zh": "我们计划坐高铁去那里。" },
+        { "en": "How long does the journey take?", "zh": "这段行程需要多长时间？" },
+        { "en": "Don't miss the history museum and local snacks!", "zh": "千万别错过历史博物馆和当地小吃！" }
+      ],
+      "dialogue": [
+        { "role": "A", "name": "Alex", "en": "Summer vacation is around the corner. Where are you planning to travel?", "zh": "暑假马上就要到了。你计划去哪里旅行？" },
+        { "role": "B", "name": "Yue", "en": "My family is going to visit Xi'an for four days. Have you ever been there?", "zh": "我们全家打算去西安玩四天。你去过那里吗？" },
+        { "role": "A", "name": "Alex", "en": "Yes! I went there last summer by high-speed train. It took about five hours.", "zh": "去过！我去年夏天坐高铁去的，大约花了五个小时。" },
+        { "role": "B", "name": "Yue", "en": "What places should we definitely visit?", "zh": "有哪些地方是我们一定要去的？" },
+        { "role": "A", "name": "Alex", "en": "Don't miss the Terracotta Army and the ancient city wall. Cycling on the wall at sunset is unforgettable!", "zh": "千万别错过兵马俑和古城墙。傍晚在城墙上骑行令人难忘！" },
+        { "role": "B", "name": "Yue", "en": "Thanks for the great tips! I'll add them to our travel plan.", "zh": "谢谢你的精彩建议！我会把它们加进旅行计划。" }
+      ],
+      "keyWords": ["around the corner", "high-speed train", "definitely", "unforgettable"],
+      "source": "系统原创"
+    },
+    {
+      "id": "spk-zhongkao-oral",
+      "title": "中考口语模拟：我的英语学习方法",
+      "titleEn": "Zhongkao Oral Practice: How I Improve My English",
+      "bookId": "9a",
+      "unitId": "9a-unit-1",
+      "descriptionZh": "模拟中考英语听说人机对话“情景问答 + 话题简述”环节，训练逻辑清晰、流利表达学习策略。",
+      "usefulExpressions": [
+        { "en": "In my opinion, daily practice is the key to progress.", "zh": "在我看来，坚持每日练习是进步的关键。" },
+        { "en": "First of all, I read short science articles aloud every morning.", "zh": "首先，我每天早上大声朗读简短科普文章。" },
+        { "en": "Besides, I keep a notebook for useful phrases and mistakes.", "zh": "此外，我用笔记本整理实用短语和错题。" },
+        { "en": "As a result, I feel much more confident when speaking English.", "zh": "结果，我说英语时自信多了。" }
+      ],
+      "dialogue": [
+        { "role": "A", "name": "Examiner", "en": "Good morning. Today's topic is learning English. How do you usually improve your spoken English?", "zh": "早上好。今天的话题是英语学习。你平时如何提高英语口语？" },
+        { "role": "B", "name": "Candidate", "en": "Good morning! In my opinion, reading aloud and imitating native speakers every day helps a lot.", "zh": "早上好！在我看来，每天大声朗读并模仿标准发音非常有帮助。" },
+        { "role": "A", "name": "Examiner", "en": "That sounds effective. What do you do when you meet unfamiliar words while reading?", "zh": "听起来很有效。你在阅读中遇到生词时会怎么做？" },
+        { "role": "B", "name": "Candidate", "en": "First, I try to guess their meanings from the context. Then I write down the useful ones and review them regularly.", "zh": "首先我会尝试根据上下文猜词义，然后把有用的词记下来定期复习。" },
+        { "role": "A", "name": "Examiner", "en": "One last question: what advice would you give to seventh graders?", "zh": "最后一个问题：你会给七年级同学什么建议？" },
+        { "role": "B", "name": "Candidate", "en": "Don't be afraid of making mistakes! Every mistake is a step toward speaking English fluently.", "zh": "不要害怕犯错！每一次错误都是迈向流利口语的一步。" }
+      ],
+      "keyWords": ["in my opinion", "context", "review regularly", "fluently"],
+      "source": "系统原创"
+    }
+  ],
+  "readings": [
+    {
+      "id": "rd-7a-u1",
+      "title": "Making Friends in a New School（系统原创示范阅读）",
+      "genre": "应用文",
+      "bookId": "7a",
+      "unitId": "7a-unit-1",
+      "level": "七年级",
+      "source": "系统原创",
+      "keyPhrases": ["make friends with", "be from", "after school", "write to me"],
+      "sentences": [
+        {
+          "id": "rd1-s1",
+          "en": "Hello everyone, my name is Wang Hao and I am thirteen years old.",
+          "zh": "大家好，我叫王浩，今年十三岁。",
+          "keyWords": [{ "word": "everyone", "meaning": "每个人；大家" }],
+          "grammarNote": "并列句：由 and 连接两个一般现在时 be 动词分句。",
+          "structureLabel": "打招呼 + 主系表介绍姓名与年龄"
+        },
+        {
+          "id": "rd1-s2",
+          "en": "I am from Hangzhou, and now I study in Class 3, Grade 7.",
+          "zh": "我来自杭州，现在在七年级三班学习。",
+          "keyWords": [{ "word": "be from", "meaning": "来自……" }],
+          "grammarNote": "英文班级年级表达习惯由小到大：Class + 数字, Grade + 数字。",
+          "structureLabel": "介绍籍贯与班级"
+        },
+        {
+          "id": "rd1-s3",
+          "en": "In my free time, I love playing table tennis with my classmates after school.",
+          "zh": "在空闲时间，我喜欢放学后和同学们一起打乒乓球。",
+          "keyWords": [{ "word": "free time", "meaning": "空闲时间" }],
+          "grammarNote": "love doing sth. 表示“喜欢做某事（长期习惯爱好）”。",
+          "structureLabel": "时间状语 + 爱好表达"
+        },
+        {
+          "id": "rd1-s4",
+          "en": "Do you want to make friends with me and share your favourite hobbies?",
+          "zh": "你想和我交朋友并分享你最喜欢的爱好吗？",
+          "keyWords": [{ "word": "make friends with", "meaning": "和……交朋友" }],
+          "grammarNote": "want to do sth. 不定式作宾语，and 连接并列动词原形 make 和 share。",
+          "structureLabel": "一般疑问句发出交友邀请"
+        }
+      ],
+      "questionIds": ["q-rd-1", "q-rd-2"]
+    },
+    {
+      "id": "rd-zk-science",
+      "title": "How Good Habits Build a Better Memory（中考科普阅读示范·系统原创）",
+      "genre": "科普文章",
+      "bookId": "9a",
+      "unitId": "9a-unit-4",
+      "level": "中考专项",
+      "lexile": "~720L",
+      "source": "系统原创",
+      "keyPhrases": ["remember new words", "instead of", "get enough sleep", "make a difference"],
+      "sentences": [
+        {
+          "id": "rd2-s1",
+          "en": "Many students ask how they can remember new English words for a longer time.",
+          "zh": "许多学生问他们怎样才能把新英语单词记住更长时间。",
+          "keyWords": [{ "word": "remember", "meaning": "记住" }],
+          "grammarNote": "how they can remember... 是由 how 引导的宾语从句，注意采用陈述语序。",
+          "structureLabel": "提出问题（含宾语从句）"
+        },
+        {
+          "id": "rd2-s2",
+          "en": "Scientists find that reviewing words at regular intervals works much better than cramming in one night.",
+          "zh": "科学家发现，按规律间隔复习单词比一晚临时抱佛脚有效得多。",
+          "keyWords": [{ "word": "regular intervals", "meaning": "有规律的间隔" }],
+          "grammarNote": "that 引导宾语从句；动名词短语 reviewing words... 作从句主语，谓语用单数 works；much 修饰比较级 better。",
+          "structureLabel": "科学结论 + 比较结构"
+        },
+        {
+          "id": "rd2-s3",
+          "en": "If you get enough sleep every night, your brain will organize what you learned during the day.",
+          "zh": "如果你每晚睡眠充足，你的大脑就会整理你白天学过的内容。",
+          "keyWords": [{ "word": "organize", "meaning": "整理；组织" }],
+          "grammarNote": "If 条件状语从句遵循“主将从现”；what you learned 是宾语从句。",
+          "structureLabel": "条件状语从句 + 建议理由"
+        }
+      ],
+      "questionIds": ["q-rd-3", "q-rd-4"]
+    },
+    {
+      "id": "rd-700l-1",
+      "title": "Why Do Cats Purr?（蓝思 700L 科普精读·系统原创）",
+      "genre": "科普文章",
+      "level": "中考专项",
+      "lexile": "~690L",
+      "source": "系统原创",
+      "keyPhrases": ["pet a cat", "not only ... but also", "calm down", "heal faster"],
+      "sentences": [
+        {
+          "id": "rd700-1-s1",
+          "en": "When you gently pet a cat, you often hear a soft, steady sound called a purr.",
+          "zh": "当你轻轻抚摸一只猫时，经常会听到一种轻柔而平稳的“呼噜”声。",
+          "keyWords": [
+            { "word": "gently", "meaning": "轻柔地" },
+            { "word": "steady", "meaning": "平稳的；稳定的" },
+            { "word": "purr", "meaning": "（猫）发呼噜声" }
+          ],
+          "grammarNote": "When 引导时间状语从句；过去分词短语 called a purr 作后置定语修饰 sound。",
+          "structureLabel": "现象引入（时间状语从句 + 后置定语）"
+        },
+        {
+          "id": "rd700-1-s2",
+          "en": "Most people think cats only purr when they feel warm, safe, and happy.",
+          "zh": "大多数人认为猫只有在感到温暖、安全和开心时才会打呼噜。",
+          "keyWords": [{ "word": "safe", "meaning": "安全的" }],
+          "grammarNote": "think 后接省略 that 的宾语从句；feel 为感官系动词，后接并列形容词作表语。",
+          "structureLabel": "常见认知（宾语从句）"
+        },
+        {
+          "id": "rd700-1-s3",
+          "en": "However, animal scientists have discovered that purring does much more than show happiness.",
+          "zh": "然而，动物科学家发现，打呼噜的作用远不止表达开心。",
+          "keyWords": [
+            { "word": "however", "meaning": "然而" },
+            { "word": "discover", "meaning": "发现" }
+          ],
+          "grammarNote": "现在完成时 have discovered 强调发现的结果；more than 表示“不只是”。",
+          "structureLabel": "转折提出科学新发现"
+        },
+        {
+          "id": "rd700-1-s4",
+          "en": "Sometimes cats purr when they are nervous, hurt, or even visiting the animal doctor.",
+          "zh": "有时猫在紧张、受伤，甚至看兽医时也会打呼噜。",
+          "keyWords": [
+            { "word": "nervous", "meaning": "紧张的" },
+            { "word": "hurt", "meaning": "受伤的" }
+          ],
+          "grammarNote": "when 引导时间状语从句，列举三种非开心场景，与前文形成反差。",
+          "structureLabel": "反例补充说明"
+        },
+        {
+          "id": "rd700-1-s5",
+          "en": "In these stressful moments, the gentle vibration helps the cat calm down and feel less pain.",
+          "zh": "在这些充满压力的时刻，轻柔的震动可以帮助猫平静下来并减轻疼痛。",
+          "keyWords": [
+            { "word": "stressful", "meaning": "有压力的" },
+            { "word": "vibration", "meaning": "震动；振动" },
+            { "word": "calm down", "meaning": "平静下来" }
+          ],
+          "grammarNote": "help sb. do sth. 省去 to 的不定式结构，and 连接两个并列动词短语 calm down 与 feel less pain。",
+          "structureLabel": "原理解释（功能一：安抚止痛）"
+        },
+        {
+          "id": "rd700-1-s6",
+          "en": "Even more amazingly, a cat's purr vibrates at a special low frequency between 25 and 150 hertz.",
+          "zh": "更令人惊奇的是，猫的呼噜声以 25 到 150 赫兹之间的特殊低频率振动。",
+          "keyWords": [
+            { "word": "amazingly", "meaning": "令人惊奇地" },
+            { "word": "frequency", "meaning": "频率" }
+          ],
+          "grammarNote": "副词短语 Even more amazingly 作句首状语修饰整句；between ... and ... 表示数值区间。",
+          "structureLabel": "关键科学数据呈现"
+        },
+        {
+          "id": "rd700-1-s7",
+          "en": "Studies show that sounds at this frequency can help bones grow stronger and help injured muscles heal faster.",
+          "zh": "研究表明，这一频率的声音可以帮助骨骼更强壮，并让受伤的肌肉更快愈合。",
+          "keyWords": [
+            { "word": "injured", "meaning": "受伤的" },
+            { "word": "muscle", "meaning": "肌肉" },
+            { "word": "heal", "meaning": "愈合；康复" }
+          ],
+          "grammarNote": "that 引导宾语从句；比较级 stronger 和 faster 精准概括振动的生理益处。",
+          "structureLabel": "科学功效（功能二：促进愈合）"
+        },
+        {
+          "id": "rd700-1-s8",
+          "en": "Mother cats also use soft purrs to guide newborn kittens toward food because tiny kittens cannot see yet.",
+          "zh": "猫妈妈还会用轻柔的呼噜声引导刚出生的小猫寻找食物，因为幼小的猫仔还看不见东西。",
+          "keyWords": [
+            { "word": "guide", "meaning": "引导" },
+            { "word": "newborn", "meaning": "刚出生的" }
+          ],
+          "grammarNote": "use sth. to do sth. 表示“用某物来做某事”；because 引导原因状语从句。",
+          "structureLabel": "生活应用（功能三：亲子沟通）"
+        },
+        {
+          "id": "rd700-1-s9",
+          "en": "So the next time you hear a cat purring, remember it is not only a song of joy, but also nature's tiny healing tool.",
+          "zh": "所以下次当你听到猫打呼噜时，请记住它不仅是快乐之歌，也是大自然精巧的疗愈工具。",
+          "keyWords": [
+            { "word": "healing", "meaning": "疗愈的；治愈的" },
+            { "word": "tool", "meaning": "工具" }
+          ],
+          "grammarNote": "the next time 引导时间状语从句；not only ... but also ... 连接并列表语总结主旨。",
+          "structureLabel": "首尾呼应 + 主旨升华"
+        }
+      ],
+      "questionIds": ["q-rd-700l-1a", "q-rd-700l-1b", "q-rd-700l-1c", "q-rd-700l-1d"]
+    },
+    {
+      "id": "rd-700l-2",
+      "title": "How Vertical Farms Feed Big Cities（蓝思 700L 科技科普·系统原创）",
+      "genre": "科普文章",
+      "level": "中考专项",
+      "lexile": "~700L",
+      "source": "系统原创",
+      "keyPhrases": ["instead of", "run out of", "all year round", "travel long distances"],
+      "sentences": [
+        {
+          "id": "rd700-2-s1",
+          "en": "When you picture a farm, you probably imagine wide green fields under a bright blue sky.",
+          "zh": "当你脑海中浮现农场时，你大概会想到碧空下辽阔的绿色田野。",
+          "keyWords": [
+            { "word": "picture", "meaning": "想象；描绘（动词）" },
+            { "word": "imagine", "meaning": "想象" }
+          ],
+          "grammarNote": "picture 在此处作动词用，意为“想象”；When 引导时间状语从句。",
+          "structureLabel": "传统印象引入"
+        },
+        {
+          "id": "rd700-2-s2",
+          "en": "Today, however, a new kind of farm is growing fresh vegetables inside tall city buildings.",
+          "zh": "然而在今天，一种新型农场正在城市的高楼大厦里种植新鲜蔬菜。",
+          "keyWords": [
+            { "word": "fresh", "meaning": "新鲜的" },
+            { "word": "vegetable", "meaning": "蔬菜" }
+          ],
+          "grammarNote": "现在进行时 is growing 表示当前正在兴起的趋势。",
+          "structureLabel": "引出核心概念：室内垂直农场"
+        },
+        {
+          "id": "rd700-2-s3",
+          "en": "These indoor spaces are called vertical farms because plants grow upward in stacked layers, like books on tall shelves.",
+          "zh": "这些室内空间被称为垂直农场，因为植物像高书架上的书一样一层层向上叠加生长。",
+          "keyWords": [
+            { "word": "vertical", "meaning": "垂直的" },
+            { "word": "stacked", "meaning": "堆叠的" },
+            { "word": "layer", "meaning": "层" }
+          ],
+          "grammarNote": "被动语态 are called 表示“被称为”；like books on tall shelves 用类比让概念直观易懂。",
+          "structureLabel": "定义与形象比喻"
+        },
+        {
+          "id": "rd700-2-s4",
+          "en": "Instead of sunlight and rain, vertical farms use special LED lights and carefully controlled water systems.",
+          "zh": "垂直农场不使用阳光和雨水，而是使用特制的 LED 灯和精密控制的水循环系统。",
+          "keyWords": [
+            { "word": "instead of", "meaning": "代替；而不是" },
+            { "word": "controlled", "meaning": "受控制的" }
+          ],
+          "grammarNote": "Instead of + 名词短语作状语，对比传统农业与科技农业的差异。",
+          "structureLabel": "技术原理说明"
+        },
+        {
+          "id": "rd700-2-s5",
+          "en": "Most of the plants do not even need soil; their roots sit in clean water filled with healthy nutrients.",
+          "zh": "大多数植物甚至不需要土壤；它们的根浸泡在富含营养液的洁净水中。",
+          "keyWords": [
+            { "word": "soil", "meaning": "土壤" },
+            { "word": "root", "meaning": "根" },
+            { "word": "nutrient", "meaning": "营养物质" }
+          ],
+          "grammarNote": "分号连接两个意义紧密的独立分句；过去分词短语 filled with... 作后置定语修饰 water。",
+          "structureLabel": "无土栽培细节"
+        },
+        {
+          "id": "rd700-2-s6",
+          "en": "Because the water is recycled again and again, a vertical farm uses up to 90 percent less water than a traditional farm.",
+          "zh": "由于水会被反复循环利用，一座垂直农场的用水量比传统农场最多可节省 90%。",
+          "keyWords": [
+            { "word": "recycle", "meaning": "回收循环利用" },
+            { "word": "traditional", "meaning": "传统的" }
+          ],
+          "grammarNote": "被动语态 is recycled；up to 90 percent less ... than ... 表示“比……少高达 90%”。",
+          "structureLabel": "环保优势一：节水数据"
+        },
+        {
+          "id": "rd700-2-s7",
+          "en": "Another big advantage is that crops are protected from storms, freezing winters, and hungry insects, so farmers can harvest food all year round.",
+          "zh": "另一个巨大优势是农作物不会受到暴风雨、严冬和害虫的侵害，因此农民可以全年收获食物。",
+          "keyWords": [
+            { "word": "advantage", "meaning": "优势" },
+            { "word": "protect ... from", "meaning": "保护……免受" },
+            { "word": "harvest", "meaning": "收获" }
+          ],
+          "grammarNote": "that 引导表语从句；so 连接因果结果，说明稳定产出的原因。",
+          "structureLabel": "环保优势二：全年稳产"
+        },
+        {
+          "id": "rd700-2-s8",
+          "en": "Even better, the greens can reach local supermarkets in minutes without traveling long distances by truck.",
+          "zh": "更棒的是，绿叶蔬菜只需几分钟就能送达当地超市，无需卡车长途运输。",
+          "keyWords": [
+            { "word": "local", "meaning": "当地的" },
+            { "word": "distance", "meaning": "距离" }
+          ],
+          "grammarNote": "without + 动名词短语 traveling... 表示伴随否定条件。",
+          "structureLabel": "优势三：减少运输与保鲜"
+        },
+        {
+          "id": "rd700-2-s9",
+          "en": "Although LED lights still require a lot of electricity, clean solar and wind energy are making city farming greener every year.",
+          "zh": "尽管 LED 灯仍然需要大量电力，但清洁的太阳能和风能正让城市农业逐年变得更环保。",
+          "keyWords": [
+            { "word": "require", "meaning": "需要" },
+            { "word": "electricity", "meaning": "电力" },
+            { "word": "solar", "meaning": "太阳能的" }
+          ],
+          "grammarNote": "Although 引导让步状语从句（注意英文中不能再加 but）；make + 宾语 + 形容词比较级 greener 作宾补。",
+          "structureLabel": "客观反思与未来展望"
+        }
+      ],
+      "questionIds": ["q-rd-700l-2a", "q-rd-700l-2b", "q-rd-700l-2c", "q-rd-700l-2d"]
+    },
+    {
+      "id": "rd-700l-3",
+      "title": "The Secret Language of Honeybees（蓝思 700L 自然科普·系统原创）",
+      "genre": "科普文章",
+      "level": "中考专项",
+      "lexile": "~700L",
+      "source": "系统原创",
+      "keyPhrases": ["search for", "figure-eight", "depend on", "work together"],
+      "sentences": [
+        {
+          "id": "rd700-3-s1",
+          "en": "Every sunny morning, thousands of honeybees leave their hive to search for sweet flowers.",
+          "zh": "每个晴朗的早晨，成千上万只蜜蜂离开蜂巢去寻找香甜的花朵。",
+          "keyWords": [
+            { "word": "hive", "meaning": "蜂巢" },
+            { "word": "search for", "meaning": "寻找" }
+          ],
+          "grammarNote": "thousands of 表示“成千上万的”；动词不定式 to search for 作目的状语。",
+          "structureLabel": "自然场景导入"
+        },
+        {
+          "id": "rd700-3-s2",
+          "en": "When a scout bee discovers a rich garden full of blossoms, she needs a clear way to tell her sisters where to fly.",
+          "zh": "当一只侦察蜂发现一片鲜花盛开的花园时，她需要一种清晰的方法告诉姐妹们往哪里飞。",
+          "keyWords": [
+            { "word": "scout", "meaning": "侦察员；侦察的" },
+            { "word": "blossom", "meaning": "花朵" }
+          ],
+          "grammarNote": "full of blossoms 形容词短语作后置定语；where to fly 为“疑问词 + 不定式”作直接宾语。",
+          "structureLabel": "提出问题：蜜蜂如何传递位置信息"
+        },
+        {
+          "id": "rd700-3-s3",
+          "en": "Bees cannot draw maps or speak words, so they share directions through an amazing movement called the waggle dance.",
+          "zh": "蜜蜂不会画地图也不会说话，因此它们通过一种被称为“摇摆舞”的奇妙动作来分享方向。",
+          "keyWords": [
+            { "word": "direction", "meaning": "方向" },
+            { "word": "movement", "meaning": "动作；移动" },
+            { "word": "waggle", "meaning": "摇摆" }
+          ],
+          "grammarNote": "so 连接因果并列句；过去分词短语 called the waggle dance 作后置定语。",
+          "structureLabel": "揭示核心现象：摇摆舞"
+        },
+        {
+          "id": "rd700-3-s4",
+          "en": "Inside the dark hive, the bee walks forward in a short straight line while shaking her body quickly from side to side.",
+          "zh": "在昏暗的蜂巢里，这只蜜蜂会走一小段直线，同时快速地左右摇摆身体。",
+          "keyWords": [
+            { "word": "straight", "meaning": "笔直的" },
+            { "word": "from side to side", "meaning": "左右摇摆地" }
+          ],
+          "grammarNote": "while shaking... 是 while 引导的时间状语从句的省略形式（省略了 she is）。",
+          "structureLabel": "动作细节描写"
+        },
+        {
+          "id": "rd700-3-s5",
+          "en": "Then she circles back to the starting point, first to the left and then to the right, making a shape like the number eight.",
+          "zh": "然后她绕回起点，先向左再向右，走出一个类似数字“8”的形状。",
+          "keyWords": [
+            { "word": "circle", "meaning": "盘旋；绕圈（动词）" },
+            { "word": "shape", "meaning": "形状" }
+          ],
+          "grammarNote": "现在分词短语 making a shape... 作结果/伴随状语。",
+          "structureLabel": "舞步轨迹描写"
+        },
+        {
+          "id": "rd700-3-s6",
+          "en": "The angle of the straight line shows the exact direction of the flowers compared with the position of the sun.",
+          "zh": "这段直线的角度显示了花朵相对于太阳位置的准确方向。",
+          "keyWords": [
+            { "word": "angle", "meaning": "角度" },
+            { "word": "exact", "meaning": "精确的" },
+            { "word": "position", "meaning": "位置" }
+          ],
+          "grammarNote": "compared with... 意为“与……相比”，作状语补充说明角度参照系。",
+          "structureLabel": "编码规则一：角度代表方向"
+        },
+        {
+          "id": "rd700-3-s7",
+          "en": "The length of the waggle also carries an important message: a longer dance means the flowers are farther away.",
+          "zh": "摇摆的时间长短也传递着重要信息：跳得越久，说明花朵离得越远。",
+          "keyWords": [
+            { "word": "length", "meaning": "长度；时长" },
+            { "word": "farther", "meaning": "更远地" }
+          ],
+          "grammarNote": "冒号引出对 important message 的具体解释；comparative longer / farther 表达正比关系。",
+          "structureLabel": "编码规则二：时长代表距离"
+        },
+        {
+          "id": "rd700-3-s8",
+          "en": "In 1973, Austrian scientist Karl von Frisch won the Nobel Prize for decoding this clever dance.",
+          "zh": "1973 年，奥地利科学家卡尔·冯·弗里施因破译这种精妙的舞蹈获得了诺贝尔奖。",
+          "keyWords": [
+            { "word": "decode", "meaning": "破译；解码" },
+            { "word": "Nobel Prize", "meaning": "诺贝尔奖" }
+          ],
+          "grammarNote": "win ... for doing sth. 表示“因做某事而赢得……”。",
+          "structureLabel": "科学史实佐证"
+        },
+        {
+          "id": "rd700-3-s9",
+          "en": "Even tiny insects can work together smoothly when they have a smart system of communication.",
+          "zh": "只要拥有聪明的交流系统，即便是微小的昆虫也能顺畅地团结协作。",
+          "keyWords": [
+            { "word": "smoothly", "meaning": "顺畅地" },
+            { "word": "communication", "meaning": "交流；沟通" }
+          ],
+          "grammarNote": "when 引导时间/条件状语从句，提炼文章主题。",
+          "structureLabel": "总结感悟"
+        }
+      ],
+      "questionIds": ["q-rd-700l-3a", "q-rd-700l-3b", "q-rd-700l-3c", "q-rd-700l-3d"]
+    },
+    {
+      "id": "rd-700l-4",
+      "title": "Why Music Helps Us Focus—and When It Doesn't（蓝思 700L 学习与脑科学·系统原创）",
+      "genre": "科普文章",
+      "level": "中考专项",
+      "lexile": "~710L",
+      "source": "系统原创",
+      "keyPhrases": ["put on headphones", "depend on", "at the same time", "in silence"],
+      "sentences": [
+        {
+          "id": "rd700-4-s1",
+          "en": "Many middle school students like to put on headphones and listen to music while doing their homework.",
+          "zh": "许多中学生喜欢在做作业时戴上耳机听音乐。",
+          "keyWords": [
+            { "word": "headphones", "meaning": "头戴式耳机" },
+            { "word": "focus", "meaning": "专注；集中注意力" }
+          ],
+          "grammarNote": "while doing... 是 while they are doing... 的省略形式，主语一致时常用。",
+          "structureLabel": "贴近校园生活的现象导入"
+        },
+        {
+          "id": "rd700-4-s2",
+          "en": "Some students say music keeps them awake and happy, while parents often worry that songs will distract them.",
+          "zh": "一些学生说音乐能让他们保持清醒和愉悦，而父母常常担心歌曲会分散他们的注意力。",
+          "keyWords": [
+            { "word": "awake", "meaning": "清醒的" },
+            { "word": "distract", "meaning": "使分心" }
+          ],
+          "grammarNote": "while 在此表对比（“然而”）；keep sb. + 形容词表示“使某人保持某种状态”。",
+          "structureLabel": "双方观点对比"
+        },
+        {
+          "id": "rd700-4-s3",
+          "en": "According to brain researchers, whether music helps you study depends closely on the type of music and the task.",
+          "zh": "根据脑科学家的研究，音乐是否有助于学习紧密取决于音乐的类型和学习任务。",
+          "keyWords": [
+            { "word": "researcher", "meaning": "研究员" },
+            { "word": "depend on", "meaning": "取决于" }
+          ],
+          "grammarNote": "whether music helps you study 为主语从句，作主语时谓语动词用单数 depends。",
+          "structureLabel": "给出核心科学结论"
+        },
+        {
+          "id": "rd700-4-s4",
+          "en": "Soft instrumental music—such as piano pieces or gentle nature sounds—can block out noisy street traffic and lower stress.",
+          "zh": "轻柔的纯音乐——例如钢琴曲或舒缓的自然白噪音——可以隔绝嘈杂的街道车声并减轻压力。",
+          "keyWords": [
+            { "word": "instrumental", "meaning": "器乐的；纯音乐的" },
+            { "word": "block out", "meaning": "遮挡；隔绝" }
+          ],
+          "grammarNote": "双破折号插入语 such as... 用于举例说明 instrumental music。",
+          "structureLabel": "有益场景：轻柔纯音乐的作用"
+        },
+        {
+          "id": "rd700-4-s5",
+          "en": "This calm background sound works especially well when you are drawing, organizing notes, or solving familiar math problems.",
+          "zh": "当你画画、整理笔记或做熟悉的数学题时，这种平静的背景音效果尤其好。",
+          "keyWords": [
+            { "word": "background", "meaning": "背景" },
+            { "word": "familiar", "meaning": "熟悉的" }
+          ],
+          "grammarNote": "三个并列动名词 drawing, organizing, solving 构成平行结构。",
+          "structureLabel": "适用任务列举"
+        },
+        {
+          "id": "rd700-4-s6",
+          "en": "However, fast pop songs with lyrics tell a very different story during reading or writing tasks.",
+          "zh": "然而，在阅读或写作任务中，带有歌词的快节奏流行歌曲则完全是另一回事。",
+          "keyWords": [
+            { "word": "lyrics", "meaning": "歌词" },
+            { "word": "task", "meaning": "任务" }
+          ],
+          "grammarNote": "with lyrics 介词短语作后置定语；tell a different story 是地道习惯表达，意为“情况截然不同”。",
+          "structureLabel": "转折引入反面情况"
+        },
+        {
+          "id": "rd700-4-s7",
+          "en": "Because your brain uses the same language center to process both song lyrics and textbook sentences, the two compete for attention.",
+          "zh": "因为你的大脑使用同一个语言中枢来同时处理歌词和课本句子，两者会争夺注意力。",
+          "keyWords": [
+            { "word": "process", "meaning": "处理（信息）" },
+            { "word": "compete", "meaning": "竞争；争夺" }
+          ],
+          "grammarNote": "Because 引导原因状语从句；both ... and ... 连接并列宾语。",
+          "structureLabel": "脑科学原理解析"
+        },
+        {
+          "id": "rd700-4-s8",
+          "en": "As a result, students who read with loud vocal songs often read slower and remember fewer details.",
+          "zh": "结果，边听响亮人声歌曲边阅读的学生往往读得更慢，记住的细节也更少。",
+          "keyWords": [
+            { "word": "as a result", "meaning": "结果；因此" },
+            { "word": "detail", "meaning": "细节" }
+          ],
+          "grammarNote": "who 引导定语从句修饰 students；比较级 slower 与 fewer 形成工整对照。",
+          "structureLabel": "实验结果说明"
+        },
+        {
+          "id": "rd700-4-s9",
+          "en": "The smartest habit is simple: choose quiet instrumental tracks for light tasks, and study in silence when reading difficult passages.",
+          "zh": "最聪明的习惯很简单：做轻松任务时选择安静的纯音乐，阅读较难文章时则保持安静学习。",
+          "keyWords": [
+            { "word": "track", "meaning": "曲目" },
+            { "word": "in silence", "meaning": "安静地；在沉默中" }
+          ],
+          "grammarNote": "祈使句给出两条并行实用建议，简洁有力。",
+          "structureLabel": "实用学习建议收尾"
+        }
+      ],
+      "questionIds": ["q-rd-700l-4a", "q-rd-700l-4b", "q-rd-700l-4c", "q-rd-700l-4d"]
+    },
+    {
+      "id": "rd-700l-5",
+      "title": "Can Ocean Plastic Become New Roads?（蓝思 700L 环保创新·系统原创）",
+      "genre": "科普文章",
+      "level": "中考专项",
+      "lexile": "~710L",
+      "source": "系统原创",
+      "keyPhrases": ["end up in", "break down", "turn ... into", "take action"],
+      "sentences": [
+        {
+          "id": "rd700-5-s1",
+          "en": "Every year, millions of tons of plastic bottles, bags, and wrappers end up in landfills or the ocean.",
+          "zh": "每年都有数百万吨的塑料瓶、塑料袋和包装纸最终流入垃圾填埋场或海洋。",
+          "keyWords": [
+            { "word": "wrapper", "meaning": "包装纸" },
+            { "word": "end up in", "meaning": "最终落入；最终处于" },
+            { "word": "landfill", "meaning": "垃圾填埋场" }
+          ],
+          "grammarNote": "millions of 表示“数百万的”；end up in 是中考高频动词短语。",
+          "structureLabel": "环境问题现状引入"
+        },
+        {
+          "id": "rd700-5-s2",
+          "en": "Because plastic takes hundreds of years to break down, it harms sea turtles, seabirds, and coastal ecosystems.",
+          "zh": "由于塑料需要数百年才能分解，它会危害海龟、海鸟以及沿海生态系统。",
+          "keyWords": [
+            { "word": "break down", "meaning": "分解" },
+            { "word": "ecosystem", "meaning": "生态系统" }
+          ],
+          "grammarNote": "take + 时间 + to do sth. 表示“花费时间做某事”。",
+          "structureLabel": "阐述危害原因"
+        },
+        {
+          "id": "rd700-5-s3",
+          "en": "Now, creative engineers in India, the UK, and several other countries are testing a surprising solution: turning waste plastic into roads.",
+          "zh": "如今，印度、英国以及其他几个国家的创意工程师正在测试一个令人惊喜的方案：把废塑料变成公路。",
+          "keyWords": [
+            { "word": "engineer", "meaning": "工程师" },
+            { "word": "solution", "meaning": "解决方案" }
+          ],
+          "grammarNote": "冒号后用动名词短语 turning waste plastic into roads 解释 solution 的具体内容。",
+          "structureLabel": "提出创新解决方案"
+        },
+        {
+          "id": "rd700-5-s4",
+          "en": "First, workers collect dirty plastic waste that cannot be easily recycled into new bottles.",
+          "zh": "首先，工人们收集那些难以轻松回收再造成新瓶子的脏废塑料。",
+          "keyWords": [
+            { "word": "collect", "meaning": "收集" },
+            { "word": "waste", "meaning": "废料；垃圾" }
+          ],
+          "grammarNote": "that 引导定语从句修饰 plastic waste，从句中包含含情态动词的被动语态 cannot be recycled。",
+          "structureLabel": "工艺流程第一步"
+        },
+        {
+          "id": "rd700-5-s5",
+          "en": "Next, machines wash the plastic, shred it into tiny flakes, and mix those pieces with hot stones and sticky road oil.",
+          "zh": "接下来，机器会清洗塑料、将其切碎成细小薄片，并将这些碎片与滚烫的碎石和粘稠的沥青混合。",
+          "keyWords": [
+            { "word": "shred", "meaning": "切碎；撕碎" },
+            { "word": "flake", "meaning": "薄片；碎屑" },
+            { "word": "sticky", "meaning": "粘稠的" }
+          ],
+          "grammarNote": "wash, shred, and mix 三个并列动词清晰描述工艺步骤。",
+          "structureLabel": "工艺流程第二步"
+        },
+        {
+          "id": "rd700-5-s6",
+          "en": "When the melted plastic coats the stones, it creates a strong layer that keeps rainwater from cracking the road.",
+          "zh": "当熔化的塑料包裹住石子时，会形成一层坚固的保护膜，防止雨水把路面冲裂。",
+          "keyWords": [
+            { "word": "coat", "meaning": "覆盖；包裹（动词）" },
+            { "word": "crack", "meaning": "使开裂" }
+          ],
+          "grammarNote": "keep ... from doing sth. 表示“阻止……做某事”；that 引导定语从句修饰 layer。",
+          "structureLabel": "科学机理说明"
+        },
+        {
+          "id": "rd700-5-s7",
+          "en": "Tests show that plastic-mixed roads often last longer and suffer fewer potholes than ordinary streets.",
+          "zh": "测试表明，掺入塑料的道路通常比普通街道更耐用，路面坑洼也更少。",
+          "keyWords": [
+            { "word": "pothole", "meaning": "路面坑洼" },
+            { "word": "ordinary", "meaning": "普通的" }
+          ],
+          "grammarNote": "longer 和 fewer 构成双重比较级，突出新材料的耐用优势。",
+          "structureLabel": "实测性能优势"
+        },
+        {
+          "id": "rd700-5-s8",
+          "en": "Still, scientists remind us to check carefully whether tiny microplastics could wear off into nearby soil over time.",
+          "zh": "尽管如此，科学家仍提醒我们要仔细检测，微小的微塑料是否会随时间推移磨损并进入附近土壤。",
+          "keyWords": [
+            { "word": "remind", "meaning": "提醒" },
+            { "word": "microplastic", "meaning": "微塑料" },
+            { "word": "wear off", "meaning": "磨损脱落" }
+          ],
+          "grammarNote": "remind sb. to do sth. 提醒某人做某事；whether 引导宾语从句，体现科学严谨态度。",
+          "structureLabel": "科学审慎评估"
+        },
+        {
+          "id": "rd700-5-s9",
+          "en": "Using less single-use plastic remains our first goal, while smart recycling gives unavoidable waste a useful second life.",
+          "zh": "减少使用一次性塑料仍然是我们的首要目标，而智慧回收则让难以避免的废料重获有用的新生。",
+          "keyWords": [
+            { "word": "single-use", "meaning": "一次性的" },
+            { "word": "remain", "meaning": "仍然是" }
+          ],
+          "grammarNote": "动名词短语 Using less single-use plastic 作主语，谓语用单数 remains。",
+          "structureLabel": "辩证总结与呼吁"
+        }
+      ],
+      "questionIds": ["q-rd-700l-5a", "q-rd-700l-5b", "q-rd-700l-5c", "q-rd-700l-5d"]
+    },
+    {
+      "id": "rd-700l-6",
+      "title": "How Astronauts Sleep in Space（蓝思 700L 太空科普·系统原创）",
+      "genre": "科普文章",
+      "level": "中考专项",
+      "lexile": "~680L",
+      "source": "系统原创",
+      "keyPhrases": ["float away", "bump into", "get used to", "stay sharp"],
+      "sentences": [
+        {
+          "id": "rd700-6-s1",
+          "en": "On Earth, going to sleep is simple: you lie down on a soft bed, pull up a blanket, and close your eyes.",
+          "zh": "在地球上，入睡很简单：你躺在柔软的床上，拉上被子，闭上眼睛。",
+          "keyWords": [
+            { "word": "lie down", "meaning": "躺下" },
+            { "word": "blanket", "meaning": "毯子；被子" }
+          ],
+          "grammarNote": "动名词短语 going to sleep 作主语；冒号后用三个连贯动作描绘日常入睡场景。",
+          "structureLabel": "地球日常对比导入"
+        },
+        {
+          "id": "rd700-6-s2",
+          "en": "Aboard a space station, however, gravity is almost absent, so there is no real \"up\" or \"down.\"",
+          "zh": "然而在空间站上，几乎没有重力，因此不存在真正的“上”或“下”。",
+          "keyWords": [
+            { "word": "aboard", "meaning": "在（船、航天器）上" },
+            { "word": "gravity", "meaning": "重力" },
+            { "word": "absent", "meaning": "缺乏的；不在的" }
+          ],
+          "grammarNote": "there be 句型与 so 因果句自然引出微重力环境的特殊性。",
+          "structureLabel": "引出太空特殊环境"
+        },
+        {
+          "id": "rd700-6-s3",
+          "en": "If astronauts did not tie themselves down at night, they would slowly float around the cabin and bump into computers.",
+          "zh": "如果宇航员晚上不把自己固定住，他们就会在舱内慢慢漂浮并撞到电脑设备。",
+          "keyWords": [
+            { "word": "tie ... down", "meaning": "把……固定住" },
+            { "word": "float", "meaning": "漂浮" },
+            { "word": "bump into", "meaning": "撞上" }
+          ],
+          "grammarNote": "If ... did not ..., they would ... 是与现在事实相反的虚拟条件句，适合初中高阶阅读理解。",
+          "structureLabel": "问题一：失重漂浮风险"
+        },
+        {
+          "id": "rd700-6-s4",
+          "en": "To solve this problem, each crew member has a tiny private cabin with a sleeping bag zipped to the wall.",
+          "zh": "为了解决这个问题，每位乘组成员都有一个小巧的私人睡眠舱，里面有一个固定在墙上的睡袋。",
+          "keyWords": [
+            { "word": "crew", "meaning": "全体乘组人员" },
+            { "word": "private", "meaning": "私人的" }
+          ],
+          "grammarNote": "To solve this problem 动词不定式作目的状语；with a sleeping bag zipped... 为 with 复合结构。",
+          "structureLabel": "解决方案一：固定式睡袋"
+        },
+        {
+          "id": "rd700-6-s5",
+          "en": "They do not even need pillows because their heads never feel heavy without gravity pulling them down.",
+          "zh": "他们甚至不需要枕头，因为没有重力向下拉扯，头部永远不会感到沉重。",
+          "keyWords": [
+            { "word": "pillow", "meaning": "枕头" },
+            { "word": "heavy", "meaning": "沉重的" }
+          ],
+          "grammarNote": "without gravity pulling them down 是 without 复合结构作伴随条件状语。",
+          "structureLabel": "趣味太空细节"
+        },
+        {
+          "id": "rd700-6-s6",
+          "en": "Another tricky challenge is light: a space station circles the Earth every 90 minutes, bringing 16 sunrises and 16 sunsets each day.",
+          "zh": "另一个棘手的挑战是光线：空间站每 90 分钟绕地球一圈，每天带来 16 次日出和 16 次日落。",
+          "keyWords": [
+            { "word": "tricky", "meaning": "棘手的" },
+            { "word": "sunrise", "meaning": "日出" }
+          ],
+          "grammarNote": "现在分词短语 bringing 16 sunrises... 作自然结果状语。",
+          "structureLabel": "问题二：昼夜交替过快"
+        },
+        {
+          "id": "rd700-6-s7",
+          "en": "To protect their body clocks, astronauts wear dark eye masks and use earplugs to block the hum of air fans.",
+          "zh": "为了保护生物钟，宇航员会戴上深色眼罩，并用耳塞隔绝空气风扇的嗡嗡声。",
+          "keyWords": [
+            { "word": "body clock", "meaning": "生物钟" },
+            { "word": "eye mask", "meaning": "眼罩" },
+            { "word": "hum", "meaning": "嗡嗡声" }
+          ],
+          "grammarNote": "两个不定式 To protect... 与 to block... 分别表达目的。",
+          "structureLabel": "解决方案二：眼罩与耳塞"
+        },
+        {
+          "id": "rd700-6-s8",
+          "en": "Air fans must keep running all night so that fresh oxygen keeps moving past every astronaut's face.",
+          "zh": "空气风扇必须整晚保持运转，以便新鲜氧气持续流过每位宇航员的面部。",
+          "keyWords": [
+            { "word": "oxygen", "meaning": "氧气" },
+            { "word": "keep running", "meaning": "保持运转" }
+          ],
+          "grammarNote": "so that 引导目的状语从句，解释为何不能关掉产生噪音的风扇。",
+          "structureLabel": "科学细节补充"
+        },
+        {
+          "id": "rd700-6-s9",
+          "en": "Once astronauts get used to sleeping while floating, a good eight-hour rest helps them stay sharp for exciting science experiments.",
+          "zh": "一旦宇航员习惯了在漂浮中入睡，充足的八小时休息就会帮助他们在精彩的科学实验中保持敏锐。",
+          "keyWords": [
+            { "word": "get used to", "meaning": "习惯于" },
+            { "word": "stay sharp", "meaning": "保持头脑敏锐" },
+            { "word": "experiment", "meaning": "实验" }
+          ],
+          "grammarNote": "Once 引导时间/条件状语从句；get used to doing sth. 表示“习惯于做某事”。",
+          "structureLabel": "总结：适应与睡眠意义"
+        }
+      ],
+      "questionIds": ["q-rd-700l-6a", "q-rd-700l-6b", "q-rd-700l-6c", "q-rd-700l-6d"]
+    }
+  ],
+  "writingPrompts": [
+    {
+      "id": "wr-7a-u1-profile",
+      "title": "个人交友简介 (Personal Profile)",
+      "type": "段落写作",
+      "bookId": "7a",
+      "unitId": "7a-unit-1",
+      "source": "教材目录信息",
+      "instructionZh": "结合七年级上册 Unit 1 所学，用英文写一段个人简介（包含姓名、年龄、所在班级与至少一项兴趣爱好，注意正确使用 am / is / are）。",
+      "minWords": 35,
+      "targetTenses": ["一般现在时 (be/do)"],
+      "connectors": ["and", "also", "because"],
+      "openers": ["Hello everyone! My name is ...", "I am ... years old and I am from ..."],
+      "closers": ["Would you like to be my friend?", "Please write to me soon!"],
+      "referenceSample": "Hello everyone! My name is Lin Yue. I am twelve years old and I am in Class 1, Grade 7. I live with my parents in Beijing. My favourite hobby is reading science books because I can learn many interesting things. Would you like to make friends with me?"
+    },
+    {
+      "id": "wr-zk-env",
+      "title": "中考话题作文：践行绿色生活 (Reduce, Reuse, Recycle)",
+      "type": "话题作文",
+      "bookId": "9b",
+      "unitId": "9b-unit-4",
+      "source": "系统原创",
+      "instructionZh": "围绕“绿色校园与低碳生活”，写一篇约70词的英文短文，阐述我们为什么要保护环境以及中学生可以采取的2-3个具体行动。",
+      "minWords": 60,
+      "targetTenses": ["一般现在时", "一般将来时 / 情态动词"],
+      "connectors": ["First of all", "Besides", "Finally", "In a word"],
+      "openers": ["Protecting the environment is important for all of us.", "Everyone can play a part in making our earth greener."],
+      "closers": ["If everyone takes action, our world will become more beautiful.", "Let's start from small things today!"],
+      "referenceSample": "Protecting the environment is very important for our future. As middle school students, we can do many small things in daily life. First of all, we should turn off the lights when we leave the classroom. Besides, we can reuse paper and bring our own water bottles instead of buying plastic ones. Finally, going to school by bike or on foot helps reduce air pollution. If everyone takes action, our world will become cleaner and greener."
+    }
+  ]
+}

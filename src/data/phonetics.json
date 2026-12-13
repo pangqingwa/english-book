@@ -1,0 +1,746 @@
+{
+  "alphabets": [
+    { "letter": "A", "upper": "A", "lower": "a", "nameIpa": "/eɪ/", "vowelGroup": "A", "commonSounds": ["/eɪ/ (name)", "/æ/ (bag)", "/ɑː/ (father)"], "sampleWords": [{ "word": "age", "ipa": "/eɪdʒ/", "meaningZh": "年龄" }, { "word": "apple", "ipa": "/ˈæpl/", "meaningZh": "苹果" }] },
+    { "letter": "B", "upper": "B", "lower": "b", "nameIpa": "/biː/", "commonSounds": ["/b/ (book)"], "sampleWords": [{ "word": "bag", "ipa": "/bæɡ/", "meaningZh": "包" }, { "word": "bike", "ipa": "/baɪk/", "meaningZh": "自行车" }] },
+    { "letter": "C", "upper": "C", "lower": "c", "nameIpa": "/siː/", "commonSounds": ["/k/ (cat)", "/s/ (city)"], "sampleWords": [{ "word": "cap", "ipa": "/kæp/", "meaningZh": "帽子" }, { "word": "nice", "ipa": "/naɪs/", "meaningZh": "友好的" }] },
+    { "letter": "D", "upper": "D", "lower": "d", "nameIpa": "/diː/", "commonSounds": ["/d/ (desk)"], "sampleWords": [{ "word": "desk", "ipa": "/desk/", "meaningZh": "书桌" }, { "word": "day", "ipa": "/deɪ/", "meaningZh": "白天" }] },
+    { "letter": "E", "upper": "E", "lower": "e", "nameIpa": "/iː/", "vowelGroup": "E", "commonSounds": ["/iː/ (he)", "/e/ (bed)"], "sampleWords": [{ "word": "evening", "ipa": "/ˈiːvnɪŋ/", "meaningZh": "傍晚" }, { "word": "pen", "ipa": "/pen/", "meaningZh": "钢笔" }] },
+    { "letter": "F", "upper": "F", "lower": "f", "nameIpa": "/ef/", "commonSounds": ["/f/ (farm)"], "sampleWords": [{ "word": "farm", "ipa": "/fɑːm/", "meaningZh": "农场" }, { "word": "fun", "ipa": "/fʌn/", "meaningZh": "乐趣" }] },
+    { "letter": "G", "upper": "G", "lower": "g", "nameIpa": "/dʒiː/", "commonSounds": ["/ɡ/ (good)", "/dʒ/ (orange)"], "sampleWords": [{ "word": "good", "ipa": "/ɡʊd/", "meaningZh": "好的" }, { "word": "page", "ipa": "/peɪdʒ/", "meaningZh": "页" }] },
+    { "letter": "H", "upper": "H", "lower": "h", "nameIpa": "/eɪtʃ/", "commonSounds": ["/h/ (hello)"], "sampleWords": [{ "word": "hello", "ipa": "/həˈləʊ/", "meaningZh": "你好" }, { "word": "home", "ipa": "/həʊm/", "meaningZh": "家" }] },
+    { "letter": "I", "upper": "I", "lower": "i", "nameIpa": "/aɪ/", "vowelGroup": "I", "commonSounds": ["/aɪ/ (fine)", "/ɪ/ (sit)"], "sampleWords": [{ "word": "hi", "ipa": "/haɪ/", "meaningZh": "嗨" }, { "word": "it", "ipa": "/ɪt/", "meaningZh": "它" }] },
+    { "letter": "J", "upper": "J", "lower": "j", "nameIpa": "/dʒeɪ/", "commonSounds": ["/dʒ/ (job)"], "sampleWords": [{ "word": "jacket", "ipa": "/ˈdʒækɪt/", "meaningZh": "夹克" }, { "word": "join", "ipa": "/dʒɔɪn/", "meaningZh": "加入" }] },
+    { "letter": "K", "upper": "K", "lower": "k", "nameIpa": "/keɪ/", "commonSounds": ["/k/ (keep)"], "sampleWords": [{ "word": "keep", "ipa": "/kiːp/", "meaningZh": "保持" }, { "word": "key", "ipa": "/kiː/", "meaningZh": "钥匙" }] },
+    { "letter": "L", "upper": "L", "lower": "l", "nameIpa": "/el/", "commonSounds": ["/l/ (like)"], "sampleWords": [{ "word": "like", "ipa": "/laɪk/", "meaningZh": "喜欢" }, { "word": "ruler", "ipa": "/ˈruːlə(r)/", "meaningZh": "尺子" }] },
+    { "letter": "M", "upper": "M", "lower": "m", "nameIpa": "/em/", "commonSounds": ["/m/ (map)"], "sampleWords": [{ "word": "morning", "ipa": "/ˈmɔːnɪŋ/", "meaningZh": "早晨" }, { "word": "name", "ipa": "/neɪm/", "meaningZh": "名字" }] },
+    { "letter": "N", "upper": "N", "lower": "n", "nameIpa": "/en/", "commonSounds": ["/n/ (nice)"], "sampleWords": [{ "word": "name", "ipa": "/neɪm/", "meaningZh": "名字" }, { "word": "number", "ipa": "/ˈnʌmbə(r)/", "meaningZh": "数字" }] },
+    { "letter": "O", "upper": "O", "lower": "o", "nameIpa": "/əʊ/", "vowelGroup": "O", "commonSounds": ["/əʊ/ (no)", "/ɒ/ (box)"], "sampleWords": [{ "word": "go", "ipa": "/ɡəʊ/", "meaningZh": "去" }, { "word": "box", "ipa": "/bɒks/", "meaningZh": "盒子" }] },
+    { "letter": "P", "upper": "P", "lower": "p", "nameIpa": "/piː/", "commonSounds": ["/p/ (pen)"], "sampleWords": [{ "word": "pen", "ipa": "/pen/", "meaningZh": "钢笔" }, { "word": "park", "ipa": "/pɑːk/", "meaningZh": "公园" }] },
+    { "letter": "Q", "upper": "Q", "lower": "q", "nameIpa": "/kjuː/", "commonSounds": ["/kw/ (quilt)"], "sampleWords": [{ "word": "quilt", "ipa": "/kwɪlt/", "meaningZh": "被子" }, { "word": "quiet", "ipa": "/ˈkwaɪət/", "meaningZh": "安静的" }] },
+    { "letter": "R", "upper": "R", "lower": "r", "nameIpa": "/ɑː(r)/", "commonSounds": ["/r/ (red)"], "sampleWords": [{ "word": "red", "ipa": "/red/", "meaningZh": "红色" }, { "word": "read", "ipa": "/riːd/", "meaningZh": "阅读" }] },
+    { "letter": "S", "upper": "S", "lower": "s", "nameIpa": "/es/", "commonSounds": ["/s/ (six)", "/z/ (his)"], "sampleWords": [{ "word": "spell", "ipa": "/spel/", "meaningZh": "拼写" }, { "word": "is", "ipa": "/ɪz/", "meaningZh": "是" }] },
+    { "letter": "T", "upper": "T", "lower": "t", "nameIpa": "/tiː/", "commonSounds": ["/t/ (tidy)"], "sampleWords": [{ "word": "tidy", "ipa": "/ˈtaɪdi/", "meaningZh": "整洁的" }, { "word": "time", "ipa": "/taɪm/", "meaningZh": "时间" }] },
+    { "letter": "U", "upper": "U", "lower": "u", "nameIpa": "/juː/", "vowelGroup": "U", "commonSounds": ["/juː/ (unit)", "/ʌ/ (cup)", "/uː/ (ruler)"], "sampleWords": [{ "word": "unit", "ipa": "/ˈjuːnɪt/", "meaningZh": "单元" }, { "word": "cup", "ipa": "/kʌp/", "meaningZh": "杯子" }] },
+    { "letter": "V", "upper": "V", "lower": "v", "nameIpa": "/viː/", "commonSounds": ["/v/ (very)"], "sampleWords": [{ "word": "very", "ipa": "/ˈveri/", "meaningZh": "非常" }, { "word": "visit", "ipa": "/ˈvɪzɪt/", "meaningZh": "拜访" }] },
+    { "letter": "W", "upper": "W", "lower": "w", "nameIpa": "/ˈdʌbljuː/", "commonSounds": ["/w/ (welcome)"], "sampleWords": [{ "word": "welcome", "ipa": "/ˈwelkəm/", "meaningZh": "欢迎" }, { "word": "week", "ipa": "/wiːk/", "meaningZh": "星期" }] },
+    { "letter": "X", "upper": "X", "lower": "x", "nameIpa": "/eks/", "commonSounds": ["/ks/ (box)"], "sampleWords": [{ "word": "box", "ipa": "/bɒks/", "meaningZh": "盒子" }, { "word": "six", "ipa": "/sɪks/", "meaningZh": "六" }] },
+    { "letter": "Y", "upper": "Y", "lower": "y", "nameIpa": "/waɪ/", "commonSounds": ["/j/ (yard)", "/aɪ/ (my)", "/i/ (happy)"], "sampleWords": [{ "word": "yard", "ipa": "/jɑːd/", "meaningZh": "院子" }, { "word": "happy", "ipa": "/ˈhæpi/", "meaningZh": "快乐的" }] },
+    { "letter": "Z", "upper": "Z", "lower": "z", "nameIpa": "/zed/ (美 /ziː/)", "commonSounds": ["/z/ (zoo)"], "sampleWords": [{ "word": "zoo", "ipa": "/zuː/", "meaningZh": "动物园" }, { "word": "zero", "ipa": "/ˈzɪərəʊ/", "meaningZh": "零" }] }
+  ],
+  "phonemes": [
+    {
+      "id": "ipa-i-long", "symbol": "/iː/", "symbolUs": "/i/", "category": "长元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "前元音 · 高舌位", "mannerOfArticulation": "长单元音",
+      "tongueHeight": "high", "tongueFrontness": "front", "lipShape": "spread", "jawOpenness": 1,
+      "airflowNote": "气流从口腔中线平稳呼出，声带持续振动。",
+      "methodZh": "舌尖轻抵下齿背，舌前部尽量向硬腭抬起，嘴角向两侧拉开呈微笑状，声音拉长。",
+      "sampleWords": [
+        { "word": "see", "ipa": "/siː/", "meaningZh": "看见", "highlight": "ee" },
+        { "word": "sheep", "ipa": "/ʃiːp/", "meaningZh": "绵羊", "highlight": "ee" },
+        { "word": "eat", "ipa": "/iːt/", "meaningZh": "吃", "highlight": "ea" }
+      ],
+      "confusableWith": ["/ɪ/"],
+      "commonMistakeZh": "注意 /iː/ 与 /ɪ/ 不只是“长短”区别，/iː/ 舌位更高更紧张，口型更扁平。"
+    },
+    {
+      "id": "ipa-i-short", "symbol": "/ɪ/", "symbolUs": "/ɪ/", "category": "短元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "前元音 · 次高舌位", "mannerOfArticulation": "短单元音",
+      "tongueHeight": "high", "tongueFrontness": "front", "lipShape": "neutral", "jawOpenness": 2,
+      "airflowNote": "短促气流呼出，声带振动。",
+      "methodZh": "舌位比 /iː/ 略低且微往后缩，嘴唇自然放松不刻意拉紧，发音短促有力。",
+      "sampleWords": [
+        { "word": "ship", "ipa": "/ʃɪp/", "meaningZh": "轮船", "highlight": "i" },
+        { "word": "sit", "ipa": "/sɪt/", "meaningZh": "坐", "highlight": "i" },
+        { "word": "big", "ipa": "/bɪɡ/", "meaningZh": "大的", "highlight": "i" }
+      ],
+      "confusableWith": ["/iː/", "/e/"],
+      "commonMistakeZh": "不要把 /ɪ/ 简单念成拉短的“衣”，嘴角应保持松弛自然。"
+    },
+    {
+      "id": "ipa-e", "symbol": "/e/", "symbolUs": "/ɛ/", "category": "短元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "前元音 · 中舌位", "mannerOfArticulation": "短单元音",
+      "tongueHeight": "mid", "tongueFrontness": "front", "lipShape": "spread", "jawOpenness": 3,
+      "airflowNote": "声带振动，短促发音。",
+      "methodZh": "舌尖抵下齿背，舌前部微抬，上下齿之间大约可容纳一根小指尖，嘴角微展。",
+      "sampleWords": [
+        { "word": "bed", "ipa": "/bed/", "meaningZh": "床", "highlight": "e" },
+        { "word": "pen", "ipa": "/pen/", "meaningZh": "钢笔", "highlight": "e" },
+        { "word": "head", "ipa": "/hed/", "meaningZh": "头", "highlight": "ea" }
+      ],
+      "confusableWith": ["/æ/", "/ɪ/"],
+      "commonMistakeZh": "不要把 /e/ 嘴巴张太大变成 /æ/，注意区分 bed 和 bad。"
+    },
+    {
+      "id": "ipa-ae", "symbol": "/æ/", "symbolUs": "/æ/", "category": "短元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "前元音 · 低舌位", "mannerOfArticulation": "短单元音",
+      "tongueHeight": "low", "tongueFrontness": "front", "lipShape": "spread", "jawOpenness": 5,
+      "airflowNote": "声带振动，口腔充分打开。",
+      "methodZh": "嘴张大，嘴角向两边扁平拉开，上下齿间可放两指宽度，舌前部压低。",
+      "sampleWords": [
+        { "word": "bad", "ipa": "/bæd/", "meaningZh": "坏的", "highlight": "a" },
+        { "word": "cat", "ipa": "/kæt/", "meaningZh": "猫", "highlight": "a" },
+        { "word": "bag", "ipa": "/bæɡ/", "meaningZh": "书包", "highlight": "a" }
+      ],
+      "confusableWith": ["/e/"],
+      "commonMistakeZh": "常见错误是张口不够大，把 bag 念成 beg。"
+    },
+    {
+      "id": "ipa-er-long", "symbol": "/ɜː/", "symbolUs": "/ɜːr/", "category": "长元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "央元音 · 中舌位", "mannerOfArticulation": "长单元音",
+      "tongueHeight": "mid", "tongueFrontness": "central", "lipShape": "neutral", "jawOpenness": 2,
+      "airflowNote": "声带平稳振动，美式读音舌尖微卷。",
+      "methodZh": "舌中部平抬，双唇自然微微张开，不要撅嘴，发出长而清晰的中央元音。",
+      "sampleWords": [
+        { "word": "bird", "ipa": "/bɜːd/", "meaningZh": "鸟", "highlight": "ir" },
+        { "word": "her", "ipa": "/hɜː(r)/", "meaningZh": "她的", "highlight": "er" },
+        { "word": "turn", "ipa": "/tɜːn/", "meaningZh": "转身", "highlight": "ur" }
+      ],
+      "confusableWith": ["/ə/"],
+      "commonMistakeZh": "英式发音不卷舌，美式常带儿化音 /ɜːr/，两种都应在词内保持一致。"
+    },
+    {
+      "id": "ipa-schwa", "symbol": "/ə/", "symbolUs": "/ə/", "category": "短元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "央元音 · 中舌位", "mannerOfArticulation": "短单元音（非重读）",
+      "tongueHeight": "mid", "tongueFrontness": "central", "lipShape": "neutral", "jawOpenness": 2,
+      "airflowNote": "最轻松的中性呼气，声带轻微振动。",
+      "methodZh": "口腔、嘴唇与舌头全部处于最放松状态，轻短地发出一个模糊的央元音，常出现在非重读音节。",
+      "sampleWords": [
+        { "word": "teacher", "ipa": "/ˈtiːtʃə(r)/", "meaningZh": "教师", "highlight": "er" },
+        { "word": "about", "ipa": "/əˈbaʊt/", "meaningZh": "关于", "highlight": "a" },
+        { "word": "sister", "ipa": "/ˈsɪstə(r)/", "meaningZh": "姐妹", "highlight": "er" }
+      ],
+      "confusableWith": ["/ɜː/", "/ʌ/"],
+      "commonMistakeZh": "这是英语中出现频率最高的音，千万不要重读或拉长它！"
+    },
+    {
+      "id": "ipa-caret", "symbol": "/ʌ/", "symbolUs": "/ʌ/", "category": "短元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "央后元音 · 中低舌位", "mannerOfArticulation": "短单元音",
+      "tongueHeight": "low", "tongueFrontness": "central", "lipShape": "neutral", "jawOpenness": 3,
+      "airflowNote": "短促有力呼出，声带振动。",
+      "methodZh": "舌尖轻触下齿龈，舌中部微向后缩并压低，下巴自然微垂，短促有力发音。",
+      "sampleWords": [
+        { "word": "cup", "ipa": "/kʌp/", "meaningZh": "杯子", "highlight": "u" },
+        { "word": "duck", "ipa": "/dʌk/", "meaningZh": "鸭子", "highlight": "u" },
+        { "word": "love", "ipa": "/lʌv/", "meaningZh": "爱", "highlight": "o" }
+      ],
+      "confusableWith": ["/ɑː/", "/ə/"],
+      "commonMistakeZh": "与 /ɑː/ 相比，/ʌ/ 开口更小、更短促。"
+    },
+    {
+      "id": "ipa-a-long", "symbol": "/ɑː/", "symbolUs": "/ɑːr/", "category": "长元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "后元音 · 低舌位", "mannerOfArticulation": "长单元音",
+      "tongueHeight": "low", "tongueFrontness": "back", "lipShape": "neutral", "jawOpenness": 5,
+      "airflowNote": "口腔大开，声带平稳振动，气流顺畅。",
+      "methodZh": "嘴巴自然张大如医生检查喉咙时的“啊”，舌头放平并略微后缩，声音拉长。",
+      "sampleWords": [
+        { "word": "car", "ipa": "/kɑː(r)/", "meaningZh": "汽车", "highlight": "ar" },
+        { "word": "park", "ipa": "/pɑːk/", "meaningZh": "公园", "highlight": "ar" },
+        { "word": "father", "ipa": "/ˈfɑːðə(r)/", "meaningZh": "父亲", "highlight": "a" }
+      ],
+      "confusableWith": ["/ʌ/"],
+      "commonMistakeZh": "注意口腔深处打开，不要只用嘴唇前面发短音。"
+    },
+    {
+      "id": "ipa-or-long", "symbol": "/ɔː/", "symbolUs": "/ɔːr/", "category": "长元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "后元音 · 中高舌位", "mannerOfArticulation": "长单元音",
+      "tongueHeight": "mid", "tongueFrontness": "back", "lipShape": "rounded", "jawOpenness": 3,
+      "airflowNote": "声带振动，双唇聚拢前突。",
+      "methodZh": "双唇向前突出并收圆成椭圆形，舌后部抬起，发出长音。",
+      "sampleWords": [
+        { "word": "short", "ipa": "/ʃɔːt/", "meaningZh": "短的", "highlight": "or" },
+        { "word": "tall", "ipa": "/tɔːl/", "meaningZh": "高的", "highlight": "al" },
+        { "word": "door", "ipa": "/dɔː(r)/", "meaningZh": "门", "highlight": "oor" }
+      ],
+      "confusableWith": ["/ɒ/"],
+      "commonMistakeZh": "嘴唇要收圆且保持稳定，不要滑成双元音。"
+    },
+    {
+      "id": "ipa-o-short", "symbol": "/ɒ/", "symbolUs": "/ɑː/", "category": "短元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "后元音 · 低舌位", "mannerOfArticulation": "短单元音",
+      "tongueHeight": "low", "tongueFrontness": "back", "lipShape": "rounded", "jawOpenness": 4,
+      "airflowNote": "声带振动，短促发音。",
+      "methodZh": "口张大，双唇呈轻微圆形，舌后部压低微缩，短促发声（美式常接近 /ɑː/）。",
+      "sampleWords": [
+        { "word": "box", "ipa": "/bɒks/", "meaningZh": "盒子", "highlight": "o" },
+        { "word": "hot", "ipa": "/hɒt/", "meaningZh": "热的", "highlight": "o" },
+        { "word": "dog", "ipa": "/dɒɡ/", "meaningZh": "狗", "highlight": "o" }
+      ],
+      "confusableWith": ["/ɔː/"],
+      "commonMistakeZh": "英音中 /ɒ/ 比 /ɔː/ 口腔更开且更短促。"
+    },
+    {
+      "id": "ipa-u-long", "symbol": "/uː/", "symbolUs": "/uː/", "category": "长元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "后元音 · 高舌位", "mannerOfArticulation": "长单元音",
+      "tongueHeight": "high", "tongueFrontness": "back", "lipShape": "rounded", "jawOpenness": 1,
+      "airflowNote": "双唇收成小圆孔，气流通过圆唇呼出。",
+      "methodZh": "双唇用力收圆并向前突出呈小孔状，舌后部向软腭抬高，声音拉长。",
+      "sampleWords": [
+        { "word": "school", "ipa": "/skuːl/", "meaningZh": "学校", "highlight": "oo" },
+        { "word": "ruler", "ipa": "/ˈruːlə(r)/", "meaningZh": "尺子", "highlight": "u" },
+        { "word": "blue", "ipa": "/bluː/", "meaningZh": "蓝色", "highlight": "ue" }
+      ],
+      "confusableWith": ["/ʊ/"],
+      "commonMistakeZh": "不要嘴唇不动直接用中文“乌”代替，英语 /uː/ 嘴唇突出更明显。"
+    },
+    {
+      "id": "ipa-u-short", "symbol": "/ʊ/", "symbolUs": "/ʊ/", "category": "短元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "后元音 · 次高舌位", "mannerOfArticulation": "短单元音",
+      "tongueHeight": "high", "tongueFrontness": "back", "lipShape": "rounded", "jawOpenness": 2,
+      "airflowNote": "短促呼出，双唇较松弛。",
+      "methodZh": "双唇比发 /uː/ 时更放松、开口稍大，舌后部微抬，短促发声。",
+      "sampleWords": [
+        { "word": "book", "ipa": "/bʊk/", "meaningZh": "书", "highlight": "oo" },
+        { "word": "good", "ipa": "/ɡʊd/", "meaningZh": "好的", "highlight": "oo" },
+        { "word": "put", "ipa": "/pʊt/", "meaningZh": "放", "highlight": "u" }
+      ],
+      "confusableWith": ["/uː/"],
+      "commonMistakeZh": "注意区分 food (/uː/) 与 good (/ʊ/)。"
+    },
+
+    {
+      "id": "ipa-ei", "symbol": "/eɪ/", "category": "双元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "前高合口双元音", "mannerOfArticulation": "从 /e/ 滑向 /ɪ/",
+      "tongueHeight": "mid", "tongueFrontness": "front", "lipShape": "spread", "jawOpenness": 3,
+      "airflowNote": "声带连续振动，前重后轻。",
+      "methodZh": "口型由半开滑向微闭，嘴角逐渐向两侧拉开，由 /e/ 自然滑向 /ɪ/。",
+      "sampleWords": [{ "word": "name", "ipa": "/neɪm/", "meaningZh": "名字", "highlight": "a_e" }, { "word": "day", "ipa": "/deɪ/", "meaningZh": "天", "highlight": "ay" }],
+      "confusableWith": ["/e/", "/aɪ/"],
+      "commonMistakeZh": "必须体现口型滑动过程，不能停留在单一的 /e/ 上。"
+    },
+    {
+      "id": "ipa-ai", "symbol": "/aɪ/", "category": "双元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "前合口双元音", "mannerOfArticulation": "从 /a/ 滑向 /ɪ/",
+      "tongueHeight": "low", "tongueFrontness": "front", "lipShape": "spread", "jawOpenness": 4,
+      "airflowNote": "声带连续振动，由大开向半闭滑动。",
+      "methodZh": "嘴巴从自然张大迅速向上合拢，由 /a/ 清晰滑向 /ɪ/。",
+      "sampleWords": [{ "word": "like", "ipa": "/laɪk/", "meaningZh": "喜欢", "highlight": "i_e" }, { "word": "hi", "ipa": "/haɪ/", "meaningZh": "嗨", "highlight": "i" }],
+      "confusableWith": ["/eɪ/"],
+      "commonMistakeZh": "口张幅度要够大，后半段轻短收尾。"
+    },
+    {
+      "id": "ipa-oi", "symbol": "/ɔɪ/", "category": "双元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "后前合口双元音", "mannerOfArticulation": "从 /ɔ/ 滑向 /ɪ/",
+      "tongueHeight": "mid", "tongueFrontness": "back", "lipShape": "rounded", "jawOpenness": 3,
+      "airflowNote": "声带振动，双唇由圆变扁。",
+      "methodZh": "先圆唇发出 /ɔ/，随即迅速展唇滑向 /ɪ/。",
+      "sampleWords": [{ "word": "boy", "ipa": "/bɔɪ/", "meaningZh": "男孩", "highlight": "oy" }, { "word": "join", "ipa": "/dʒɔɪn/", "meaningZh": "加入", "highlight": "oi" }],
+      "confusableWith": ["/aɪ/"],
+      "commonMistakeZh": "起点一定要圆唇，否则容易混成 /aɪ/。"
+    },
+    {
+      "id": "ipa-ou", "symbol": "/əʊ/", "symbolUs": "/oʊ/", "category": "双元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "央后合口双元音", "mannerOfArticulation": "从 /ə/ 滑向 /ʊ/",
+      "tongueHeight": "mid", "tongueFrontness": "central", "lipShape": "rounded", "jawOpenness": 2,
+      "airflowNote": "声带振动，双唇由自然渐收圆。",
+      "methodZh": "从放松的央元音 /ə/ 开始，双唇慢慢聚拢收圆滑向 /ʊ/。",
+      "sampleWords": [{ "word": "home", "ipa": "/həʊm/", "meaningZh": "家", "highlight": "o_e" }, { "word": "boat", "ipa": "/bəʊt/", "meaningZh": "小船", "highlight": "oa" }],
+      "confusableWith": ["/ɔː/", "/aʊ/"],
+      "commonMistakeZh": "结尾要有收圆合口动作，不要发成汉语平音“欧”。"
+    },
+    {
+      "id": "ipa-au", "symbol": "/aʊ/", "category": "双元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "前到后合口双元音", "mannerOfArticulation": "从 /a/ 滑向 /ʊ/",
+      "tongueHeight": "low", "tongueFrontness": "front", "lipShape": "rounded", "jawOpenness": 4,
+      "airflowNote": "声带振动，嘴巴从大张变小圆。",
+      "methodZh": "大口发 /a/ 后双唇迅速聚拢向前收圆，滑向 /ʊ/。",
+      "sampleWords": [{ "word": "house", "ipa": "/haʊs/", "meaningZh": "房子", "highlight": "ou" }, { "word": "now", "ipa": "/naʊ/", "meaningZh": "现在", "highlight": "ow" }],
+      "confusableWith": ["/əʊ/"],
+      "commonMistakeZh": "开口要充分大，结尾收圆。"
+    },
+    {
+      "id": "ipa-ia", "symbol": "/ɪə/", "symbolUs": "/ɪr/", "category": "双元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "集中双元音", "mannerOfArticulation": "从 /ɪ/ 滑向 /ə/",
+      "tongueHeight": "high", "tongueFrontness": "front", "lipShape": "neutral", "jawOpenness": 2,
+      "airflowNote": "声带振动，口腔略放松。",
+      "methodZh": "先清晰发 /ɪ/，随后舌头回落到中央放松位置发 /ə/。",
+      "sampleWords": [{ "word": "here", "ipa": "/hɪə(r)/", "meaningZh": "这里", "highlight": "ere" }, { "word": "ear", "ipa": "/ɪə(r)/", "meaningZh": "耳朵", "highlight": "ear" }],
+      "confusableWith": ["/eə/"],
+      "commonMistakeZh": "起点是高前音 /ɪ/，不要张口太大成 /eə/。"
+    },
+    {
+      "id": "ipa-ea", "symbol": "/eə/", "symbolUs": "/er/", "category": "双元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "集中双元音", "mannerOfArticulation": "从 /e/ 滑向 /ə/",
+      "tongueHeight": "mid", "tongueFrontness": "front", "lipShape": "neutral", "jawOpenness": 3,
+      "airflowNote": "声带振动。",
+      "methodZh": "先发前元音 /e/，舌身向中央自然收回滑向 /ə/。",
+      "sampleWords": [{ "word": "pear", "ipa": "/peə(r)/", "meaningZh": "梨", "highlight": "ear" }, { "word": "where", "ipa": "/weə(r)/", "meaningZh": "哪里", "highlight": "ere" }],
+      "confusableWith": ["/ɪə/"],
+      "commonMistakeZh": "注意区分 here (/ɪə/) 和 hair / there (/eə/)。"
+    },
+    {
+      "id": "ipa-ua", "symbol": "/ʊə/", "symbolUs": "/ʊr/", "category": "双元音", "isVowel": true, "voiced": true,
+      "placeOfArticulation": "集中双元音", "mannerOfArticulation": "从 /ʊ/ 滑向 /ə/",
+      "tongueHeight": "high", "tongueFrontness": "back", "lipShape": "rounded", "jawOpenness": 2,
+      "airflowNote": "声带振动，双唇先圆后松。",
+      "methodZh": "先圆唇发 /ʊ/，然后双唇放松打开滑向央元音 /ə/。",
+      "sampleWords": [{ "word": "tour", "ipa": "/tʊə(r)/", "meaningZh": "旅行", "highlight": "our" }, { "word": "sure", "ipa": "/ʃʊə(r)/", "meaningZh": "确定的", "highlight": "ure" }],
+      "confusableWith": ["/ɔː/"],
+      "commonMistakeZh": "起点保持 /ʊ/ 的圆唇收紧。"
+    },
+
+    {
+      "id": "ipa-p", "symbol": "/p/", "category": "清辅音", "isVowel": false, "voiced": false,
+      "placeOfArticulation": "双唇音", "mannerOfArticulation": "清爆破音",
+      "lipShape": "neutral", "jawOpenness": 1,
+      "airflowNote": "强烈送气爆破，声带不振动（喉部摸不到震感）。",
+      "methodZh": "双唇紧闭蓄气，然后突然放开让气流冲出，声带完全不振动。",
+      "sampleWords": [{ "word": "pen", "ipa": "/pen/", "meaningZh": "钢笔", "highlight": "p" }, { "word": "cap", "ipa": "/kæp/", "meaningZh": "帽子", "highlight": "p" }],
+      "confusableWith": ["/b/"],
+      "commonMistakeZh": "不要在词尾 /p/ 后拖出“泼”的元音尾巴。"
+    },
+    {
+      "id": "ipa-b", "symbol": "/b/", "category": "浊辅音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "双唇音", "mannerOfArticulation": "浊爆破音",
+      "lipShape": "neutral", "jawOpenness": 1,
+      "airflowNote": "气流较弱，声带明显振动。",
+      "methodZh": "双唇与 /p/ 相同紧闭后放开，但同时声带振动，送气更轻。",
+      "sampleWords": [{ "word": "book", "ipa": "/bʊk/", "meaningZh": "书", "highlight": "b" }, { "word": "club", "ipa": "/klʌb/", "meaningZh": "社团", "highlight": "b" }],
+      "confusableWith": ["/p/"],
+      "commonMistakeZh": "可以用手轻摸喉结感受 /b/ 振动而 /p/ 不振动。"
+    },
+    {
+      "id": "ipa-t", "symbol": "/t/", "category": "清辅音", "isVowel": false, "voiced": false,
+      "placeOfArticulation": "齿龈音", "mannerOfArticulation": "清爆破音",
+      "tongueHeight": "high", "tongueFrontness": "front",
+      "airflowNote": "强气流冲破舌尖与上齿龈，声带不振动。",
+      "methodZh": "舌尖紧抵上齿龈挡住气流，随后快速弹开爆破，声带不震。",
+      "sampleWords": [{ "word": "tidy", "ipa": "/ˈtaɪdi/", "meaningZh": "整洁的", "highlight": "t" }, { "word": "cat", "ipa": "/kæt/", "meaningZh": "猫", "highlight": "t" }],
+      "confusableWith": ["/d/"],
+      "commonMistakeZh": "词尾发 /t/ 时只轻送气，不加多余的元音“特”。"
+    },
+    {
+      "id": "ipa-d", "symbol": "/d/", "category": "浊辅音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "齿龈音", "mannerOfArticulation": "浊爆破音",
+      "tongueHeight": "high", "tongueFrontness": "front",
+      "airflowNote": "弱气流爆破，声带振动。",
+      "methodZh": "舌尖抵住上齿龈并弹开，同时振动声带。",
+      "sampleWords": [{ "word": "desk", "ipa": "/desk/", "meaningZh": "书桌", "highlight": "d" }, { "word": "good", "ipa": "/ɡʊd/", "meaningZh": "好的", "highlight": "d" }],
+      "confusableWith": ["/t/"],
+      "commonMistakeZh": "避免清化为 /t/，尤其在词尾要保持浊音特征。"
+    },
+    {
+      "id": "ipa-k", "symbol": "/k/", "category": "清辅音", "isVowel": false, "voiced": false,
+      "placeOfArticulation": "软腭音", "mannerOfArticulation": "清爆破音",
+      "tongueHeight": "high", "tongueFrontness": "back",
+      "airflowNote": "强送气，声带不振动。",
+      "methodZh": "舌后部抬起紧贴软腭阻断气流，然后放开爆破。",
+      "sampleWords": [{ "word": "keep", "ipa": "/kiːp/", "meaningZh": "保持", "highlight": "k" }, { "word": "class", "ipa": "/klɑːs/", "meaningZh": "班级", "highlight": "c" }],
+      "confusableWith": ["/ɡ/"],
+      "commonMistakeZh": "s 后面的 /k/（如 school）常不送气，听感接近清化 /g/。"
+    },
+    {
+      "id": "ipa-g", "symbol": "/ɡ/", "category": "浊辅音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "软腭音", "mannerOfArticulation": "浊爆破音",
+      "tongueHeight": "high", "tongueFrontness": "back",
+      "airflowNote": "弱气流，声带振动。",
+      "methodZh": "舌后部紧贴软腭后放开，同时声带振动。",
+      "sampleWords": [{ "word": "greet", "ipa": "/ɡriːt/", "meaningZh": "问候", "highlight": "g" }, { "word": "big", "ipa": "/bɪɡ/", "meaningZh": "大的", "highlight": "g" }],
+      "confusableWith": ["/k/"],
+      "commonMistakeZh": "词尾发 /g/ 不要拖音成“哥”。"
+    },
+    {
+      "id": "ipa-f", "symbol": "/f/", "category": "清辅音", "isVowel": false, "voiced": false,
+      "placeOfArticulation": "唇齿音", "mannerOfArticulation": "清摩擦音",
+      "airflowNote": "气流从上齿与下唇缝隙持续摩擦呼出，声带不震。",
+      "methodZh": "上门牙轻轻咬住或接触下嘴唇内侧，让气流从唇齿缝隙吹出。",
+      "sampleWords": [{ "word": "fun", "ipa": "/fʌn/", "meaningZh": "乐趣", "highlight": "f" }, { "word": "photo", "ipa": "/ˈfəʊtəʊ/", "meaningZh": "照片", "highlight": "ph" }],
+      "confusableWith": ["/v/"],
+      "commonMistakeZh": "确保上齿接触下唇，而不是双唇吹气。"
+    },
+    {
+      "id": "ipa-v", "symbol": "/v/", "category": "浊辅音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "唇齿音", "mannerOfArticulation": "浊摩擦音",
+      "airflowNote": "唇齿摩擦同时声带强烈振动。",
+      "methodZh": "上齿轻触下唇内侧摩擦出气，同时声带持续振动，会感到下唇发麻。",
+      "sampleWords": [{ "word": "very", "ipa": "/ˈveri/", "meaningZh": "非常", "highlight": "v" }, { "word": "five", "ipa": "/faɪv/", "meaningZh": "五", "highlight": "v" }],
+      "confusableWith": ["/w/", "/f/"],
+      "commonMistakeZh": "很多同学会把 very 错读成 wery（/w/ 不咬唇！），记住 /v/ 必须上齿轻触下唇！"
+    },
+    {
+      "id": "ipa-s", "symbol": "/s/", "category": "清辅音", "isVowel": false, "voiced": false,
+      "placeOfArticulation": "齿龈音", "mannerOfArticulation": "清摩擦音",
+      "airflowNote": "气流从舌尖与齿龈狭缝吹出，声带不震。",
+      "methodZh": "上下齿微闭，舌尖接近上齿龈，气流通过窄缝发出清晰的“丝”声。",
+      "sampleWords": [{ "word": "spell", "ipa": "/spel/", "meaningZh": "拼写", "highlight": "s" }, { "word": "bus", "ipa": "/bʌs/", "meaningZh": "公交车", "highlight": "s" }],
+      "confusableWith": ["/z/", "/θ/"],
+      "commonMistakeZh": "舌尖不能伸出牙齿间，否则会混成 /θ/。"
+    },
+    {
+      "id": "ipa-z", "symbol": "/z/", "category": "浊辅音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "齿龈音", "mannerOfArticulation": "浊摩擦音",
+      "airflowNote": "摩擦气流伴随声带持续振动。",
+      "methodZh": "舌位口型与 /s/ 完全相同，加上声带振动发出嗡嗡感。",
+      "sampleWords": [{ "word": "zoo", "ipa": "/zuː/", "meaningZh": "动物园", "highlight": "z" }, { "word": "his", "ipa": "/hɪz/", "meaningZh": "他的", "highlight": "s" }],
+      "confusableWith": ["/s/", "/ð/"],
+      "commonMistakeZh": "注意复数词尾如 pens 中的 s 读 /z/。"
+    },
+    {
+      "id": "ipa-th-voiceless", "symbol": "/θ/", "category": "清辅音", "isVowel": false, "voiced": false,
+      "placeOfArticulation": "齿间音", "mannerOfArticulation": "清摩擦音",
+      "tongueFrontness": "front",
+      "airflowNote": "气流从舌尖与上齿间缝隙吹出，声带不振动。",
+      "methodZh": "舌尖轻轻伸出并轻抵上下门牙之间，只吹气不振动声带。",
+      "sampleWords": [{ "word": "thank", "ipa": "/θæŋk/", "meaningZh": "感谢", "highlight": "th" }, { "word": "three", "ipa": "/θriː/", "meaningZh": "三", "highlight": "th" }],
+      "confusableWith": ["/s/", "/ð/"],
+      "commonMistakeZh": "最常见错误是不伸舌直接读成 /s/（把 thank 读成 sank）。"
+    },
+    {
+      "id": "ipa-th-voiced", "symbol": "/ð/", "category": "浊辅音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "齿间音", "mannerOfArticulation": "浊摩擦音",
+      "tongueFrontness": "front",
+      "airflowNote": "气流穿过舌尖与上下齿缝隙，同时声带振动。",
+      "methodZh": "舌尖位置与 /θ/ 相同轻置于上下齿间，摩擦吹气同时振动声带。",
+      "sampleWords": [{ "word": "this", "ipa": "/ðɪs/", "meaningZh": "这个", "highlight": "th" }, { "word": "father", "ipa": "/ˈfɑːðə(r)/", "meaningZh": "父亲", "highlight": "th" }],
+      "confusableWith": ["/z/", "/θ/"],
+      "commonMistakeZh": "常见错误是不伸舌读成 /z/ 或 /d/。"
+    },
+    {
+      "id": "ipa-sh", "symbol": "/ʃ/", "category": "清辅音", "isVowel": false, "voiced": false,
+      "placeOfArticulation": "齿龈后音", "mannerOfArticulation": "清摩擦音",
+      "lipShape": "rounded",
+      "airflowNote": "气流从舌叶与硬腭前部之间吹出，声带不震。",
+      "methodZh": "双唇略向前突出收圆，舌前部向硬腭前部抬起，像示意安静“嘘”一样吹气。",
+      "sampleWords": [{ "word": "she", "ipa": "/ʃiː/", "meaningZh": "她", "highlight": "sh" }, { "word": "fish", "ipa": "/fɪʃ/", "meaningZh": "鱼", "highlight": "sh" }],
+      "confusableWith": ["/ʒ/", "/s/"],
+      "commonMistakeZh": "嘴唇需微微前突，不同于平唇的 /s/。"
+    },
+    {
+      "id": "ipa-zh", "symbol": "/ʒ/", "category": "浊辅音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "齿龈后音", "mannerOfArticulation": "浊摩擦音",
+      "lipShape": "rounded",
+      "airflowNote": "声带振动，口型与 /ʃ/ 一致。",
+      "methodZh": "保持 /ʃ/ 的圆唇与舌位，振动声带发声。",
+      "sampleWords": [{ "word": "usually", "ipa": "/ˈjuːʒuəli/", "meaningZh": "通常", "highlight": "s" }, { "word": "pleasure", "ipa": "/ˈpleʒə(r)/", "meaningZh": "愉快", "highlight": "s" }],
+      "confusableWith": ["/ʃ/", "/dʒ/"],
+      "commonMistakeZh": "在英语中很少出现在词首，常出现在单词中间如 television, usually。"
+    },
+    {
+      "id": "ipa-ch", "symbol": "/tʃ/", "category": "清辅音", "isVowel": false, "voiced": false,
+      "placeOfArticulation": "齿龈后音", "mannerOfArticulation": "清破擦音",
+      "lipShape": "rounded",
+      "airflowNote": "先阻塞后摩擦冲出，声带不振动。",
+      "methodZh": "先用舌叶抵住齿龈后部阻气，双唇略微前突，随后放开摩擦送气。",
+      "sampleWords": [{ "word": "chair", "ipa": "/tʃeə(r)/", "meaningZh": "椅子", "highlight": "ch" }, { "word": "teacher", "ipa": "/ˈtiːtʃə(r)/", "meaningZh": "教师", "highlight": "ch" }],
+      "confusableWith": ["/dʒ/"],
+      "commonMistakeZh": "收尾不要加多余元音。"
+    },
+    {
+      "id": "ipa-jh", "symbol": "/dʒ/", "category": "浊辅音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "齿龈后音", "mannerOfArticulation": "浊破擦音",
+      "lipShape": "rounded",
+      "airflowNote": "先阻后磨，声带振动。",
+      "methodZh": "发音部位与 /tʃ/ 相同，但需要振动声带。",
+      "sampleWords": [{ "word": "jacket", "ipa": "/ˈdʒækɪt/", "meaningZh": "夹克", "highlight": "j" }, { "word": "orange", "ipa": "/ˈɒrɪndʒ/", "meaningZh": "橙子", "highlight": "ge" }],
+      "confusableWith": ["/tʃ/"],
+      "commonMistakeZh": "词尾 -ge 如 page, orange 要发浊音 /dʒ/。"
+    },
+    {
+      "id": "ipa-tr", "symbol": "/tr/", "category": "清辅音", "isVowel": false, "voiced": false,
+      "placeOfArticulation": "齿龈后音", "mannerOfArticulation": "清破擦音",
+      "airflowNote": "强送气，声带不震。",
+      "methodZh": "舌尖抵齿龈后部并略微卷起，双唇前突，爆破滑向 /r/ 的位置。",
+      "sampleWords": [{ "word": "tree", "ipa": "/triː/", "meaningZh": "树", "highlight": "tr" }, { "word": "try", "ipa": "/traɪ/", "meaningZh": "尝试", "highlight": "tr" }],
+      "confusableWith": ["/dr/"],
+      "commonMistakeZh": "不要拆成 /t/ + /r/ 中间夹入元音。"
+    },
+    {
+      "id": "ipa-dr", "symbol": "/dr/", "category": "浊辅音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "齿龈后音", "mannerOfArticulation": "浊破擦音",
+      "airflowNote": "声带振动。",
+      "methodZh": "舌位同 /tr/，但同时振动声带。",
+      "sampleWords": [{ "word": "draw", "ipa": "/drɔː/", "meaningZh": "画", "highlight": "dr" }, { "word": "dress", "ipa": "/dres/", "meaningZh": "连衣裙", "highlight": "dr" }],
+      "confusableWith": ["/tr/"],
+      "commonMistakeZh": "注意声带振动，避免清化。"
+    },
+    {
+      "id": "ipa-ts", "symbol": "/ts/", "category": "清辅音", "isVowel": false, "voiced": false,
+      "placeOfArticulation": "齿龈音", "mannerOfArticulation": "清破擦音",
+      "airflowNote": "清辅音送气，声带不震。",
+      "methodZh": "舌尖先抵上齿龈堵气，随即微开让气流从缝隙摩擦而出。",
+      "sampleWords": [{ "word": "cats", "ipa": "/kæts/", "meaningZh": "猫（复数）", "highlight": "ts" }, { "word": "hats", "ipa": "/hæts/", "meaningZh": "帽子（复数）", "highlight": "ts" }],
+      "confusableWith": ["/dz/"],
+      "commonMistakeZh": "常见于 t 结尾名词的复数形式或三单。"
+    },
+    {
+      "id": "ipa-dz", "symbol": "/dz/", "category": "浊辅音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "齿龈音", "mannerOfArticulation": "浊破擦音",
+      "airflowNote": "声带振动。",
+      "methodZh": "口型与 /ts/ 相同，声带振动。",
+      "sampleWords": [{ "word": "friends", "ipa": "/frendz/", "meaningZh": "朋友们", "highlight": "ds" }, { "word": "birds", "ipa": "/bɜːdz/", "meaningZh": "鸟（复数）", "highlight": "ds" }],
+      "confusableWith": ["/ts/"],
+      "commonMistakeZh": "常见于 d 结尾名词的复数形式。"
+    },
+    {
+      "id": "ipa-h", "symbol": "/h/", "category": "清辅音", "isVowel": false, "voiced": false,
+      "placeOfArticulation": "声门音", "mannerOfArticulation": "清摩擦音",
+      "airflowNote": "气流直接从喉头声门轻轻呼出，不震动声带。",
+      "methodZh": "嘴微张如哈气般呼出温暖气流，舌头做好发后面元音的准备。",
+      "sampleWords": [{ "word": "hello", "ipa": "/həˈləʊ/", "meaningZh": "你好", "highlight": "h" }, { "word": "happy", "ipa": "/ˈhæpi/", "meaningZh": "快乐的", "highlight": "h" }],
+      "confusableWith": ["/w/"],
+      "commonMistakeZh": "汉语“喝”带咽喉摩擦，英语 /h/ 更轻柔，只是呼气。"
+    },
+    {
+      "id": "ipa-m", "symbol": "/m/", "category": "鼻音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "双唇音", "mannerOfArticulation": "浊鼻音",
+      "airflowNote": "双唇紧闭，气流全部从鼻腔流出，声带振动。",
+      "methodZh": "上下唇轻轻闭拢，堵住口腔通道，让声音从鼻腔共鸣发出。",
+      "sampleWords": [{ "word": "map", "ipa": "/mæp/", "meaningZh": "地图", "highlight": "m" }, { "word": "name", "ipa": "/neɪm/", "meaningZh": "名字", "highlight": "m" }],
+      "confusableWith": ["/n/"],
+      "commonMistakeZh": "词尾有 /m/ 时（如 time, name），结束时一定要把双唇闭紧！"
+    },
+    {
+      "id": "ipa-n", "symbol": "/n/", "category": "鼻音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "齿龈音", "mannerOfArticulation": "浊鼻音",
+      "airflowNote": "舌尖抵齿龈阻挡口腔，气流走鼻腔，声带振动。",
+      "methodZh": "微张嘴唇，舌尖紧紧抵住上齿龈，让声音通过鼻腔传出。",
+      "sampleWords": [{ "word": "nice", "ipa": "/naɪs/", "meaningZh": "友好的", "highlight": "n" }, { "word": "pen", "ipa": "/pen/", "meaningZh": "钢笔", "highlight": "n" }],
+      "confusableWith": ["/m/", "/ŋ/", "/l/"],
+      "commonMistakeZh": "在词尾发 /n/ 时，嘴可以微开，但舌尖必须顶住上齿龈。"
+    },
+    {
+      "id": "ipa-ng", "symbol": "/ŋ/", "category": "鼻音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "软腭音", "mannerOfArticulation": "浊鼻音",
+      "airflowNote": "舌后部抵住软腭，气流由鼻腔流出，声带振动。",
+      "methodZh": "舌尖下垂，舌后部抬高贴紧软腭，发出明显的后鼻音共鸣。",
+      "sampleWords": [{ "word": "sing", "ipa": "/sɪŋ/", "meaningZh": "唱歌", "highlight": "ng" }, { "word": "morning", "ipa": "/ˈmɔːnɪŋ/", "meaningZh": "早晨", "highlight": "ng" }],
+      "confusableWith": ["/n/"],
+      "commonMistakeZh": "不要把 -ing 读成前鼻音 /n/。"
+    },
+    {
+      "id": "ipa-l", "symbol": "/l/", "category": "半元音与边音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "齿龈音", "mannerOfArticulation": "浊舌边音",
+      "airflowNote": "舌尖顶住上齿龈，气流从舌头两侧边缘流出，声带振动。",
+      "methodZh": "清晰音（词首 like）：舌尖顶上齿龈轻弹；模糊音（词尾 ball）：舌尖抵上齿龈保持，舌后部微抬。",
+      "sampleWords": [{ "word": "like", "ipa": "/laɪk/", "meaningZh": "喜欢", "highlight": "l" }, { "word": "school", "ipa": "/skuːl/", "meaningZh": "学校", "highlight": "l" }],
+      "confusableWith": ["/n/", "/r/"],
+      "commonMistakeZh": "发词尾 /l/（如 cool, tall）时千万别漏掉舌尖顶上齿龈的动作。"
+    },
+    {
+      "id": "ipa-r", "symbol": "/r/", "category": "半元音与边音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "齿龈后音", "mannerOfArticulation": "浊近音",
+      "lipShape": "rounded",
+      "airflowNote": "气流从舌尖与硬腭间顺畅通过不产生摩擦，声带振动。",
+      "methodZh": "舌尖向上卷起靠近硬腭前部但不要接触，双唇略前突。",
+      "sampleWords": [{ "word": "red", "ipa": "/red/", "meaningZh": "红色", "highlight": "r" }, { "word": "ruler", "ipa": "/ˈruːlə(r)/", "meaningZh": "尺子", "highlight": "r" }],
+      "confusableWith": ["/l/"],
+      "commonMistakeZh": "舌尖不能碰到上颚，且不要把 /r/ 读成汉语拼音的“日”。"
+    },
+    {
+      "id": "ipa-w", "symbol": "/w/", "category": "半元音与边音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "双唇软腭音", "mannerOfArticulation": "浊半元音",
+      "lipShape": "rounded",
+      "airflowNote": "声带振动，圆唇急速滑向后面的元音。",
+      "methodZh": "双唇收成很小的圆形向前突出，不要碰牙齿，然后迅速滑开。",
+      "sampleWords": [{ "word": "we", "ipa": "/wiː/", "meaningZh": "我们", "highlight": "w" }, { "word": "welcome", "ipa": "/ˈwelkəm/", "meaningZh": "欢迎", "highlight": "w" }],
+      "confusableWith": ["/v/"],
+      "commonMistakeZh": "/w/ 只圆唇，千万不要用上齿咬下唇（咬唇是 /v/）。"
+    },
+    {
+      "id": "ipa-j", "symbol": "/j/", "category": "半元音与边音", "isVowel": false, "voiced": true,
+      "placeOfArticulation": "硬腭音", "mannerOfArticulation": "浊半元音",
+      "airflowNote": "声带振动，舌前部迅速滑向后面的元音。",
+      "methodZh": "舌前部尽量向硬腭抬高（类似 /iː/ 的起始位置），快速滑动引出后面的元音。",
+      "sampleWords": [{ "word": "yes", "ipa": "/jes/", "meaningZh": "是的", "highlight": "y" }, { "word": "yard", "ipa": "/jɑːd/", "meaningZh": "院子", "highlight": "y" }],
+      "confusableWith": ["/dʒ/"],
+      "commonMistakeZh": "这是半元音，书写成 /j/，读音近似“耶”的起始滑音，千万别看成字母 j (/dʒ/)！"
+    }
+  ],
+  "phonics": [
+    {
+      "id": "ph-sh", "combo": "sh", "type": "辅音字母组合",
+      "possibleSounds": [{ "ipa": "/ʃ/", "words": ["she", "fish", "shoe"], "note": "最常见读音" }],
+      "cautionNote": "通常稳定发 /ʃ/，但在极少数复合词跨音节处（如 mishap）除外。"
+    },
+    {
+      "id": "ph-ch", "combo": "ch", "type": "辅音字母组合",
+      "possibleSounds": [
+        { "ipa": "/tʃ/", "words": ["chair", "teacher", "much"], "note": "最常见读音" },
+        { "ipa": "/k/", "words": ["school", "chemistry"], "note": "常见于希腊语源词汇" },
+        { "ipa": "/ʃ/", "words": ["machine"], "note": "少数法语借词" }
+      ],
+      "cautionNote": "ch 在不同词源单词中可能发 /tʃ/、/k/ 或 /ʃ/，学习新词需核对音标。"
+    },
+    {
+      "id": "ph-th", "combo": "th", "type": "辅音字母组合",
+      "possibleSounds": [
+        { "ipa": "/θ/", "words": ["thank", "three", "maths"], "note": "清齿间音" },
+        { "ipa": "/ð/", "words": ["this", "that", "father"], "note": "浊齿间音（常见于代词/冠词）" }
+      ],
+      "cautionNote": "th 有清辅音 /θ/ 和浊辅音 /ð/ 两种核心读音，务必伸舌尖轻触齿间。"
+    },
+    {
+      "id": "ph-ph", "combo": "ph", "type": "辅音字母组合",
+      "possibleSounds": [{ "ipa": "/f/", "words": ["photo", "phone", "elephant"], "note": "读音等同字母 f" }],
+      "cautionNote": "字母组合 ph 在初中常见词汇中一般读 /f/。"
+    },
+    {
+      "id": "ph-ee", "combo": "ee", "type": "元音字母组合",
+      "possibleSounds": [{ "ipa": "/iː/", "words": ["see", "tree", "keep"], "note": "长元音" }],
+      "cautionNote": "重读音节中的 ee 绝大多数发长元音 /iː/。"
+    },
+    {
+      "id": "ph-ea", "combo": "ea", "type": "元音字母组合",
+      "possibleSounds": [
+        { "ipa": "/iː/", "words": ["eat", "read(原形)", "tea"], "note": "最常见读音" },
+        { "ipa": "/e/", "words": ["head", "bread", "read(过去式)"], "note": "短元音例外" },
+        { "ipa": "/eɪ/", "words": ["great", "break"], "note": "少数特殊词" }
+      ],
+      "cautionNote": "ea 是典型的“一形多音”组合！如 read 原形 /riːd/，过去式 /red/。"
+    },
+    {
+      "id": "ph-ai", "combo": "ai", "type": "元音字母组合",
+      "possibleSounds": [
+        { "ipa": "/eɪ/", "words": ["rain", "wait", "train"], "note": "重读常见读音" },
+        { "ipa": "/ə/", "words": ["mountain"], "note": "非重读音节弱化" }
+      ],
+      "cautionNote": "重读时常发 /eɪ/，非重读音节常弱化为 /ə/ 或 /ɪ/。"
+    },
+    {
+      "id": "ph-ay", "combo": "ay", "type": "元音字母组合",
+      "possibleSounds": [
+        { "ipa": "/eɪ/", "words": ["day", "play", "say"], "note": "重读词尾常见" },
+        { "ipa": "/i/", "words": ["Sunday", "Monday"], "note": "星期词非重读结尾常读短音" }
+      ],
+      "cautionNote": "星期词汇结尾的 -day 在口语中常弱读为 /deɪ/ 或 /di/。"
+    },
+    {
+      "id": "ph-oa", "combo": "oa", "type": "元音字母组合",
+      "possibleSounds": [{ "ipa": "/əʊ/", "words": ["boat", "coat", "road"], "note": "重读常见读音" }],
+      "cautionNote": "注意与 broad (/ɔː/) 等少数例外区分。"
+    },
+    {
+      "id": "ph-oo", "combo": "oo", "type": "元音字母组合",
+      "possibleSounds": [
+        { "ipa": "/uː/", "words": ["school", "food", "zoo"], "note": "长音居多" },
+        { "ipa": "/ʊ/", "words": ["book", "good", "look"], "note": "k/d 前常发短音" },
+        { "ipa": "/ʌ/", "words": ["blood", "flood"], "note": "极少数特殊词" }
+      ],
+      "cautionNote": "oo 不能只记一个音！book/look/good 发短音 /ʊ/，school/food 发长音 /uː/。"
+    },
+    {
+      "id": "ph-ou", "combo": "ou", "type": "元音字母组合",
+      "possibleSounds": [
+        { "ipa": "/aʊ/", "words": ["house", "about", "count"], "note": "最常见读音" },
+        { "ipa": "/ʌ/", "words": ["young", "country"], "note": "短元音例外" },
+        { "ipa": "/uː/", "words": ["soup", "group"], "note": "少数词" }
+      ],
+      "cautionNote": "ou 读音变化较多，遇到新词建议结合例词和音标记忆。"
+    },
+    {
+      "id": "ph-ow", "combo": "ow", "type": "元音字母组合",
+      "possibleSounds": [
+        { "ipa": "/aʊ/", "words": ["now", "how", "brown"], "note": "双元音" },
+        { "ipa": "/əʊ/", "words": ["know", "snow", "window"], "note": "双元音" }
+      ],
+      "cautionNote": "ow 主要有 /aʊ/ 和 /əʊ/ 两种读音，需随单词单独记忆。"
+    }
+  ],
+  "speechFlow": [
+    {
+      "id": "sf-linking",
+      "title": "连读 (Linking)",
+      "titleEn": "Consonant + Vowel Linking",
+      "explanationZh": "当同一个意群中前一个词以辅音音素结尾、后一个词以元音音素开头时，两个词常常自然地“连在一起读”，中间不刻意停顿。",
+      "rules": [
+        "辅音 + 元音：如 an apple 读作 /ən‿ˈæpl/，look at 读作 /lʊk‿æt/",
+        "r/re + 元音：前词以 -r/-re 结尾且后词以元音开头时，常常滑出 /r/ 音连接，如 far away"
+      ],
+      "examples": [
+        { "sentence": "Put it on, please.", "markedText": "Put‿it‿on, please.", "translationZh": "请把它戴上。" },
+        { "sentence": "I am a student.", "markedText": "I'm‿a student.", "translationZh": "我是一名学生。" }
+      ],
+      "source": "教材目录信息"
+    },
+    {
+      "id": "sf-weak-forms",
+      "title": "弱读 (Weak Forms)",
+      "titleEn": "Unstressed Function Words",
+      "explanationZh": "英语中冠词、介词、连词、助动词、人称代词等功能词在句子中不重读时，元音常常弱化为央元音 /ə/，从而凸显实词的重音节奏。",
+      "rules": [
+        "and 强读 /ænd/ -> 弱读 /ən/ 或 /ənd/",
+        "for 强读 /fɔː/ -> 弱读 /fə/；can 强读 /kæn/ -> 弱读 /kən/",
+        "to 强读 /tuː/ -> 弱读 /tə/"
+      ],
+      "examples": [
+        { "sentence": "I can swim and sing.", "markedText": "I /kən/ SWIM /ən/ SING.", "translationZh": "我会游泳和唱歌。" },
+        { "sentence": "A cup of tea for you.", "markedText": "A CUP /əv/ TEA /fə/ you.", "translationZh": "给你一杯茶。" }
+      ],
+      "source": "教材目录信息"
+    },
+    {
+      "id": "sf-incomplete-plosion",
+      "title": "不完全爆破 (Incomplete Plosion)",
+      "titleEn": "Loss of Plosion",
+      "explanationZh": "当两个爆破音（/p, b, t, d, k, g/）相邻时，前一个爆破音只做口型阻塞动作并短暂停顿，不把气流爆破出来，直接发出后一个辅音。",
+      "rules": [
+        "爆破音 + 爆破音：如 good boy, black cap, sit down",
+        "爆破音 + 摩擦音/破擦音时，前一个爆破音也常减弱爆破"
+      ],
+      "examples": [
+        { "sentence": "Sit down, please.", "markedText": "Si(t) down, please.", "translationZh": "请坐下。" },
+        { "sentence": "It's a good club.", "markedText": "It's a goo(d) club.", "translationZh": "这是一个很棒的社团。" }
+      ],
+      "source": "教材目录信息"
+    },
+    {
+      "id": "sf-assimilation",
+      "title": "同化现象 (Assimilation)",
+      "titleEn": "Sound Assimilation",
+      "explanationZh": "在快速流畅的语流中，相邻两个音素会互相影响，使前一个音或两个音合起来变成一个更省力的新音。",
+      "rules": [
+        "/d/ + /j/ 常同化为 /dʒ/，如 Did you...? 读作 /dɪdʒu/",
+        "/t/ + /j/ 常同化为 /tʃ/，如 Nice to meet you 中的 meet you"
+      ],
+      "examples": [
+        { "sentence": "Nice to meet you!", "markedText": "Nice to mee(t+y -> /tʃ/)ou!", "translationZh": "很高兴认识你！" },
+        { "sentence": "Did you have fun?", "markedText": "Di(d+y -> /dʒ/)ou have fun?", "translationZh": "你玩得开心吗？" }
+      ],
+      "source": "教材目录信息"
+    },
+    {
+      "id": "sf-sentence-stress",
+      "title": "句子重音 (Sentence Stress)",
+      "titleEn": "Content vs Function Stress",
+      "explanationZh": "句子重音就像话语里的“聚光灯”。通常名词、实义动词、形容词、副词和否定词等实词重读，而冠词、介词、助动词等功能词轻读。",
+      "rules": [
+        "实词重读：名词、实义动词、形容词、副词、数词、疑问词",
+        "强调对比时，原本轻读的代词或助动词也可重读"
+      ],
+      "examples": [
+        { "sentence": "What time do you usually get up?", "markedText": "WHAT TIME do you USUALLY GET UP?", "translationZh": "你通常几点起床？" }
+      ],
+      "source": "教材目录信息"
+    },
+    {
+      "id": "sf-sense-groups",
+      "title": "意群与停顿 (Sense Groups & Pauses)",
+      "titleEn": "Chunking & Rhythm",
+      "explanationZh": "朗读长句不能一个词一个词蹦，也不能一口气憋完，而是按语义完整的小单位（意群）切分并作短暂停顿。",
+      "rules": [
+        "主谓之间较长时可停顿；介词短语、从句前后常作短停顿",
+        "用斜线 / 标示短停顿，用 // 标示句末较长停顿"
+      ],
+      "examples": [
+        { "sentence": "In my free time, I often read books in the library.", "markedText": "In my free time, / I often read books / in the library. //", "translationZh": "在空闲时间，我经常在图书馆看书。" }
+      ],
+      "source": "教材目录信息"
+    },
+    {
+      "id": "sf-intonation",
+      "title": "语调升降 (Intonation)",
+      "titleEn": "Rising & Falling Pitch Curves",
+      "explanationZh": "英语的语调传递说话人的态度和句式类型。常见基本调型包括降调（↘）、升调（↗）和降升调。",
+      "rules": [
+        "陈述句、特殊疑问句 (Wh-)、祈使句与感叹句：句末通常用降调（↘）表示肯定或完结",
+        "一般疑问句 (Yes/No)：句末通常用升调（↗）表示询问",
+        "选择疑问句 (A or B)：or 前用升调（↗），or 后用降调（↘）"
+      ],
+      "examples": [
+        { "sentence": "What is your name?", "markedText": "What is your ↘name?", "translationZh": "你叫什么名字？（特殊疑问句降调）", "intonationPattern": "falling" },
+        { "sentence": "Are you in Class 1?", "markedText": "Are you in Class ↗One?", "translationZh": "你在1班吗？（一般疑问句升调）", "intonationPattern": "rising" },
+        { "sentence": "Do you like tea or coffee?", "markedText": "Do you like ↗tea or ↘coffee?", "translationZh": "你喜欢茶还是咖啡？（前升后降）", "intonationPattern": "fall-rise" }
+      ],
+      "source": "教材目录信息"
+    }
+  ]
+}
